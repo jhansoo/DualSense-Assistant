@@ -1,15 +1,17 @@
+简体中文 (Simplified Chinese)
 # DualSense Assistant
 
-本项目是独立开发的第三方客户端，兼容 awalol 的 DS5Dongle。项目与 Sony Interactive Entertainment 没有官方隶属关系。
+本项目是独立开发的第三方客户端。兼容 awalol 的 DS5Dongle，你也可以继续使用原作者的网页版控制驱动。
+项目与 Sony Interactive Entertainment 没有官方隶属关系。
 
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
 
 DualSense Assistant 1.3.1 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
 
-Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄窗口会自动收起侧栏文字，可用侧栏顶部的按钮手动切换。
 
-## 使用精简版
+
+## 使用DualSense Assistant
 
 设置页底部显示应用名称和版本。「开源许可证」打开独立页面查看第三方组件、来源及许可证原文。
 
@@ -27,10 +29,6 @@ Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄
 - 「Home → 网页配置工具」会在本机的 Chrome、Edge、Brave、Vivaldi、Opera 或 Chromium 中打开 [上游网页配置](https://ds5.awalol.eu.org/)。
 - 「设置 → DS5 Dongle」中的自动检查更新默认开启。检测到新的正式固件时会显示提示，点击提示里的按钮可打开 [GitHub 发布页](https://github.com/awalol/DS5Dongle/releases)。连接正式版固件时会与其版本比较，其他情况下使用 v0.8.0 作为基准。
 
-## 图形按键映射与说明
-
-- 「按键映射」内可切换 DualSense 和 DualSense Edge 示意图。点击图上源键后，可以用下拉菜单指定输出，也可以点「在图上选择」再点击目标。右侧显示当前映射、单键恢复和已修改列表。修改先保留在草稿，应用或写入闪存时才更新设备。
-- 反馈与音频、性能与电源的问号说明依据上游网页。低于 32 的音频缓冲在双包模式下会出现单包模式建议。[DS5Dongle 0.8 版网页](https://ds5-0.8.awalol.eu.org/#config)
 
 ## 电池与光条
 
@@ -73,19 +71,7 @@ USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声�
 
 「PS 键打开 Xbox Game Bar」可以独立开启。虚拟控制器开启时映射为 Xbox Guide 键。若 Windows 没有配置用 Guide 键打开 Game Bar，应用使用 Windows + G。
 
-## 界面设置
 
-「设置 → 语言与外观」支持简体中文（中国大陆）、正體中文（臺灣）、English、한국어、日本語、Tiếng Việt、Español、ไทย、粵語（香港）和 Français。可选系统、浅色或深色主题、自定义强调色及 Windows Acrylic 透明磨砂效果。
-
-「关闭窗口后继续运行 DualSense Assistant」默认关闭。开启后，关闭窗口会隐藏到 Windows 系统托盘并显示运行提示。单击托盘图标可找回窗口，右键菜单可彻底退出。
-
-## 固件范围
-
-- 配置协议依据 DS5Dongle `f00b2f7` 和网页 `0.8.1` 分支 `4474e6f`，同时适配上游 v0.7.x 的旧配置布局与 v0.8.0 的映射、快捷键布局。界面按设备返回的布局显示支持的功能。
-- 设备需要支持配置版本 5。v0.6.x 固件使用旧版配置工具。USB 标识相同的直连 DualSense 或 DualSense Edge 需要通过 DS5Dongle 固件报文校验才能进入配置会话。
-- 1.5.2 完成了 Windows x64 编译和通知边缘的离屏检查。三种连接方式、实际桌面上的浮层、灯光、Xbox 驱动和试播留待实机验证。
-- 1.6.0 完成 Windows x64 编译、合成音频分析和游戏安装记录的只读扫描。软件内的手柄操作、震动和游戏启动仍待实机验证。
-- 1.7.0 完成 Windows x64 编译、合成声道与模拟 DualShock 4 报告的离线检查。端到端延迟、触感及游戏识别留待实机验证。
 
 ## 从源码构建
 
@@ -94,7 +80,10 @@ USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声�
 ```powershell
 dotnet publish .\DS5Dongle.Settings.csproj -c Release -r win-x64 -p:Platform=x64 -p:RuntimeIdentifiers=win-x64 -o .\publish
 ```
-
+## 由衷感谢
+非常感谢awalol的DS5Dongle，给使用DualSense控制器的玩家们提供了巨大的帮助。
+这个项目的初衷是我希望可以把各种零零散散功能的DS适配类的软件整合到一起，也顺便消耗一下感恩节假期用不完的Codex额度 :)。 
+由于我不是CS Major的学生，做不出什么贡献，对此感到很抱歉。多谢大家了。
 ## 上游
 
 - [DS5Dongle 固件参考提交](https://github.com/awalol/DS5Dongle/tree/f00b2f738548f6a48a894282eca1c9588cd43907)
