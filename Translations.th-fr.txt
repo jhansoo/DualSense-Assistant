@@ -566,3 +566,27 @@ Windows 蓝牙|Bluetooth ของ Windows|Bluetooth Windows
 您的DualSense控制器|คอนโทรลเลอร์ DualSense ของคุณ|Votre manette DualSense
 搜索功能|ค้นหาฟีเจอร์|Rechercher une fonction
 请在 DS5 Dongle 附加功能页应用或写入闪存。|นำไปใช้หรือบันทึกลงแฟลชจากหน้าฟีเจอร์เสริมของ DS5 Dongle|Appliquez ou enregistrez en mémoire flash depuis une page des fonctions DS5 Dongle.
+应用更新|การอัปเดตแอป|Mises à jour de l’application
+自动下载应用更新|ดาวน์โหลดอัปเดตแอปโดยอัตโนมัติ|Télécharger automatiquement les mises à jour
+自动检查 GitHub 正式版，并在后台下载安装包。安装前会询问你。|ตรวจสอบรุ่นเสถียรบน GitHub และดาวน์โหลดตัวติดตั้งเบื้องหลัง ระบบจะถามก่อนติดตั้ง|Recherche les versions stables sur GitHub et télécharge le programme d’installation en arrière-plan. Une confirmation est demandée avant l’installation.
+应用已是最新正式版|แอปเป็นเวอร์ชันล่าสุดแล้ว|L’application est à jour
+正在下载安装包…|กำลังดาวน์โหลดตัวติดตั้ง…|Téléchargement du programme d’installation…
+安装包已下载|ดาวน์โหลดตัวติดตั้งแล้ว|Programme d’installation téléchargé
+此版本暂无可验证的兼容安装包|ไม่พบตัวติดตั้งที่รองรับและตรวจสอบได้สำหรับรุ่นนี้|Aucun programme d’installation compatible et vérifiable pour cette version
+暂时无法检查应用更新|ไม่สามารถตรวจสอบอัปเดตแอปได้|Impossible de vérifier les mises à jour de l’application
+安装包下载或校验失败|ดาวน์โหลดหรือตรวจสอบตัวติดตั้งไม่สำเร็จ|Échec du téléchargement ou de la vérification du programme d’installation
+发现应用版本 {0}|มีแอปเวอร์ชัน {0} แล้ว|La version {0} est disponible
+安装时会退出 DualSense Assistant。请先保存手柄设置。|DualSense Assistant จะปิดก่อนติดตั้ง โปรดบันทึกการตั้งค่าคอนโทรลเลอร์ก่อน|DualSense Assistant se fermera avant l’installation. Enregistrez d’abord les paramètres de la manette.
+静默安装|ติดตั้งแบบเงียบ|Installation silencieuse
+退出并安装|ปิดแอปและติดตั้ง|Quitter et installer
+打开下载文件夹|เปิดโฟลเดอร์ดาวน์โหลด|Ouvrir le dossier de téléchargement
+请先应用手柄设置，再安装应用更新。|โปรดใช้การตั้งค่าคอนโทรลเลอร์ก่อนติดตั้งอัปเดต|Appliquez les paramètres de la manette avant d’installer la mise à jour.
+无法打开安装包或发布页面|ไม่สามารถเปิดตัวติดตั้งหรือหน้ารุ่นได้|Impossible d’ouvrir le programme d’installation ou la page de la version
+“DualSense”“PlayStation”“PS5”和“DUALSHOCK”是 Sony Interactive Entertainment Inc. 的商标或注册商标。|“DualSense”, “PlayStation”, “PS5” และ “DUALSHOCK” เป็นเครื่องหมายการค้าหรือเครื่องหมายการค้าจดทะเบียนของ Sony Interactive Entertainment Inc.|« DualSense », « PlayStation », « PS5 » et « DUALSHOCK » sont des marques ou des marques déposées de Sony Interactive Entertainment Inc.
+使用 Windows 通知|ใช้การแจ้งเตือนของ Windows|Utiliser les notifications de Windows
+用系统通知显示已开启的电池和连接提醒。|ใช้การแจ้งเตือนระบบสำหรับการแจ้งเตือนแบตเตอรี่และการเชื่อมต่อที่เปิดไว้|Affiche les alertes de batterie et de connexion activées dans les notifications système.
+电量低于或达到阈值时提醒。|แจ้งเตือนเมื่อแบตเตอรี่ถึงหรือต่ำกว่าเกณฑ์|Affiche une alerte lorsque le niveau de batterie atteint ou passe sous le seuil.
+接入或拔出充电线时提醒。|แจ้งเตือนเมื่อเสียบหรือถอดสายชาร์จ|Affiche une alerte au branchement ou au débranchement du câble de charge.
+手柄断开连接时提醒。|แจ้งเตือนเมื่อคอนโทรลเลอร์หลุดการเชื่อมต่อ|Affiche une alerte quand la manette se déconnecte.
+在显示提醒时播放 Windows 通知声。|เล่นเสียงแจ้งเตือนของ Windows เมื่อแสดงการแจ้งเตือน|Joue le son de notification de Windows lors de l’affichage des alertes.
+无法发送 Windows 通知。请检查系统通知设置，并以普通权限运行。|ส่งการแจ้งเตือน Windows ไม่ได้ ตรวจสอบการตั้งค่าการแจ้งเตือนระบบและเรียกใช้แอปโดยไม่ใช้สิทธิ์ผู้ดูแลระบบ|Impossible d’envoyer une notification Windows. Vérifiez les paramètres de notification du système et exécutez l’application sans droits administrateur.

@@ -41,22 +41,36 @@ public sealed partial class MainWindow
     private UpstreamRelease? latestRelease;
     private string? updateError;
     private TextBlock? releaseText;
+    private DotLoadingIndicator? releaseLoading;
+    private DotLoadingIndicator pageOperationLoading = null!;
+    private TextBlock pageOperationText = null!;
 
     private static string T(string key) => L10n.Text(key);
     private static string F(string key, params object[] args) => L10n.Format(key, args);
 
     private void InitializeExtras()
     {
+        for (int index = 0; index < L10n.LanguageNames.Length; index++)
+        {
+            int languageIndex = index;
+            var language = new RadioMenuFlyoutItem { Text = L10n.LanguageNames[index], GroupName = "AppLanguage" };
+            language.Click += (_, _) => ApplyLanguage(languageIndex);
+            TitleLanguageMenu.Items.Add(language);
+        }
         Root.RequestedTheme = (ElementTheme)preferences.Theme;
         ApplyBackdrop();
         SetAccentResources();
         ApplyAccent();
+        OperationLoading.Content = CreateLoadingIndicator(17);
+        pageOperationLoading = CreateLoadingIndicator(20);
+        pageOperationText = Secondary("");
+        PageOperationStatus.Content = LoadingStatusRow(pageOperationLoading, pageOperationText);
         windowsColors.ColorValuesChanged += OnSystemColorsChanged;
         batteryTimer.Tick += OnBatteryTick;
         lightTimer.Tick += OnLightTick;
         debugTimer.Tick += (_, _) => ReadDiagnosticsFrame();
         Root.ActualThemeChanged += (_, _) => ApplyAccent();
-        releaseTimer.Tick += async (_, _) => await CheckUpdatesAsync(manual: false);
+        releaseTimer.Tick += async (_, _) => await CheckAllUpdatesAsync();
         releaseTimer.Start();
         Activated += async (_, args) =>
         {
@@ -68,17 +82,45 @@ public sealed partial class MainWindow
                 return;
             }
             await OfferUpstreamUpdateAsync();
+            await OfferAppUpdateAsync();
             if (checkedOnLaunch)
                 return;
             checkedOnLaunch = true;
             try
             {
                 await Task.Delay(1500, closing.Token);
-                await CheckUpdatesAsync(manual: false);
+                await CheckAllUpdatesAsync();
             }
             catch (OperationCanceledException) { }
         };
         AppWindow.Closing += OnWindowClosing;
+        if (preferences.Battery.WindowsNotifications)
+            GetBatteryNotification().EnableWindowsNotifications();
+    }
+
+    private async Task CheckAllUpdatesAsync()
+    {
+        await Task.WhenAll(CheckUpdatesAsync(manual: false), CheckAppUpdateAsync());
+        await OfferAppUpdateAsync();
+        await OfferUpstreamUpdateAsync();
+    }
+
+    private DotLoadingIndicator CreateLoadingIndicator(double size) =>
+        new(accent, size, () => windowsColors.AnimationsEnabled);
+
+    private static Grid LoadingStatusRow(DotLoadingIndicator loading, TextBlock label)
+    {
+        var row = new Grid();
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        loading.Margin = new Thickness(0, 0, 8, 0);
+        label.VerticalAlignment = VerticalAlignment.Center;
+        label.TextWrapping = TextWrapping.Wrap;
+        AutomationProperties.SetLiveSetting(label, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        Grid.SetColumn(label, 1);
+        row.Children.Add(loading);
+        row.Children.Add(label);
+        return row;
     }
 
     private void OnWindowClosing(AppWindow sender, AppWindowClosingEventArgs args)
@@ -143,6 +185,7 @@ public sealed partial class MainWindow
     private void LocalizeShell()
     {
         Root.Language = L10n.Language;
+        ((RadioMenuFlyoutItem)TitleLanguageMenu.Items[L10n.Index]).IsChecked = true;
         Title = AppTitleText.Text = Upstream.AppName;
         DevicePage.Content = "Home";
         HomeSearch.PlaceholderText = T("搜索功能");
@@ -174,22 +217,30 @@ public sealed partial class MainWindow
         UpdateConnectionLabel();
     }
 
+    private void OnLanguageSelectionChanged(object sender, SelectionChangedEventArgs args)
+    {
+        if (sender is ComboBox picker)
+            ApplyLanguage(picker.SelectedIndex);
+    }
+
+    private void ApplyLanguage(int index)
+    {
+        if (index < 0 || index == L10n.Index)
+            return;
+        preferences.Language = L10n.Codes[index];
+        L10n.Select(preferences.Language);
+        Notice.IsOpen = false;
+        batteryNotification?.HidePopup();
+        LocalizeShell();
+        RenderPage();
+        SavePreferences();
+    }
+
     private void RenderAppSettings()
     {
         Section("语言与外观");
         var language = Choice("语言/Language", Indexed(L10n.LanguageNames), L10n.Index);
-        language.SelectionChanged += (_, _) =>
-        {
-            if (language.SelectedIndex < 0 || language.SelectedIndex == L10n.Index)
-                return;
-            preferences.Language = L10n.Codes[language.SelectedIndex];
-            L10n.Select(preferences.Language);
-            Notice.IsOpen = false;
-            batteryNotification?.HidePopup();
-            LocalizeShell();
-            RenderPage();
-            SavePreferences();
-        };
+        language.SelectionChanged += OnLanguageSelectionChanged;
         PageContent.Children.Add(Card("语言/Language", null, "\uE8C1", language));
 
         var theme = Choice("应用外观", Indexed(["跟随 Windows", "浅色", "深色"]), preferences.Theme);
@@ -242,18 +293,32 @@ public sealed partial class MainWindow
                     _ = CheckUpdatesAsync(manual: false);
             });
         releaseText = Secondary(ReleaseStatus());
+        releaseLoading = CreateLoadingIndicator(16);
+        releaseLoading.IsActive = checking;
         var checkPanel = new StackPanel { Spacing = 8 };
-        checkPanel.Children.Add(releaseText);
+        checkPanel.Children.Add(LoadingStatusRow(releaseLoading, releaseText));
         checkPanel.Children.Add(Button("检查更新", async (_, _) => await CheckUpdatesAsync(manual: true)));
         PageContent.Children.Add(Card("DS5 Dongle 更新", F("适配器固件基准 v{0}", Upstream.Baseline), "\uE896", checkPanel));
 
+        RenderAppUpdateSettings();
         RenderAbout();
     }
 
     private void RenderBatterySettings()
     {
         Section("电池提醒");
-        AppToggle("低电量弹窗", "低于或达到阈值时，在屏幕右上方显示 5 秒。", "\uE850", preferences.Battery.LowPopup,
+        AppToggle("使用 Windows 通知", "用系统通知显示已开启的电池和连接提醒。", "\uE7E7",
+            preferences.Battery.WindowsNotifications, enabled =>
+            {
+                preferences.Battery = preferences.Battery with { WindowsNotifications = enabled };
+                if (!enabled)
+                    return;
+                var notification = GetBatteryNotification();
+                notification.HidePopup();
+                if (!notification.EnableWindowsNotifications())
+                    WarnWindowsNotificationsUnavailable();
+            });
+        AppToggle("低电量弹窗", "电量低于或达到阈值时提醒。", "\uE850", preferences.Battery.LowPopup,
             value => preferences.Battery = preferences.Battery with { LowPopup = value });
         var threshold = new Slider { Minimum = 1, Maximum = 100, Value = preferences.Battery.Threshold, Width = 136 };
         AutomationProperties.SetName(threshold, T("低电量阈值（%）"));
@@ -267,11 +332,11 @@ public sealed partial class MainWindow
             }
         };
         PageContent.Children.Add(Card("低电量阈值（%）", "同时用于低电量弹窗和红色光条。", "\uE9D9", SliderReadout(threshold, "{0:0}%")));
-        AppToggle("充电弹窗", "连接或断开交流电时，在屏幕右上方显示 5 秒。", "\uE83E", preferences.Battery.ChargingPopup,
+        AppToggle("充电弹窗", "接入或拔出充电线时提醒。", "\uE83E", preferences.Battery.ChargingPopup,
             value => preferences.Battery = preferences.Battery with { ChargingPopup = value });
-        AppToggle("断开连接弹窗", "手柄断开连接时，在屏幕右上方显示 5 秒。", "\uE968", preferences.Battery.DisconnectPopup,
+        AppToggle("断开连接弹窗", "手柄断开连接时提醒。", "\uE968", preferences.Battery.DisconnectPopup,
             value => preferences.Battery = preferences.Battery with { DisconnectPopup = value });
-        AppToggle("弹窗音效", "弹窗出现时播放 Windows 通知声。", "\uE767", preferences.Battery.Sound,
+        AppToggle("弹窗音效", "在显示提醒时播放 Windows 通知声。", "\uE767", preferences.Battery.Sound,
             value => preferences.Battery = preferences.Battery with { Sound = value });
 
         Section("低电量闪烁红色");
@@ -433,8 +498,12 @@ public sealed partial class MainWindow
 
     private void UpdateReleaseText()
     {
-        if (page == "app" && releaseText is not null)
+        if (page != "app")
+            return;
+        if (releaseText is not null)
             releaseText.Text = ReleaseStatus();
+        if (releaseLoading is not null)
+            releaseLoading.IsActive = checking;
     }
 
     private async Task OfferUpstreamUpdateAsync(bool manual = false)
@@ -493,13 +562,14 @@ public sealed partial class MainWindow
         string status = battery is { Charging: true } ? F("{0} · 正在充电", text) : text;
         DeviceBatteryLabel.Text = status;
         DeviceBatteryGauge.Value = battery?.Percent ?? 0;
-        DeviceBatteryIcon.Glyph = battery is { Powered: true } ? "\uE83E" : "\uE850";
+        var batteryIcon = IconDrawing(battery is { Powered: true } ? "IconCharging" : "IconBattery");
+        DeviceBatteryIcon.Drawing = batteryIcon;
+        SidebarBatteryIcon.Drawing = batteryIcon;
         SidebarBatteryText.Content = text;
         bool compact = railCompact;
-        SidebarBatteryIcon.FontFamily = new FontFamily(compact ? "Segoe UI Variable Text" : "Segoe Fluent Icons");
-        SidebarBatteryIcon.FontSize = compact ? 9 : 16;
-        SidebarBatteryIcon.Glyph = compact ? (battery is BatteryReading level ? $"{level.Percent}%" : "—")
-            : battery is { Powered: true } ? "\uE83E" : "\uE850";
+        SidebarBatteryIcon.Visibility = VisibilityFor(!compact);
+        SidebarCompactBattery.Visibility = VisibilityFor(compact);
+        SidebarCompactBattery.Text = battery is BatteryReading level ? $"{level.Percent}%" : "—";
         ToolTipService.SetToolTip(SidebarBattery, status);
         AutomationProperties.SetName(SidebarBattery, status);
     }
@@ -554,11 +624,11 @@ public sealed partial class MainWindow
         if (battery is BatteryReading found)
         {
             if (options.ChargingPopup && wasPowered != found.Powered && (wasPowered.HasValue || found.Powered))
-                ShowBatteryPopup(current, found.Percent, found.Powered ? BatteryEvent.ChargerConnected : BatteryEvent.ChargerDisconnected);
+                ShowBatteryReminder(current, found.Percent, found.Powered ? BatteryEvent.ChargerConnected : BatteryEvent.ChargerDisconnected);
             wasPowered = found.Powered;
             if (options.LowPopup && low && !lowAlertShown)
             {
-                ShowBatteryPopup(current, found.Percent, BatteryEvent.Low);
+                ShowBatteryReminder(current, found.Percent, BatteryEvent.Low);
                 lowAlertShown = true;
             }
             if (!low || !options.LowPopup)
@@ -567,10 +637,41 @@ public sealed partial class MainWindow
 
     }
 
-    private void ShowBatteryPopup(ControllerSession current, int? percent, BatteryEvent kind)
+    private void ShowBatteryReminder(ControllerSession current, int? percent, BatteryEvent kind)
     {
-        batteryNotification ??= new BatteryNotification();
-        batteryNotification.ShowPopup(kind, current.Device.Model, percent, preferences.Battery.Sound);
+        BatteryOptions options = preferences.Battery;
+        var notification = GetBatteryNotification();
+        if (options.WindowsNotifications)
+        {
+            if (!(notification.EnableWindowsNotifications() &&
+                notification.ShowWindowsNotification(kind, current.Device.Model, percent, options.Sound)) &&
+                session is not null && page == "extra")
+                WarnWindowsNotificationsUnavailable();
+        }
+        else
+            notification.ShowPopup(kind, current.Device.Model, percent, options.Sound);
     }
 
+    private BatteryNotification GetBatteryNotification()
+    {
+        var dispatcher = DispatcherQueue;
+        return batteryNotification ??= new BatteryNotification(() => dispatcher.TryEnqueue(OpenFromBatteryNotification));
+    }
+
+    private void OpenFromBatteryNotification()
+    {
+        if (windowClosed || waitingToClose)
+            return;
+        if (trayIcon is not null)
+        {
+            RestoreFromTray();
+            return;
+        }
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+            presenter.Restore();
+        Activate();
+    }
+
+    private void WarnWindowsNotificationsUnavailable() =>
+        Notify("使用 Windows 通知", "无法发送 Windows 通知。请检查系统通知设置，并以普通权限运行。", InfoBarSeverity.Warning);
 }

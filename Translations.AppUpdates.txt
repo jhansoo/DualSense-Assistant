@@ -1,0 +1,16 @@
+应用更新|App updates|앱 업데이트|アプリの更新|Cập nhật ứng dụng|Actualizaciones de la aplicación
+自动下载应用更新|Download app updates automatically|앱 업데이트 자동 다운로드|アプリの更新を自動でダウンロード|Tự động tải bản cập nhật ứng dụng|Descargar actualizaciones automáticamente
+自动检查 GitHub 正式版，并在后台下载安装包。安装前会询问你。|Check GitHub for stable releases and download the installer in the background. Installation requires your confirmation.|GitHub에서 정식 버전을 확인하고 백그라운드에서 설치 파일을 다운로드합니다. 설치 전 확인 메시지가 표시됩니다.|GitHub で正式版を確認し、バックグラウンドでインストーラーをダウンロードします。インストール前に確認します。|Kiểm tra bản phát hành ổn định trên GitHub và tải trình cài đặt trong nền. Ứng dụng sẽ hỏi trước khi cài đặt.|Busca versiones estables en GitHub y descarga el instalador en segundo plano. Se te pedirá confirmación antes de instalar.
+应用已是最新正式版|The app is up to date|앱이 최신 버전입니다|アプリは最新の正式版です|Ứng dụng đã ở phiên bản mới nhất|La aplicación está actualizada
+正在下载安装包…|Downloading installer…|설치 파일 다운로드 중…|インストーラーをダウンロード中…|Đang tải trình cài đặt…|Descargando el instalador…
+安装包已下载|Installer downloaded|설치 파일 다운로드 완료|インストーラーのダウンロードが完了しました|Đã tải trình cài đặt|Instalador descargado
+此版本暂无可验证的兼容安装包|No verifiable compatible installer for this release|이 버전에 대해 검증 가능한 호환 설치 파일이 없습니다|このバージョンには検証可能な対応インストーラーがありません|Bản phát hành này chưa có trình cài đặt tương thích có thể xác minh|Esta versión no tiene un instalador compatible que se pueda verificar
+暂时无法检查应用更新|Could not check for app updates|앱 업데이트를 확인할 수 없습니다|アプリの更新を確認できませんでした|Không thể kiểm tra bản cập nhật ứng dụng|No se pudo comprobar si hay actualizaciones
+安装包下载或校验失败|Installer download or verification failed|설치 파일 다운로드 또는 검증에 실패했습니다|インストーラーのダウンロードまたは検証に失敗しました|Không thể tải hoặc xác minh trình cài đặt|No se pudo descargar o verificar el instalador
+发现应用版本 {0}|App version {0} is available|앱 버전 {0} 사용 가능|アプリのバージョン {0} が利用可能です|Đã có phiên bản {0}|La versión {0} está disponible
+安装时会退出 DualSense Assistant。请先保存手柄设置。|DualSense Assistant will close before installation. Save your controller settings first.|설치 전에 DualSense Assistant가 종료됩니다. 먼저 컨트롤러 설정을 저장하세요.|インストール前に DualSense Assistant を終了します。先にコントローラーの設定を保存してください。|DualSense Assistant sẽ thoát trước khi cài đặt. Hãy lưu cài đặt tay cầm trước.|DualSense Assistant se cerrará antes de la instalación. Guarda primero los ajustes del mando.
+静默安装|Silent installation|무인 설치|サイレントインストール|Cài đặt im lặng|Instalación silenciosa
+退出并安装|Exit and install|종료하고 설치|終了してインストール|Thoát và cài đặt|Salir e instalar
+打开下载文件夹|Open download folder|다운로드 폴더 열기|ダウンロードフォルダーを開く|Mở thư mục tải xuống|Abrir carpeta de descargas
+请先应用手柄设置，再安装应用更新。|Apply your controller settings before installing the app update.|앱을 업데이트하기 전에 컨트롤러 설정을 적용하세요.|アプリの更新をインストールする前にコントローラーの設定を適用してください。|Hãy áp dụng cài đặt tay cầm trước khi cài đặt bản cập nhật.|Aplica los ajustes del mando antes de instalar la actualización.
+无法打开安装包或发布页面|Could not open the installer or release page|설치 파일 또는 릴리스 페이지를 열 수 없습니다|インストーラーまたはリリースページを開けませんでした|Không thể mở trình cài đặt hoặc trang phát hành|No se pudo abrir el instalador o la página de la versión

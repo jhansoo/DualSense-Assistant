@@ -9,7 +9,16 @@ namespace DS5Dongle.Settings;
 
 public sealed partial class MainWindow
 {
+    private const string TrademarkNotice = "“DualSense”“PlayStation”“PS5”和“DUALSHOCK”是 Sony Interactive Entertainment Inc. 的商标或注册商标。";
     private StackPanel? aboutOverview;
+
+    private static TextBlock CreateTrademarkNotice()
+    {
+        var notice = Secondary(TrademarkNotice);
+        notice.TextWrapping = TextWrapping.Wrap;
+        notice.FontSize = 12;
+        return notice;
+    }
 
     private void RenderAbout()
     {
@@ -26,6 +35,7 @@ public sealed partial class MainWindow
             HorizontalAlignment = HorizontalAlignment.Left };
         licenses.Click += (_, _) => OpenLicenses();
         aboutOverview.Children.Add(licenses);
+        aboutOverview.Children.Add(CreateTrademarkNotice());
         PageContent.Children.Add(aboutOverview);
     }
 

@@ -15,6 +15,7 @@ public sealed partial class MainWindow
     private InstalledGame[] installedGames = [];
     private GridView? gameCards;
     private TextBlock? gameStatus;
+    private DotLoadingIndicator? gameLoading;
     private TextBox? gameSearch;
     private InfoBar? gameNotice;
     private InfoBar? horizonNotice;
@@ -45,7 +46,8 @@ public sealed partial class MainWindow
         filters.Children.Add(gameRefresh);
         GameActions.Content = filters;
         gameStatus = Secondary("");
-        PageContent.Children.Add(gameStatus);
+        gameLoading = CreateLoadingIndicator(18);
+        PageContent.Children.Add(LoadingStatusRow(gameLoading, gameStatus));
         gameNotice = new InfoBar { IsClosable = true, IsOpen = false };
         PageContent.Children.Add(gameNotice);
         horizonNotice = new InfoBar
@@ -101,6 +103,8 @@ public sealed partial class MainWindow
         if (!GameLibraryVisible || gameRefresh is null || gameCards is null || gameStatus is null)
             return;
         gameRefresh.IsEnabled = !scanningGames;
+        if (gameLoading is not null)
+            gameLoading.IsActive = scanningGames;
         if (horizonNotice is not null)
             horizonNotice.IsOpen = !horizonNoticeDismissed && installedGames.Any(game => game.SupportsForzaHorizonEnhanced);
         string query = gameFilter.Trim();
@@ -117,12 +121,17 @@ public sealed partial class MainWindow
     private GridViewItem GameCard(InstalledGame game)
     {
         var cover = new Grid();
-        var placeholder = new FontIcon { Glyph = "\uE7FC", FontSize = 42, Opacity = 0.55 };
+        var placeholder = new RoundedIcon { Drawing = IconDrawing("IconController"), Style = ResourceStyle("GalaxyRowDrawing"),
+            Width = 48, Height = 48, Opacity = 0.55 };
         cover.Children.Add(placeholder);
         if (game.Artwork is string artwork && Uri.TryCreate(artwork, UriKind.Absolute, out Uri? imageUri))
         {
+            var coverLoading = CreateLoadingIndicator(24);
+            coverLoading.HorizontalAlignment = HorizontalAlignment.Center;
+            coverLoading.IsActive = true;
+            placeholder.Visibility = Visibility.Collapsed;
             var image = new Image { Stretch = Stretch.UniformToFill };
-            image.ImageOpened += (_, _) => placeholder.Visibility = Visibility.Collapsed;
+            image.ImageOpened += (_, _) => coverLoading.IsActive = false;
             bool triedFallback = false;
             bool lookedUpStore = false;
             image.ImageFailed += async (_, _) =>
@@ -146,10 +155,13 @@ public sealed partial class MainWindow
                         return;
                     }
                 }
+                coverLoading.IsActive = false;
+                placeholder.Visibility = Visibility.Visible;
                 image.Visibility = Visibility.Collapsed;
             };
             image.Source = new BitmapImage(imageUri) { DecodePixelHeight = 480 };
             cover.Children.Add(image);
+            cover.Children.Add(coverLoading);
         }
 
         var details = new StackPanel { Padding = new Thickness(5, 8, 5, 7), Spacing = 3 };

@@ -271,8 +271,8 @@
                         </VisualStateManager.VisualStateGroups>
                         <Border x:Name="HitSurface" CornerRadius="13" Background="Transparent">
                             <Grid ColumnDefinitions="44,*">
-                                <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="16" Foreground="{ThemeResource GalaxyMuted}"
-                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <local:RoundedIcon Drawing="{TemplateBinding IconTemplate}" Width="19" Height="19"
+                                                   Foreground="{ThemeResource GalaxyMuted}" />
                                 <ContentPresenter x:Name="LinkLabel" Grid.Column="1" Content="{TemplateBinding Content}"
                                                   VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}"
                                                   Visibility="{TemplateBinding LabelVisibility}" Margin="0,0,7,0" />
@@ -305,6 +305,11 @@
     </Style>
     <Style x:Key="GalaxyRowGlyph" TargetType="FontIcon">
         <Setter Property="FontSize" Value="17" />
+        <Setter Property="Foreground" Value="{ThemeResource GalaxyIconInk}" />
+    </Style>
+    <Style x:Key="GalaxyRowDrawing" TargetType="local:RoundedIcon">
+        <Setter Property="Width" Value="19" />
+        <Setter Property="Height" Value="19" />
         <Setter Property="Foreground" Value="{ThemeResource GalaxyIconInk}" />
     </Style>
     <Style x:Key="GalaxyRowDivider" TargetType="Border">

@@ -45,7 +45,6 @@ public sealed partial class MainWindow : Window
         if (File.Exists(icon))
             AppWindow.SetIcon(icon);
         ExtendsContentIntoTitleBar = true;
-        SetTitleBar(TitleDrag);
         InitializeGalaxyShell();
         InitializeExtras();
         SidebarConnection.RightTapped += (_, args) =>
@@ -82,7 +81,7 @@ public sealed partial class MainWindow : Window
     {
         if (viewportWidth > 0)
         {
-            string currentPage = session is not null ? page : showDongleTutorial ? "tutorial" : "games";
+            string currentPage = session is not null || showSettingsStandalone ? page : showDongleTutorial ? "tutorial" : "games";
             PageLayout.Width = Math.Min(viewportWidth, currentPage switch
             {
                 "games" => 1440, "remap" or "debug" => 1320, "tutorial" => 850, _ => 980
@@ -94,17 +93,18 @@ public sealed partial class MainWindow : Window
     private void RenderPage()
     {
         bool connected = session is not null;
-        bool standalone = !connected && (showDongleTutorial || showGameLibraryStandalone);
+        bool standalone = !connected && (showDongleTutorial || showGameLibraryStandalone || showSettingsStandalone);
         NavigationShell.Visibility = VisibilityFor(connected || standalone);
         SideRail.Visibility = VisibilityFor(connected);
         DeviceOverview.Visibility = VisibilityFor(connected && page == "device");
         ConnectionGate.Visibility = VisibilityFor(!connected && !standalone);
-        bool licenses = connected && page == "licenses";
-        WorkspaceBack.Visibility = VisibilityFor(standalone);
+        TitleLanguageButton.Visibility = ConnectionGate.Visibility;
+        bool licenses = (connected || showSettingsStandalone) && page == "licenses";
+        WorkspaceBack.Visibility = VisibilityFor(standalone && !licenses);
         WorkspaceBack.Content = T("返回连接");
         LicenseBack.Visibility = VisibilityFor(licenses);
         HomeSearch.Visibility = VisibilityFor(connected && page == "device");
-        Notice.Visibility = VisibilityFor(connected && !licenses);
+        Notice.Visibility = VisibilityFor((connected || showSettingsStandalone) && !licenses);
         GameActions.Content = null;
         PageContent.Children.Clear();
         featureAnchors.Clear();
@@ -115,6 +115,17 @@ public sealed partial class MainWindow : Window
         {
             if (!standalone)
                 RenderConnectionGate();
+            else if (showSettingsStandalone)
+            {
+                PageTitle.Text = T(licenses ? "开源许可证" : "设置");
+                if (licenses)
+                    RenderLicenses();
+                else
+                {
+                    RenderAppSettings();
+                    GroupSettingRows(PageContent);
+                }
+            }
             else
             {
                 PageTitle.Text = T(showDongleTutorial ? DongleConnectionGuide : "游戏库");
@@ -251,7 +262,7 @@ public sealed partial class MainWindow : Window
         selectedConnection = null;
         status = null;
         if (showNotification && previous is not null && preferences.Battery.DisconnectPopup && !windowClosed)
-            ShowBatteryPopup(previous, percent, BatteryEvent.Disconnected);
+            ShowBatteryReminder(previous, percent, BatteryEvent.Disconnected);
     }
 
     private async Task ReconnectAsync()
@@ -314,7 +325,10 @@ public sealed partial class MainWindow : Window
             return;
         busy = true;
         busyText = operation;
-        Notify(operation, "", InfoBarSeverity.Informational);
+        if (session is null)
+            Notify(operation, "", InfoBarSeverity.Informational);
+        else
+            Notice.IsOpen = false;
         UpdateActions();
         if (session is null)
             RenderConnectionGate();
@@ -412,8 +426,14 @@ public sealed partial class MainWindow : Window
         GameActions.IsEnabled = !busy;
         HomeSearch.IsEnabled = !busy;
         DeviceDisconnect.IsEnabled = !busy;
-        Progress.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
-        Progress.IsActive = busy;
+        bool showProgress = busy && ActionBar.Visibility == Visibility.Visible;
+        OperationLoading.Visibility = VisibilityFor(showProgress);
+        if (OperationLoading.Content is DotLoadingIndicator loading)
+            loading.IsActive = showProgress;
+        bool showPageProgress = busy && session is not null && !showProgress;
+        PageOperationStatus.Visibility = VisibilityFor(showPageProgress);
+        pageOperationLoading.IsActive = showPageProgress;
+        pageOperationText.Text = showPageProgress ? T(busyText) : "";
         bool canUse = bridge is not null && !busy;
         ApplyButton.IsEnabled = canUse && bridge!.HasDraft;
         SaveButton.IsEnabled = canUse;
@@ -429,7 +449,7 @@ public sealed partial class MainWindow : Window
 
     private void Notify(string title, string message, InfoBarSeverity severity)
     {
-        if (session is null)
+        if (session is null && !showSettingsStandalone)
         {
             gateNotice = (title, message, severity);
             return;
@@ -477,7 +497,7 @@ public sealed partial class MainWindow : Window
         grid.Children.Add(new Border
         {
             Style = ResourceStyle("GalaxyRowIcon"),
-            Child = icon ?? new FontIcon { Glyph = glyph, Style = ResourceStyle("GalaxyRowGlyph") }
+            Child = icon ?? CreateCardIcon(glyph)
         });
 
         var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
@@ -575,6 +595,38 @@ public sealed partial class MainWindow : Window
     }
 
     private static Style ResourceStyle(string resource) => (Style)Application.Current.Resources[resource];
+
+    private static DataTemplate IconDrawing(string resource) => (DataTemplate)Application.Current.Resources[resource];
+
+    private static FrameworkElement CreateCardIcon(string glyph)
+    {
+        string? drawing = glyph switch
+        {
+            "\uE702" => "IconBluetooth",
+            "\uE713" => "IconSettings",
+            "\uE72C" => "IconRefresh",
+            "\uE765" => "IconKeyboard",
+            "\uE767" => "IconSpeaker",
+            "\uE774" => "IconGlobe",
+            "\uE781" => "IconLight",
+            "\uE7E7" => "IconBell",
+            "\uE7FC" => "IconController",
+            "\uE83E" => "IconCharging",
+            "\uE850" => "IconBattery",
+            "\uE88E" => "IconUsb",
+            "\uE8AB" or "\uE8BB" => "IconRemap",
+            "\uE8B7" => "IconDevices",
+            "\uE945" => "IconPower",
+            "\uE962" => "IconTouchpad",
+            "\uE968" => "IconLink",
+            "\uE9D9" => "IconDiagnostics",
+            "\uEC4F" => "IconMusic",
+            _ => null
+        };
+        return drawing is not null
+            ? new RoundedIcon { Drawing = IconDrawing(drawing), Style = ResourceStyle("GalaxyRowDrawing") }
+            : new FontIcon { Glyph = glyph, Style = ResourceStyle("GalaxyRowGlyph") };
+    }
 
     private static TextBlock Readout(string text) => new()
     {

@@ -57,6 +57,8 @@ internal static class L10n
             translations[key] = value;
         foreach (var (key, value) in ReadTable("Translations.1.9.txt", 6))
             translations[key] = value;
+        foreach (var (key, value) in ReadTable("Translations.AppUpdates.txt", 6))
+            translations[key] = value;
         return translations;
     }
 

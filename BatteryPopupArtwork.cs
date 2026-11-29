@@ -9,7 +9,7 @@ internal enum BatteryEvent { Low, ChargerConnected, ChargerDisconnected, Disconn
 internal static class BatteryPopupArtwork
 {
     public const int Width = 406;
-    public const int Height = 112;
+    public const int Height = 104;
 
     public static void Draw(Graphics graphics, float scale, BatteryEvent kind, string title, string controller, int? percent)
     {
@@ -21,7 +21,7 @@ internal static class BatteryPopupArtwork
         var bounds = new RectangleF(0.5f, 0.5f, Width - 1, Height - 1);
         using var outline = new GraphicsPath();
         outline.AddRoundedRectangle(bounds, new SizeF(17, 17));
-        using var background = new LinearGradientBrush(bounds, Color.FromArgb(30, 42, 67), Color.FromArgb(22, 25, 43), 35);
+        using var background = new LinearGradientBrush(bounds, Color.FromArgb(30, 41, 61), Color.FromArgb(20, 25, 40), 35);
         graphics.FillPath(background, outline);
 
         Color accent = kind switch
@@ -30,14 +30,12 @@ internal static class BatteryPopupArtwork
             BatteryEvent.Low => Color.FromArgb(255, 207, 116),
             _ => Color.FromArgb(191, 205, 230)
         };
-        var ring = new RectangleF(26, 24, 64, 64);
-        using var ringBorder = new Pen(Color.FromArgb(70, 88, 122), 4);
-        using var ringFill = new SolidBrush(Color.FromArgb(36, 48, 72));
-        graphics.FillEllipse(ringFill, ring);
+        var ring = new RectangleF(24, (Height - 66) / 2f, 66, 66);
+        using var ringBorder = new Pen(Color.FromArgb(69, 84, 112), 3);
         graphics.DrawEllipse(ringBorder, ring);
         if (percent is int level && level > 0)
         {
-            using var meter = new Pen(accent, 4) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+            using var meter = new Pen(accent, 3) { StartCap = LineCap.Round, EndCap = LineCap.Round };
             if (level >= 100)
                 graphics.DrawEllipse(meter, ring);
             else
@@ -45,15 +43,14 @@ internal static class BatteryPopupArtwork
         }
 
         using var center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-        using var iconFont = new Font("Segoe Fluent Icons", 23, FontStyle.Regular, GraphicsUnit.Pixel);
+        using var levelFont = new Font("Segoe UI Semibold", 18, FontStyle.Regular, GraphicsUnit.Pixel);
         using var titleFont = new Font("Segoe UI Semibold", 16, FontStyle.Regular, GraphicsUnit.Pixel);
         using var detailFont = new Font("Segoe UI", 13, FontStyle.Regular, GraphicsUnit.Pixel);
         using var batteryText = new SolidBrush(accent);
         using var detailText = new SolidBrush(Color.FromArgb(190, 202, 220));
-        graphics.DrawString("\uE7FC", iconFont, Brushes.White, new RectangleF(26, 34, 64, 23), center);
-        graphics.DrawString(percent.HasValue ? $"{percent}%" : "—", detailFont, batteryText, new RectangleF(26, 61, 64, 19), center);
+        graphics.DrawString(percent.HasValue ? $"{percent}%" : "—", levelFont, batteryText, ring, center);
 
-        const float left = 113;
+        const float left = 110;
         const int textWidth = Width - (int)left - 17;
         using var lines = new StringFormat { FormatFlags = StringFormatFlags.LineLimit, Trimming = StringTrimming.EllipsisCharacter };
         float titleHeight = Math.Min(59, graphics.MeasureString(title, titleFont, textWidth, lines).Height);

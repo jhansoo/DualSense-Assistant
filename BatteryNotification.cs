@@ -4,6 +4,8 @@ using System.Runtime.InteropServices;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.Windows.AppNotifications;
+using Microsoft.Windows.AppNotifications.Builder;
 using Windows.Graphics;
 
 namespace DS5Dongle.Settings;
@@ -12,10 +14,13 @@ internal sealed class BatteryNotification
 {
     private readonly DispatcherTimer dismiss = new() { Interval = TimeSpan.FromSeconds(5) };
     private readonly Queue<(BatteryEvent Kind, string Controller, int? Percent, bool PlaySound)> pending = new();
+    private readonly Action openWindow;
+    private AppNotificationManager? windowsNotifications;
     private nint window;
 
-    public BatteryNotification()
+    public BatteryNotification(Action openWindow)
     {
+        this.openWindow = openWindow;
         dismiss.Tick += (_, _) =>
         {
             if (pending.TryDequeue(out var next))
@@ -24,6 +29,52 @@ internal sealed class BatteryNotification
                 HidePopup();
         };
     }
+
+    public bool EnableWindowsNotifications()
+    {
+        if (windowsNotifications is not null)
+            return true;
+        try
+        {
+            if (!AppNotificationManager.IsSupported())
+                return false;
+            var manager = AppNotificationManager.Default;
+            manager.NotificationInvoked += OnNotificationInvoked;
+            try
+            {
+                manager.Register();
+                windowsNotifications = manager;
+                return true;
+            }
+            catch
+            {
+                manager.NotificationInvoked -= OnNotificationInvoked;
+                throw;
+            }
+        }
+        catch (Exception error) when (WindowsNotificationUnavailable(error)) { return false; }
+    }
+
+    public bool ShowWindowsNotification(BatteryEvent kind, string controller, int? percent, bool playSound)
+    {
+        if (windowsNotifications is not AppNotificationManager manager)
+            return false;
+        try
+        {
+            string detail = percent is int level ? $"{controller} · {level}%" : controller;
+            var builder = new AppNotificationBuilder().AddText(EventTitle(kind)).AddText(detail);
+            if (!playSound)
+                builder.MuteAudio();
+            manager.Show(builder.BuildNotification());
+            return true;
+        }
+        catch (Exception error) when (WindowsNotificationUnavailable(error)) { return false; }
+    }
+
+    private void OnNotificationInvoked(AppNotificationManager sender, AppNotificationActivatedEventArgs args) => openWindow();
+
+    private static bool WindowsNotificationUnavailable(Exception error) =>
+        error is COMException or UnauthorizedAccessException or InvalidOperationException or NotSupportedException;
 
     public void ShowPopup(BatteryEvent kind, string controller, int? percent, bool playSound)
     {
@@ -38,9 +89,8 @@ internal sealed class BatteryNotification
         DisplayPopup(kind, controller, percent, playSound);
     }
 
-    private void DisplayPopup(BatteryEvent kind, string controller, int? percent, bool playSound)
-    {
-        string title = L10n.Text(kind switch
+    private static string EventTitle(BatteryEvent kind) =>
+        L10n.Text(kind switch
         {
             BatteryEvent.ChargerConnected => "DualSense控制器已连接交流电",
             BatteryEvent.ChargerDisconnected => "DualSense控制器已断开交流电",
@@ -48,6 +98,8 @@ internal sealed class BatteryNotification
             _ => "手柄电量低"
         });
 
+    private void DisplayPopup(BatteryEvent kind, string controller, int? percent, bool playSound)
+    {
         // The native window has no chrome. The bitmap's alpha channel defines its entire visible shape.
         if (window == 0)
         {
@@ -57,7 +109,7 @@ internal sealed class BatteryNotification
                 0, 0, 0, 0, 0, 0, 0, 0);
         }
 
-        if (window == 0 || !DrawPopup(kind, title, controller, percent))
+        if (window == 0 || !DrawPopup(kind, EventTitle(kind), controller, percent))
         {
             HidePopup();
             return;
@@ -139,6 +191,16 @@ internal sealed class BatteryNotification
         {
             DestroyWindow(window);
             window = 0;
+        }
+        if (windowsNotifications is AppNotificationManager manager)
+        {
+            windowsNotifications = null;
+            try
+            {
+                manager.NotificationInvoked -= OnNotificationInvoked;
+                manager.Unregister();
+            }
+            catch (Exception error) when (WindowsNotificationUnavailable(error)) { }
         }
     }
 

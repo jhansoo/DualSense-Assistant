@@ -3,7 +3,8 @@ using System.Text.Json;
 namespace DS5Dongle.Settings;
 
 internal sealed record BatteryOptions(bool LowPopup = false, bool ChargingPopup = false, bool Sound = false,
-    bool Blink = false, int Threshold = 20, bool PlayerLights = false, bool DisconnectPopup = false);
+    bool Blink = false, int Threshold = 20, bool PlayerLights = false, bool DisconnectPopup = false,
+    bool WindowsNotifications = false);
 
 internal enum LightbarEffect { Solid, Breathe, Blink, Neon, Off }
 internal sealed record LightbarOptions(bool Enabled = false, LightbarEffect Effect = LightbarEffect.Solid,
@@ -21,6 +22,7 @@ internal sealed class AppPreferences
     public bool Acrylic { get; set; }
     public bool KeepRunningAfterClose { get; set; }
     public bool AutoUpdate { get; set; } = true;
+    public bool AutoDownloadAppUpdates { get; set; } = true;
     public bool MouseEnabled { get; set; }
     public int MouseSensitivity { get; set; } = 35;
     public bool XboxEnabled { get; set; }

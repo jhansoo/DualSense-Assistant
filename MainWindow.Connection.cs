@@ -11,14 +11,26 @@ namespace DS5Dongle.Settings;
 public sealed partial class MainWindow
 {
     private bool showDongleTutorial;
+    private bool showSettingsStandalone;
 
     private void RenderConnectionGate()
     {
         GateContent.Children.Clear();
-        GateHeading.Text = T("DualSense无线控制器尚未连接。");
+        GateHeading.Text = T("DualSense无线控制器尚未连接。").Replace("DualSense", "DualSense®", StringComparison.Ordinal);
         if (gateNotice is { } message)
-            GateContent.Children.Add(new InfoBar { Title = T(message.Title), Message = T(message.Message), Severity = message.Severity,
-                IsOpen = true, IsClosable = false });
+        {
+            if (busy && message.Severity == InfoBarSeverity.Informational && message.Message.Length == 0)
+            {
+                var loading = CreateLoadingIndicator(22);
+                loading.IsActive = true;
+                var status = LoadingStatusRow(loading, Secondary(message.Title));
+                status.Padding = new Thickness(8);
+                GateContent.Children.Add(status);
+            }
+            else
+                GateContent.Children.Add(new InfoBar { Title = T(message.Title), Message = T(message.Message), Severity = message.Severity,
+                    IsOpen = true, IsClosable = false });
+        }
 
         var options = new StackPanel { Spacing = 8 };
         options.Children.Add(Card("USB 直连", ConnectionText(ConnectionKind.Usb), "\uE88E",
@@ -66,8 +78,21 @@ public sealed partial class MainWindow
         GateContent.Children.Add(new ContentControl { Content = options, HorizontalContentAlignment = HorizontalAlignment.Stretch, IsEnabled = !busy });
         var games = Button("打开游戏库", (_, _) => { showGameLibraryStandalone = true; RenderPage(); });
         games.IsEnabled = !busy;
-        games.HorizontalAlignment = HorizontalAlignment.Right;
-        GateContent.Children.Add(games);
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8,
+            HorizontalAlignment = HorizontalAlignment.Right };
+        var settings = Button("设置", (_, _) =>
+        {
+            showSettingsStandalone = true;
+            page = "app";
+            Notice.IsOpen = false;
+            RenderPage();
+            PageScroll.ChangeView(null, 0, null, true);
+        });
+        settings.IsEnabled = !busy;
+        actions.Children.Add(settings);
+        actions.Children.Add(games);
+        GateContent.Children.Add(actions);
+        GateContent.Children.Add(CreateTrademarkNotice());
     }
 
     private async Task ChooseConnectionAsync(ConnectionKind kind) => await RunAsync("正在查找设备…", async () =>
@@ -109,6 +134,7 @@ public sealed partial class MainWindow
             return;
         session = connected;
         showGameLibraryStandalone = false;
+        showSettingsStandalone = false;
         status = null;
         gateNotice = null;
         page = "device";

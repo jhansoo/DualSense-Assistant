@@ -22,7 +22,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <DefaultLanguage>zh-CN</DefaultLanguage>
-    <Version>1.3.1</Version>
+    <Version>1.4.0</Version>
     <Product>DualSense Assistant</Product>
     <Description>DualSense Assistant</Description>
     <Copyright>Upstream firmware copyright (c) 2026 awalol</Copyright>
@@ -37,7 +37,7 @@
     <Compile Remove="RuntimeSetup\**\*.cs" />
     <EmbeddedResource Include="Translations*.txt" />
     <Content Include="Assets\*.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="Assets\App.ico;Assets\AppIcon.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\App.ico;Assets\AppIcon.png;Assets\dualsense-home.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="THIRD-PARTY-NOTICES.md;LICENSE;ARTWORK-LICENSE.txt;NAudio-LICENSE.txt;ViGEm-LICENSE.txt;Licenses\**\*.txt"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
@@ -52,6 +52,7 @@
     </GetAssemblyIdentity>
     <ItemGroup>
       <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\RuntimeSetup\*.cs" />
+      <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\LoadingDotPattern.cs" />
       <RuntimeSetupAttribute Include="System.Reflection.AssemblyTitleAttribute">
         <_Parameter1>$(AssemblyName)</_Parameter1>
       </RuntimeSetupAttribute>

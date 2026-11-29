@@ -20,7 +20,7 @@ internal static class Upstream
     public const string FirmwareSource = Repository + "/tree/f00b2f738548f6a48a894282eca1c9588cd43907";
     public const string License = Repository + "/blob/f00b2f738548f6a48a894282eca1c9588cd43907/LICENSE";
     public const string AppName = "DualSense Assistant";
-    public const string AppVersion = "1.3.1";
+    public static string AppVersion { get; } = typeof(Upstream).Assembly.GetName().Version!.ToString(3);
     public static Version Baseline { get; } = new(0, 8, 0);
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(12) };
 

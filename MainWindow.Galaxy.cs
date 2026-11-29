@@ -1,8 +1,12 @@
 using Microsoft.UI;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Foundation;
+using Windows.Graphics;
 
 namespace DS5Dongle.Settings;
 
@@ -12,6 +16,7 @@ public sealed partial class MainWindow
     private GalaxyNavButton[] sidebarItems = [];
     private bool railCompact;
     private bool? preferredRailCompact;
+    private RectInt32? titleLanguageRegion;
 
     private void InitializeGalaxyShell()
     {
@@ -23,6 +28,7 @@ public sealed partial class MainWindow
         Root.ActualThemeChanged += (_, _) => StyleWindowCaption();
         Root.Loaded += (_, _) => ReserveCaptionButtons();
         Root.SizeChanged += (_, _) => ReserveCaptionButtons();
+        Chrome.LayoutUpdated += (_, _) => UpdateTitleLanguageRegion();
         StyleWindowCaption();
     }
 
@@ -30,6 +36,35 @@ public sealed partial class MainWindow
     {
         double scale = Root.XamlRoot?.RasterizationScale ?? 1;
         Chrome.Padding = new Thickness(14, 0, AppWindow.TitleBar.RightInset / scale + 10, 0);
+    }
+
+    private void UpdateTitleLanguageRegion()
+    {
+        if (TitleLanguageButton.Visibility != Visibility.Visible)
+        {
+            if (titleLanguageRegion is not null)
+            {
+                InputNonClientPointerSource.GetForWindowId(AppWindow.Id)
+                    .ClearRegionRects(NonClientRegionKind.Passthrough);
+                titleLanguageRegion = null;
+            }
+            return;
+        }
+
+        if (TitleLanguageButton.XamlRoot is not XamlRoot root ||
+            TitleLanguageButton.ActualWidth <= 0 || TitleLanguageButton.ActualHeight <= 0)
+            return;
+
+        double scale = root.RasterizationScale;
+        Rect bounds = TitleLanguageButton.TransformToVisual(null).TransformBounds(
+            new Rect(0, 0, TitleLanguageButton.ActualWidth, TitleLanguageButton.ActualHeight));
+        var region = new RectInt32((int)Math.Round(bounds.X * scale), (int)Math.Round(bounds.Y * scale),
+            (int)Math.Round(bounds.Width * scale), (int)Math.Round(bounds.Height * scale));
+        if (titleLanguageRegion.Equals(region))
+            return;
+        InputNonClientPointerSource.GetForWindowId(AppWindow.Id)
+            .SetRegionRects(NonClientRegionKind.Passthrough, [region]);
+        titleLanguageRegion = region;
     }
 
     private void StyleWindowCaption()
@@ -118,7 +153,7 @@ public sealed partial class MainWindow
 
     private void OnWorkspaceBack(object sender, RoutedEventArgs args)
     {
-        if (page == "licenses" && session is not null)
+        if (page == "licenses" && (session is not null || showSettingsStandalone))
         {
             SelectPage(SettingsPage);
             DispatcherQueue.TryEnqueue(() => aboutOverview?.StartBringIntoView());
@@ -126,6 +161,12 @@ public sealed partial class MainWindow
         }
         showDongleTutorial = false;
         showGameLibraryStandalone = false;
+        if (showSettingsStandalone)
+        {
+            showSettingsStandalone = false;
+            page = "device";
+            Notice.IsOpen = false;
+        }
         RenderPage();
     }
 
@@ -141,7 +182,7 @@ public sealed partial class MainWindow
     private void RenderDeviceOverview(ControllerSession current)
     {
         bool edge = current.Device.Model == "DualSense Edge";
-        DevicePreview.Child = ControllerArtwork(edge, 250, edge ? 234 : 200);
+        DevicePreview.Child = edge ? ControllerArtwork(true, 250, 234) : CreateHomeControllerPhoto();
         DeviceModel.Text = T("您的DualSense控制器");
         ToolTipService.SetToolTip(DeviceModel, current.Device.Model);
         DeviceConnection.Text = T(current.Kind switch
@@ -153,6 +194,27 @@ public sealed partial class MainWindow
         ToolTipService.SetToolTip(DeviceConnection, T(ConnectionText(current.Kind)));
         DeviceDisconnect.Content = T("断开连接");
         UpdateBatteryLabel();
+    }
+
+    private static Canvas CreateHomeControllerPhoto()
+    {
+        // Keep the original pixels and leave a 20px margin around the photo's visible outline.
+        const double width = 1008;
+        const double height = 720;
+        var preview = new Canvas
+        {
+            Width = width, Height = height,
+            Clip = new RectangleGeometry { Rect = new Rect(0, 0, width, height) }
+        };
+        var photo = new Image
+        {
+            Width = 1600, Height = 900, Stretch = Stretch.Uniform,
+            Source = new BitmapImage(new Uri("ms-appx:///Assets/dualsense-home.png"))
+        };
+        Canvas.SetLeft(photo, -296);
+        Canvas.SetTop(photo, -105);
+        preview.Children.Add(photo);
+        return preview;
     }
 
     private async void OnDeviceDisconnect(object sender, RoutedEventArgs args) => await DisconnectAsync();

@@ -1,17 +1,15 @@
-简体中文 (Simplified Chinese)
 # DualSense Assistant
 
-本项目是独立开发的第三方客户端。兼容 awalol 的 DS5Dongle，你也可以继续使用原作者的网页版控制驱动。
-项目与 Sony Interactive Entertainment 没有官方隶属关系。
+本项目是独立开发的第三方客户端，兼容 awalol 的 DS5Dongle。项目与 Sony Interactive Entertainment 或 DS5Dongle 作者没有官方隶属关系。
 
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
 
-DualSense Assistant 1.3.1 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
+DualSense Assistant 1.4.0 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
 
+Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄窗口会自动收起侧栏文字，可用侧栏顶部的按钮手动切换。
 
-
-## 使用DualSense Assistant
+## 使用精简版
 
 设置页底部显示应用名称和版本。「开源许可证」打开独立页面查看第三方组件、来源及许可证原文。
 
@@ -26,15 +24,23 @@ DualSense Assistant 1.3.1 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 
 
 ## 网页与更新
 
+「设置 → 应用更新」会在启动和运行期间检查 DualSense Assistant 的 GitHub 正式发布，并在后台下载通过 SHA-256 校验的安装包。未连接手柄时，也能从连接首页打开设置并手动检查。安装前会询问，使用配套安装器安装的精简版可以勾选「静默安装」。从源代码启动或使用免安装版本时，可打开下载文件夹手动处理。
+
+发布应用更新时，请把项目文件的 `Version` 提高到新版本，使用对应的正式 Release 标签（例如 `v1.4.0`），并附上名为 `DualSense.Assistant_1.4.0-Setup.exe` 的 x64 安装程序。沿用安装包生成器中的显示名称 `DualSense Assistant`。直接打开新版安装程序时，检测到有已登记的旧版本会自动沿用其安装路径，并显示升级进度。无需附上免安装压缩包。
+
 - 「Home → 网页配置工具」会在本机的 Chrome、Edge、Brave、Vivaldi、Opera 或 Chromium 中打开 [上游网页配置](https://ds5.awalol.eu.org/)。
 - 「设置 → DS5 Dongle」中的自动检查更新默认开启。检测到新的正式固件时会显示提示，点击提示里的按钮可打开 [GitHub 发布页](https://github.com/awalol/DS5Dongle/releases)。连接正式版固件时会与其版本比较，其他情况下使用 v0.8.0 作为基准。
 
+## 图形按键映射与说明
+
+- 「按键映射」内可切换 DualSense 和 DualSense Edge 示意图。点击图上源键后，可以用下拉菜单指定输出，也可以点「在图上选择」再点击目标。右侧显示当前映射、单键恢复和已修改列表。修改先保留在草稿，应用或写入闪存时才更新设备。
+- 反馈与音频、性能与电源的问号说明依据上游网页。低于 32 的音频缓冲在双包模式下会出现单包模式建议。[DS5Dongle 0.8 版网页](https://ds5-0.8.awalol.eu.org/#config)
 
 ## 电池与光条
 
 - 设置会话连接后，左下角显示连接方式和手柄电量。百分比来自控制器报告，按固件提供的 10% 档位显示。
 - 侧栏「电池」中的低电量、充电接入与拔出、断开连接弹窗、Windows 提示音、红色闪烁和玩家指示灯电量显示默认关闭。低电量阈值默认 20%，可用滑块设为 1% 至 100%，低电量弹窗和红色光条共用这一阈值。
-- 弹窗在当前活动屏幕右上方显示五秒，设计成不抢键盘焦点。独占全屏游戏可能会盖住桌面悬浮窗。提示音使用 Windows 通知声。
+- 自绘弹窗在当前活动屏幕右上方显示五秒，电量数字位于圆环中央。独占全屏游戏可能会盖住桌面悬浮窗。在「电池」打开「使用 Windows 通知」可改用系统通知，横幅和通知历史由 Windows 管理。
 - 红色闪烁会写入手柄光条颜色，结束时会尝试恢复参考固件的默认颜色。游戏也可写入光条，可能覆盖显示。软件需要保持运行，并在可用的配置会话中接收手柄报告。
 - 侧栏「光条」包含常亮、呼吸、闪烁、霓虹循环和关灯。动画周期可调。检测到全屏应用或已知前台游戏时暂停自定义光条，启用的低电量红色提醒优先。
 
@@ -71,7 +77,19 @@ USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声�
 
 「PS 键打开 Xbox Game Bar」可以独立开启。虚拟控制器开启时映射为 Xbox Guide 键。若 Windows 没有配置用 Guide 键打开 Game Bar，应用使用 Windows + G。
 
+## 界面设置
 
+「设置 → 语言与外观」支持简体中文（中国大陆）、正體中文（臺灣）、English、한국어、日本語、Tiếng Việt、Español、ไทย、粵語（香港）和 Français。可选系统、浅色或深色主题、自定义强调色及 Windows Acrylic 透明磨砂效果。
+
+「关闭窗口后继续运行 DualSense Assistant」默认关闭。开启后，关闭窗口会隐藏到 Windows 系统托盘并显示运行提示。单击托盘图标可找回窗口，右键菜单可彻底退出。
+
+## 固件范围
+
+- 配置协议依据 DS5Dongle `f00b2f7` 和网页 `0.8.1` 分支 `4474e6f`，同时适配上游 v0.7.x 的旧配置布局与 v0.8.0 的映射、快捷键布局。界面按设备返回的布局显示支持的功能。
+- 设备需要支持配置版本 5。v0.6.x 固件使用旧版配置工具。USB 标识相同的直连 DualSense 或 DualSense Edge 需要通过 DS5Dongle 固件报文校验才能进入配置会话。
+- 1.5.2 完成了 Windows x64 编译和通知边缘的离屏检查。三种连接方式、实际桌面上的浮层、灯光、Xbox 驱动和试播留待实机验证。
+- 1.6.0 完成 Windows x64 编译、合成音频分析和游戏安装记录的只读扫描。软件内的手柄操作、震动和游戏启动仍待实机验证。
+- 1.7.0 完成 Windows x64 编译、合成声道与模拟 DualShock 4 报告的离线检查。端到端延迟、触感及游戏识别留待实机验证。
 
 ## 从源码构建
 
@@ -80,10 +98,7 @@ USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声�
 ```powershell
 dotnet publish .\DS5Dongle.Settings.csproj -c Release -r win-x64 -p:Platform=x64 -p:RuntimeIdentifiers=win-x64 -o .\publish
 ```
-## 由衷感谢
-非常感谢awalol的DS5Dongle，给使用DualSense控制器的玩家们提供了巨大的帮助。
-这个项目的初衷是我希望可以把各种零零散散功能的DS适配类的软件整合到一起，也顺便消耗一下感恩节假期用不完的Codex额度 :)。 
-由于我不是CS Major的学生，做不出什么贡献，对此感到很抱歉。多谢大家了。
+
 ## 上游
 
 - [DS5Dongle 固件参考提交](https://github.com/awalol/DS5Dongle/tree/f00b2f738548f6a48a894282eca1c9588cd43907)

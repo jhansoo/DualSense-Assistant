@@ -1,0 +1,614 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DataTemplate x:Key="IconMenu">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="4,6.5">
+                    <LineSegment Point="20,6.5" />
+                </PathFigure>
+                <PathFigure StartPoint="4,12">
+                    <LineSegment Point="17,12" />
+                </PathFigure>
+                <PathFigure StartPoint="4,17.5">
+                    <LineSegment Point="20,17.5" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconController">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5.3,8" IsClosed="True">
+                    <LineSegment Point="18.7,8" />
+                    <QuadraticBezierSegment Point1="20.6,8" Point2="21,10" />
+                    <LineSegment Point="22,15.3" />
+                    <PolyQuadraticBezierSegment Points="22.4,17.7 20.4,18.4 19,18.9 17.8,17.6" />
+                    <PolyLineSegment Points="15.8,15.5 8.2,15.5 6.2,17.6" />
+                    <PolyQuadraticBezierSegment Points="5,18.9 3.6,18.4 1.6,17.7 2,15.3" />
+                    <LineSegment Point="3,10" />
+                    <QuadraticBezierSegment Point1="3.4,8" Point2="5.3,8" />
+                </PathFigure>
+                <PathFigure StartPoint="7,10.5">
+                    <LineSegment Point="7,14" />
+                </PathFigure>
+                <PathFigure StartPoint="5.3,12.25">
+                    <LineSegment Point="8.7,12.25" />
+                </PathFigure>
+                <PathFigure StartPoint="16,12.3">
+                    <LineSegment Point="16.25,12.3" />
+                </PathFigure>
+                <PathFigure StartPoint="18.7,10.9">
+                    <LineSegment Point="18.95,10.9" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconLibrary">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="6,5" IsClosed="True">
+                    <LineSegment Point="9.1,5" />
+                    <QuadraticBezierSegment Point1="10.4,5" Point2="10.4,6.3" />
+                    <LineSegment Point="10.4,9.4" />
+                    <QuadraticBezierSegment Point1="10.4,10.7" Point2="9.1,10.7" />
+                    <LineSegment Point="6,10.7" />
+                    <QuadraticBezierSegment Point1="4.7,10.7" Point2="4.7,9.4" />
+                    <LineSegment Point="4.7,6.3" />
+                    <QuadraticBezierSegment Point1="4.7,5" Point2="6,5" />
+                </PathFigure>
+                <PathFigure StartPoint="14.9,5" IsClosed="True">
+                    <LineSegment Point="18,5" />
+                    <QuadraticBezierSegment Point1="19.3,5" Point2="19.3,6.3" />
+                    <LineSegment Point="19.3,9.4" />
+                    <QuadraticBezierSegment Point1="19.3,10.7" Point2="18,10.7" />
+                    <LineSegment Point="14.9,10.7" />
+                    <QuadraticBezierSegment Point1="13.6,10.7" Point2="13.6,9.4" />
+                    <LineSegment Point="13.6,6.3" />
+                    <QuadraticBezierSegment Point1="13.6,5" Point2="14.9,5" />
+                </PathFigure>
+                <PathFigure StartPoint="6,13.6" IsClosed="True">
+                    <LineSegment Point="9.1,13.6" />
+                    <QuadraticBezierSegment Point1="10.4,13.6" Point2="10.4,14.9" />
+                    <LineSegment Point="10.4,18" />
+                    <QuadraticBezierSegment Point1="10.4,19.3" Point2="9.1,19.3" />
+                    <LineSegment Point="6,19.3" />
+                    <QuadraticBezierSegment Point1="4.7,19.3" Point2="4.7,18" />
+                    <LineSegment Point="4.7,14.9" />
+                    <QuadraticBezierSegment Point1="4.7,13.6" Point2="6,13.6" />
+                </PathFigure>
+                <PathFigure StartPoint="13.8,13.9" IsClosed="True">
+                    <PolyLineSegment Points="19.1,16.45 13.8,19" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconLight">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="9,16" IsClosed="True">
+                    <LineSegment Point="9,14.8" />
+                    <PolyQuadraticBezierSegment Points="7.1,13 7.1,10.7 7.1,6.4 12,6.4 16.9,6.4 16.9,10.7 16.9,13 15,14.8" />
+                    <LineSegment Point="15,16" />
+                </PathFigure>
+                <PathFigure StartPoint="10,19">
+                    <LineSegment Point="14,19" />
+                </PathFigure>
+                <PathFigure StartPoint="12,2.5">
+                    <LineSegment Point="12,3.8" />
+                </PathFigure>
+                <PathFigure StartPoint="3.2,6.2">
+                    <LineSegment Point="4.4,7.2" />
+                </PathFigure>
+                <PathFigure StartPoint="20.8,6.2">
+                    <LineSegment Point="19.6,7.2" />
+                </PathFigure>
+                <PathFigure StartPoint="2.9,12.2">
+                    <LineSegment Point="4.2,12.2" />
+                </PathFigure>
+                <PathFigure StartPoint="19.8,12.2">
+                    <LineSegment Point="21.1,12.2" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconBattery">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5,7.4" IsClosed="True">
+                    <LineSegment Point="17.5,7.4" />
+                    <QuadraticBezierSegment Point1="19.4,7.4" Point2="19.4,9.3" />
+                    <LineSegment Point="19.4,14.7" />
+                    <QuadraticBezierSegment Point1="19.4,16.6" Point2="17.5,16.6" />
+                    <LineSegment Point="5,16.6" />
+                    <QuadraticBezierSegment Point1="3.1,16.6" Point2="3.1,14.7" />
+                    <LineSegment Point="3.1,9.3" />
+                    <QuadraticBezierSegment Point1="3.1,7.4" Point2="5,7.4" />
+                </PathFigure>
+                <PathFigure StartPoint="21.6,10.6">
+                    <LineSegment Point="21.6,13.4" />
+                </PathFigure>
+                <PathFigure StartPoint="6.4,12">
+                    <LineSegment Point="11.2,12" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconCharging">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5,7.4" IsClosed="True">
+                    <LineSegment Point="17.5,7.4" />
+                    <QuadraticBezierSegment Point1="19.4,7.4" Point2="19.4,9.3" />
+                    <LineSegment Point="19.4,14.7" />
+                    <QuadraticBezierSegment Point1="19.4,16.6" Point2="17.5,16.6" />
+                    <LineSegment Point="5,16.6" />
+                    <QuadraticBezierSegment Point1="3.1,16.6" Point2="3.1,14.7" />
+                    <LineSegment Point="3.1,9.3" />
+                    <QuadraticBezierSegment Point1="3.1,7.4" Point2="5,7.4" />
+                </PathFigure>
+                <PathFigure StartPoint="21.6,10.6">
+                    <LineSegment Point="21.6,13.4" />
+                </PathFigure>
+                <PathFigure StartPoint="12,9.3">
+                    <PolyLineSegment Points="9.6,12.3 12.8,12.3 11,14.7" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconDiagnostics">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="6,4.8" IsClosed="True">
+                    <LineSegment Point="18,4.8" />
+                    <QuadraticBezierSegment Point1="20.4,4.8" Point2="20.4,7.2" />
+                    <LineSegment Point="20.4,16.8" />
+                    <QuadraticBezierSegment Point1="20.4,19.2" Point2="18,19.2" />
+                    <LineSegment Point="6,19.2" />
+                    <QuadraticBezierSegment Point1="3.6,19.2" Point2="3.6,16.8" />
+                    <LineSegment Point="3.6,7.2" />
+                    <QuadraticBezierSegment Point1="3.6,4.8" Point2="6,4.8" />
+                </PathFigure>
+                <PathFigure StartPoint="6.7,12">
+                    <PolyLineSegment Points="9.1,12 10.8,8.9 13.1,15 14.8,12 17.3,12" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconTouchpad">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="6.2,5" IsClosed="True">
+                    <LineSegment Point="17.8,5" />
+                    <QuadraticBezierSegment Point1="20,5" Point2="20,7.2" />
+                    <LineSegment Point="20,16.8" />
+                    <QuadraticBezierSegment Point1="20,19" Point2="17.8,19" />
+                    <LineSegment Point="6.2,19" />
+                    <QuadraticBezierSegment Point1="4,19" Point2="4,16.8" />
+                    <LineSegment Point="4,7.2" />
+                    <QuadraticBezierSegment Point1="4,5" Point2="6.2,5" />
+                </PathFigure>
+                <PathFigure StartPoint="4.6,14.8">
+                    <LineSegment Point="19.4,14.8" />
+                </PathFigure>
+                <PathFigure StartPoint="12,15.4">
+                    <LineSegment Point="12,18.4" />
+                </PathFigure>
+                <PathFigure StartPoint="10.5,10.2">
+                    <PolyLineSegment Points="12.1,8.6 13.7,10.2" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconMusic">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="9.2,15.8">
+                    <PolyLineSegment Points="9.2,6.2 18.7,4.5 18.7,14" />
+                </PathFigure>
+                <PathFigure StartPoint="9.2,8.8">
+                    <LineSegment Point="18.7,7.1" />
+                </PathFigure>
+                <PathFigure StartPoint="9.2,15.8" IsClosed="True">
+                    <PolyBezierSegment Points="9.2,17.3 7.9,18.2 6.3,18.2 4.8,18.2 4,17.4 4,16.4 4,15.2 5.3,14.4 6.9,14.4 8.2,14.4 9.2,15 9.2,15.8" />
+                </PathFigure>
+                <PathFigure StartPoint="18.7,14" IsClosed="True">
+                    <PolyBezierSegment Points="18.7,15.4 17.4,16.4 15.8,16.4 14.3,16.4 13.5,15.6 13.5,14.5 13.5,13.3 14.8,12.5 16.4,12.5 17.7,12.5 18.7,13.1 18.7,14" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconCompatibility">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="9,4.5">
+                    <LineSegment Point="18.2,4.5" />
+                    <QuadraticBezierSegment Point1="20.4,4.5" Point2="20.4,6.7" />
+                    <LineSegment Point="20.4,14" />
+                    <QuadraticBezierSegment Point1="20.4,16.2" Point2="18.2,16.2" />
+                    <LineSegment Point="16,16.2" />
+                </PathFigure>
+                <PathFigure StartPoint="8,8" IsClosed="True">
+                    <LineSegment Point="14,8" />
+                    <QuadraticBezierSegment Point1="16,8" Point2="16,10" />
+                    <LineSegment Point="16,17.5" />
+                    <QuadraticBezierSegment Point1="16,19.5" Point2="14,19.5" />
+                    <LineSegment Point="6,19.5" />
+                    <QuadraticBezierSegment Point1="4,19.5" Point2="4,17.5" />
+                    <LineSegment Point="4,10" />
+                    <QuadraticBezierSegment Point1="4,8" Point2="6,8" />
+                </PathFigure>
+                <PathFigure StartPoint="7.2,13.9">
+                    <PolyLineSegment Points="9.25,15.9 12.9,12.1" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconSpeaker">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="4,9.6" IsClosed="True">
+                    <PolyLineSegment Points="7,9.6 11.8,5.8 11.8,18.2 7,14.4 4,14.4" />
+                </PathFigure>
+                <PathFigure StartPoint="15,9.4">
+                    <QuadraticBezierSegment Point1="17.7,12" Point2="15,14.6" />
+                </PathFigure>
+                <PathFigure StartPoint="17.8,6.5">
+                    <QuadraticBezierSegment Point1="23,12" Point2="17.8,17.5" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconPower">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="13.6,3.4" IsClosed="True">
+                    <PolyLineSegment Points="5.8,13 11.2,13 10.4,20.6 18.3,10.6 12.9,10.6" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconRemap">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="4.5,8.2">
+                    <LineSegment Point="18.9,8.2" />
+                </PathFigure>
+                <PathFigure StartPoint="15.7,4.9">
+                    <PolyLineSegment Points="19,8.2 15.7,11.5" />
+                </PathFigure>
+                <PathFigure StartPoint="19.5,15.8">
+                    <LineSegment Point="5.1,15.8" />
+                </PathFigure>
+                <PathFigure StartPoint="8.3,12.5">
+                    <PolyLineSegment Points="5,15.8 8.3,19.1" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconKeyboard">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5.3,6.2" IsClosed="True">
+                    <LineSegment Point="18.7,6.2" />
+                    <QuadraticBezierSegment Point1="20.8,6.2" Point2="20.8,8.3" />
+                    <LineSegment Point="20.8,15.7" />
+                    <QuadraticBezierSegment Point1="20.8,17.8" Point2="18.7,17.8" />
+                    <LineSegment Point="5.3,17.8" />
+                    <QuadraticBezierSegment Point1="3.2,17.8" Point2="3.2,15.7" />
+                    <LineSegment Point="3.2,8.3" />
+                    <QuadraticBezierSegment Point1="3.2,6.2" Point2="5.3,6.2" />
+                </PathFigure>
+                <PathFigure StartPoint="6.8,9.8">
+                    <LineSegment Point="7,9.8" />
+                </PathFigure>
+                <PathFigure StartPoint="10.2,9.8">
+                    <LineSegment Point="10.4,9.8" />
+                </PathFigure>
+                <PathFigure StartPoint="13.6,9.8">
+                    <LineSegment Point="13.8,9.8" />
+                </PathFigure>
+                <PathFigure StartPoint="17,9.8">
+                    <LineSegment Point="17.2,9.8" />
+                </PathFigure>
+                <PathFigure StartPoint="6.8,13.7">
+                    <LineSegment Point="7,13.7" />
+                </PathFigure>
+                <PathFigure StartPoint="10.1,13.7">
+                    <LineSegment Point="14,13.7" />
+                </PathFigure>
+                <PathFigure StartPoint="17,13.7">
+                    <LineSegment Point="17.2,13.7" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconSettings">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="4.1,6.3">
+                    <LineSegment Point="7.9,6.3" />
+                </PathFigure>
+                <PathFigure StartPoint="11.4,6.3">
+                    <LineSegment Point="19.9,6.3" />
+                </PathFigure>
+                <PathFigure StartPoint="4.1,12">
+                    <LineSegment Point="12.4,12" />
+                </PathFigure>
+                <PathFigure StartPoint="15.9,12">
+                    <LineSegment Point="19.9,12" />
+                </PathFigure>
+                <PathFigure StartPoint="4.1,17.7">
+                    <LineSegment Point="7.9,17.7" />
+                </PathFigure>
+                <PathFigure StartPoint="11.4,17.7">
+                    <LineSegment Point="19.9,17.7" />
+                </PathFigure>
+                <PathFigure StartPoint="11.4,6.3" IsClosed="True">
+                    <ArcSegment Point="8,6.3" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                    <ArcSegment Point="11.4,6.3" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                </PathFigure>
+                <PathFigure StartPoint="15.9,12" IsClosed="True">
+                    <ArcSegment Point="12.5,12" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                    <ArcSegment Point="15.9,12" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                </PathFigure>
+                <PathFigure StartPoint="11.4,17.7" IsClosed="True">
+                    <ArcSegment Point="8,17.7" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                    <ArcSegment Point="11.4,17.7" Size="1.7,1.7" RotationAngle="0" IsLargeArc="False" SweepDirection="Clockwise" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconLink">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="9.8,8.7">
+                    <LineSegment Point="12.5,6" />
+                    <QuadraticBezierSegment Point1="14.8,3.7" Point2="17.3,5.9" />
+                    <LineSegment Point="18.2,6.8" />
+                    <QuadraticBezierSegment Point1="20.5,9.2" Point2="18.2,11.6" />
+                    <LineSegment Point="15.3,14.5" />
+                </PathFigure>
+                <PathFigure StartPoint="14.2,15.3">
+                    <LineSegment Point="11.5,18" />
+                    <QuadraticBezierSegment Point1="9.2,20.3" Point2="6.7,18.1" />
+                    <LineSegment Point="5.8,17.2" />
+                    <QuadraticBezierSegment Point1="3.5,14.8" Point2="5.8,12.4" />
+                    <LineSegment Point="8.7,9.5" />
+                </PathFigure>
+                <PathFigure StartPoint="9.5,14.5">
+                    <LineSegment Point="14.5,9.5" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconBluetooth">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="12,3.4">
+                    <PolyLineSegment Points="12,20.6 17,16.2 6.8,7.5" />
+                </PathFigure>
+                <PathFigure StartPoint="6.8,16.5">
+                    <PolyLineSegment Points="17,7.8 12,3.4" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconUsb">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="9,4.1" IsClosed="True">
+                    <PolyLineSegment Points="15,4.1 15,8.3 9,8.3" />
+                </PathFigure>
+                <PathFigure StartPoint="7.5,8.3" IsClosed="True">
+                    <PolyLineSegment Points="16.5,8.3 16.5,12.6" />
+                    <QuadraticBezierSegment Point1="16.5,16.1" Point2="13.1,16.1" />
+                    <LineSegment Point="10.9,16.1" />
+                    <QuadraticBezierSegment Point1="7.5,16.1" Point2="7.5,12.6" />
+                </PathFigure>
+                <PathFigure StartPoint="12,16.1">
+                    <LineSegment Point="12,20" />
+                </PathFigure>
+                <PathFigure StartPoint="10.7,5.6">
+                    <LineSegment Point="10.7,6.6" />
+                </PathFigure>
+                <PathFigure StartPoint="13.3,5.6">
+                    <LineSegment Point="13.3,6.6" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconDevices">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="4.4,6" IsClosed="True">
+                    <LineSegment Point="16.7,6" />
+                    <QuadraticBezierSegment Point1="18.1,6" Point2="18.1,7.4" />
+                    <PolyLineSegment Points="18.1,15.3 4.4,15.3" />
+                    <QuadraticBezierSegment Point1="3,15.3" Point2="3,13.9" />
+                    <LineSegment Point="3,7.4" />
+                    <QuadraticBezierSegment Point1="3,6" Point2="4.4,6" />
+                </PathFigure>
+                <PathFigure StartPoint="7.5,18">
+                    <LineSegment Point="13.6,18" />
+                </PathFigure>
+                <PathFigure StartPoint="10.6,15.3">
+                    <LineSegment Point="10.6,18" />
+                </PathFigure>
+                <PathFigure StartPoint="17.5,9.5" IsClosed="True">
+                    <LineSegment Point="20,9.5" />
+                    <QuadraticBezierSegment Point1="21,9.5" Point2="21,10.5" />
+                    <LineSegment Point="21,17.5" />
+                    <QuadraticBezierSegment Point1="21,18.5" Point2="20,18.5" />
+                    <LineSegment Point="17.5,18.5" />
+                    <QuadraticBezierSegment Point1="16.5,18.5" Point2="16.5,17.5" />
+                    <LineSegment Point="16.5,10.5" />
+                    <QuadraticBezierSegment Point1="16.5,9.5" Point2="17.5,9.5" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconBack">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="12,5.8">
+                    <PolyLineSegment Points="5.8,12 12,18.2" />
+                </PathFigure>
+                <PathFigure StartPoint="6.4,12">
+                    <LineSegment Point="19,12" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconRefresh">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="19.6,10.2">
+                    <ArcSegment Point="19.2,15.3" Size="7.8,7.8" RotationAngle="0" IsLargeArc="True" SweepDirection="Counterclockwise" />
+                </PathFigure>
+                <PathFigure StartPoint="19.7,4.8">
+                    <PolyLineSegment Points="19.7,10.2 14.4,10.2" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconCheck">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5.3,12.1">
+                    <PolyLineSegment Points="9.5,16.3 18.7,7.2" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconSave">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="6.2,4.4" IsClosed="True">
+                    <PolyLineSegment Points="16,4.4 19.6,8 19.6,17.8" />
+                    <QuadraticBezierSegment Point1="19.6,19.6" Point2="17.8,19.6" />
+                    <LineSegment Point="6.2,19.6" />
+                    <QuadraticBezierSegment Point1="4.4,19.6" Point2="4.4,17.8" />
+                    <LineSegment Point="4.4,6.2" />
+                    <QuadraticBezierSegment Point1="4.4,4.4" Point2="6.2,4.4" />
+                </PathFigure>
+                <PathFigure StartPoint="8,4.6">
+                    <PolyLineSegment Points="8,9.7 15.8,9.7 15.8,4.6" />
+                </PathFigure>
+                <PathFigure StartPoint="8,19.4">
+                    <PolyLineSegment Points="8,14.2 16,14.2 16,19.4" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconGlobe">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="20.4,12" IsClosed="True">
+                    <ArcSegment Point="3.6,12" Size="8.4,8.4" RotationAngle="0" IsLargeArc="True" SweepDirection="Clockwise" />
+                    <ArcSegment Point="20.4,12" Size="8.4,8.4" RotationAngle="0" IsLargeArc="True" SweepDirection="Clockwise" />
+                </PathFigure>
+                <PathFigure StartPoint="4,12">
+                    <LineSegment Point="20,12" />
+                </PathFigure>
+                <PathFigure StartPoint="12,3.8">
+                    <BezierSegment Point1="7.2,7.2" Point2="7.2,16.8" Point3="12,20.2" />
+                </PathFigure>
+                <PathFigure StartPoint="12,3.8">
+                    <BezierSegment Point1="16.8,7.2" Point2="16.8,16.8" Point3="12,20.2" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IconBell">
+        <Path>
+            <Path.Data>
+                <PathGeometry>
+                <PathFigure StartPoint="5.4,16.1" IsClosed="True">
+                    <LineSegment Point="18.6,16.1" />
+                    <QuadraticBezierSegment Point1="16.9,14.1" Point2="16.9,12" />
+                    <LineSegment Point="16.9,9.7" />
+                    <PolyQuadraticBezierSegment Points="16.9,5.5 12,5.5 7.1,5.5 7.1,9.7" />
+                    <LineSegment Point="7.1,12" />
+                    <QuadraticBezierSegment Point1="7.1,14.1" Point2="5.4,16.1" />
+                </PathFigure>
+                <PathFigure StartPoint="10.3,19.3">
+                    <QuadraticBezierSegment Point1="12,20.8" Point2="13.7,19.3" />
+                </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+    </DataTemplate>
+</ResourceDictionary>
