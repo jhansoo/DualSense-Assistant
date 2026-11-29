@@ -1,6 +1,6 @@
 # DualSense Assistant
 
-本项目是独立开发的第三方客户端，兼容 awalol 的 DS5Dongle。项目与 Sony Interactive Entertainment 或 DS5Dongle 作者没有官方隶属关系。
+本项目是独立开发的第三方客户端，兼容 awalol 的 DS5Dongle。项目与 Sony Interactive Entertainment 没有官方隶属关系。
 
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
