@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RootNamespace>DS5Dongle.Settings</RootNamespace>
+    <AssemblyName>DualSense Assistant</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefaultLanguage>zh-CN</DefaultLanguage>
+    <Version>1.3.1</Version>
+    <Product>DualSense Assistant</Product>
+    <Description>DualSense Assistant</Description>
+    <Copyright>Upstream firmware copyright (c) 2026 awalol</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" />
+    <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+    <Compile Remove="RuntimeSetup\**\*.cs" />
+    <EmbeddedResource Include="Translations*.txt" />
+    <Content Include="Assets\*.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\App.ico;Assets\AppIcon.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="THIRD-PARTY-NOTICES.md;LICENSE;ARTWORK-LICENSE.txt;NAudio-LICENSE.txt;ViGEm-LICENSE.txt;Licenses\**\*.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PublishRuntimeSetup" AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'false' and '$(WindowsAppSDKSelfContained)' == 'false'">
+    <PropertyGroup>
+      <RuntimeSetupOutput>$(IntermediateOutputPath)RuntimeSetup\</RuntimeSetupOutput>
+      <RuntimeSetupCompiler>$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319\csc.exe</RuntimeSetupCompiler>
+    </PropertyGroup>
+    <GetAssemblyIdentity AssemblyFiles="$(TargetPath)">
+      <Output TaskParameter="Assemblies" ItemName="RuntimeSetupMainAssembly" />
+    </GetAssemblyIdentity>
+    <ItemGroup>
+      <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\RuntimeSetup\*.cs" />
+      <RuntimeSetupAttribute Include="System.Reflection.AssemblyTitleAttribute">
+        <_Parameter1>$(AssemblyName)</_Parameter1>
+      </RuntimeSetupAttribute>
+      <RuntimeSetupAttribute Include="System.Reflection.AssemblyProductAttribute">
+        <_Parameter1>$(Product)</_Parameter1>
+      </RuntimeSetupAttribute>
+      <RuntimeSetupAttribute Include="System.Reflection.AssemblyFileVersionAttribute">
+        <_Parameter1>@(RuntimeSetupMainAssembly->'%(Version)')</_Parameter1>
+      </RuntimeSetupAttribute>
+      <RuntimeSetupAttribute Include="System.Reflection.AssemblyVersionAttribute">
+        <_Parameter1>@(RuntimeSetupMainAssembly->'%(Version)')</_Parameter1>
+      </RuntimeSetupAttribute>
+    </ItemGroup>
+    <MakeDir Directories="$(RuntimeSetupOutput)" />
+    <WriteCodeFragment Language="C#" AssemblyAttributes="@(RuntimeSetupAttribute)" OutputFile="$(RuntimeSetupOutput)AssemblyInfo.cs" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="&quot;$(RuntimeSetupCompiler)&quot; /nologo /target:winexe /platform:x64 /optimize /warnaserror /reference:System.Windows.Forms.dll,System.Drawing.dll,System.Net.Http.dll,System.Web.Extensions.dll /win32icon:&quot;$(MSBuildProjectDirectory)\$(ApplicationIcon)&quot; /win32manifest:&quot;$(MSBuildProjectDirectory)\$(ApplicationManifest)&quot; /out:&quot;$(RuntimeSetupOutput)$(AssemblyName).exe&quot; @(RuntimeSetupSource->'&quot;%(FullPath)&quot;', ' ') &quot;$(RuntimeSetupOutput)AssemblyInfo.cs&quot;" />
+    <Copy SourceFiles="$(RuntimeSetupOutput)$(AssemblyName).exe" DestinationFiles="$(PublishDir)$(AssemblyName).exe" />
+  </Target>
+  <Target Name="PlaceAppInRuntimeSetupFolder" AfterTargets="ComputeFilesToPublish" BeforeTargets="CopyFilesToPublishDirectory"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'false' and '$(WindowsAppSDKSelfContained)' == 'false'">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)">
+        <RelativePath>app\%(ResolvedFileToPublish.RelativePath)</RelativePath>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

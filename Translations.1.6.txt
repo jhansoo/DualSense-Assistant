@@ -1,0 +1,37 @@
+# Simplified Chinese | English | Korean | Japanese | Vietnamese | Spanish
+游戏库|Game library|게임 라이브러리|ゲームライブラリ|Thư viện trò chơi|Biblioteca de juegos
+打开游戏库|Open game library|게임 라이브러리 열기|ゲームライブラリを開く|Mở thư viện trò chơi|Abrir biblioteca de juegos
+搜索游戏|Search games|게임 검색|ゲームを検索|Tìm trò chơi|Buscar juegos
+刷新游戏库|Refresh library|라이브러리 새로 고침|ライブラリを更新|Làm mới thư viện|Actualizar biblioteca
+已安装游戏|Installed games|설치된 게임|インストール済みゲーム|Trò chơi đã cài đặt|Juegos instalados
+正在查找已安装的游戏…|Finding installed games…|설치된 게임을 찾는 중…|インストール済みゲームを検索中…|Đang tìm trò chơi đã cài đặt…|Buscando juegos instalados…
+{0} 款游戏|{0} games|게임 {0}개|ゲーム {0} 本|{0} trò chơi|{0} juegos
+没有符合搜索条件的游戏。|No games match your search.|검색에 일치하는 게임이 없습니다.|検索条件に一致するゲームがありません。|Không có trò chơi phù hợp với tìm kiếm.|No hay juegos que coincidan con la búsqueda.
+未找到支持的已安装游戏。|No supported installed games found.|지원되는 설치 게임을 찾지 못했습니다.|対応するインストール済みゲームが見つかりませんでした。|Không tìm thấy trò chơi đã cài đặt nào được hỗ trợ.|No se encontraron juegos instalados compatibles.
+启动 {0}|Launch {0}|{0} 실행|{0} を起動|Khởi chạy {0}|Iniciar {0}
+无法启动 {0}|Could not launch {0}|{0}을(를) 실행할 수 없음|{0} を起動できませんでした|Không thể khởi chạy {0}|No se pudo iniciar {0}
+游戏启动文件已不存在。请刷新游戏库。|The game launch file is missing. Refresh the library.|게임 실행 파일이 없습니다. 라이브러리를 새로 고치세요.|起動ファイルが見つかりません。ライブラリを更新してください。|Tệp khởi chạy trò chơi không còn tồn tại. Hãy làm mới thư viện.|Ya no existe el archivo de inicio. Actualiza la biblioteca.
+Windows 游戏快捷方式|Windows game shortcuts|Windows 게임 바로 가기|Windows ゲームのショートカット|Lối tắt trò chơi Windows|Accesos directos de juegos de Windows
+音频转震动|Audio vibration|오디오 진동 변환|音声連動振動|Rung theo âm thanh|Vibración por audio
+启用音频转震动|Enable audio vibration|오디오 진동 변환 사용|音声連動振動を有効にする|Bật rung theo âm thanh|Activar vibración por audio
+将 Windows 默认播放设备的声音转换为普通震动。音乐、视频和其他应用的播放声音都可触发。|Convert the audio from the default Windows playback device into standard vibration. Music, video, and other apps can trigger it.|Windows 기본 재생 장치의 소리를 일반 진동으로 변환합니다. 음악, 동영상 및 기타 앱의 소리로 작동합니다.|Windows の既定の再生デバイスの音を通常の振動に変換します。音楽、動画、その他のアプリの音に反応します。|Chuyển âm thanh từ thiết bị phát mặc định của Windows thành rung thông thường. Nhạc, video và ứng dụng khác đều có thể kích hoạt.|Convierte el sonido del dispositivo de reproducción predeterminado de Windows en vibración estándar. Funciona con música, vídeos y otras aplicaciones.
+音频震动强度|Audio vibration strength|오디오 진동 강도|音声連動振動の強さ|Cường độ rung theo âm thanh|Intensidad de vibración por audio
+音频转震动状态|Audio vibration status|오디오 진동 상태|音声連動振動の状態|Trạng thái rung theo âm thanh|Estado de vibración por audio
+停止播放时会自动停止震动。音频只在本机处理。|Vibration stops automatically when playback stops. Audio is processed locally.|재생이 멈추면 진동도 자동으로 중지됩니다. 오디오는 이 PC에서만 처리합니다.|再生が終わると振動も自動で止まります。音声はこの PC 内で処理されます。|Rung tự dừng khi ngừng phát. Âm thanh chỉ được xử lý trên máy này.|La vibración se detiene al parar la reproducción. El audio se procesa localmente.
+正在监听系统播放音频|Listening to system playback|시스템 재생 오디오 수신 중|システム再生音声を取得中|Đang nhận âm thanh phát của hệ thống|Escuchando la reproducción del sistema
+音频转震动未能启动或已中断|Audio vibration could not start or was interrupted|오디오 진동을 시작할 수 없거나 중단됨|音声連動振動を開始できなかったか中断されました|Không thể bắt đầu rung theo âm thanh hoặc đã bị gián đoạn|La vibración por audio no se inició o se interrumpió
+系统音频输出已中断。|System audio output was interrupted.|시스템 오디오 출력이 중단되었습니다.|システムの音声出力が中断されました。|Đầu ra âm thanh hệ thống đã bị gián đoạn.|Se ha interrumpido la salida de audio del sistema.
+当前音频输出格式无法用于震动。|The current audio format cannot be used for vibration.|현재 오디오 형식은 진동에 사용할 수 없습니다.|現在の音声形式は振動に使用できません。|Không thể dùng định dạng đầu ra hiện tại để tạo rung.|El formato de audio actual no se puede usar para vibración.
+手柄导航|Controller navigation|컨트롤러 탐색|コントローラーナビゲーション|Điều hướng bằng tay cầm|Navegación con mando
+使用手柄操控界面|Navigate with the controller|컨트롤러로 인터페이스 조작|コントローラーで操作する|Điều hướng bằng tay cầm|Usar el mando para navegar
+方向键或左摇杆移动焦点，L1 返回侧栏。默认按 × 确认、按 ○ 返回。|Use the D-pad or left stick to move focus. L1 returns to the sidebar. By default, × confirms and ○ goes back.|방향키 또는 왼쪽 스틱으로 이동하고 L1으로 사이드바로 돌아갑니다. 기본적으로 ×는 확인, ○는 뒤로 가기입니다.|方向キーまたは左スティックでフォーカスを移動し、L1 でサイドバーに戻ります。標準では × が決定、○ が戻るです。|Dùng nút hướng hoặc cần trái để di chuyển tiêu điểm, L1 để về thanh bên. Mặc định × xác nhận và ○ quay lại.|Usa la cruceta o el stick izquierdo para mover el foco. L1 vuelve a la barra lateral. Por defecto, × confirma y ○ vuelve.
+交换 ○ 和 × 的界面功能|Swap ○ and × in the app|앱에서 ○와 × 기능 바꾸기|アプリ内で ○ と × の操作を入れ替える|Đổi chức năng ○ và × trong ứng dụng|Intercambiar ○ y × en la aplicación
+只交换界面的确认与返回。调试时仍长按物理 ○ 退出。|Swap Confirm and Back in the app. Hold the physical ○ to leave Diagnostics.|앱의 확인과 뒤로 가기를 바꿉니다. 진단을 종료하려면 실제 ○를 길게 누르세요.|アプリ内の決定と戻るを入れ替えます。診断から戻るときは物理ボタン ○ を長押しします。|Đổi xác nhận và quay lại trong ứng dụng. Giữ nút ○ vật lý để thoát chẩn đoán.|Intercambia Confirmar y Atrás en la aplicación. Mantén pulsado el botón físico ○ para salir del diagnóstico.
+长按 ○ 约一秒退出调试。其他按键仅用于测试。|Hold ○ for about one second to exit Diagnostics. Other buttons are used only for testing.|○를 약 1초간 눌러 진단을 종료합니다. 다른 버튼은 테스트에만 사용됩니다.|○ を約1秒長押しすると診断を終了します。他のボタンはテストにのみ使われます。|Giữ ○ khoảng một giây để thoát chẩn đoán. Các nút khác chỉ dùng để kiểm tra.|Mantén pulsado ○ alrededor de un segundo para salir del diagnóstico. Los demás botones se usan solo para las pruebas.
+捕捉时短按 ○ 可选中该键，长按 ○ 约一秒可取消捕捉。|Tap ○ to capture it. Hold ○ for about one second to cancel.|○를 짧게 누르면 해당 버튼을 캡처합니다. 약 1초간 길게 누르면 취소합니다.|○ を短く押すと割り当て、約1秒長押しするとキャンセルします。|Bấm nhanh ○ để ghi nhận. Giữ ○ khoảng một giây để hủy.|Pulsa ○ brevemente para capturarlo. Mantenlo pulsado alrededor de un segundo para cancelar.
+已取消按键捕捉|Button capture cancelled|버튼 캡처 취소됨|ボタン入力の取得をキャンセルしました|Đã hủy ghi nhận nút|Captura de botón cancelada
+交换 ○ 和 ×|Swap ○ and ×|○와 × 바꾸기|○ と × を入れ替える|Đổi ○ và ×|Intercambiar ○ y ×
+已更新按键映射草稿|Button mapping draft updated|버튼 매핑 초안 업데이트됨|ボタン割り当ての下書きを更新しました|Đã cập nhật bản nháp ánh xạ nút|Borrador de asignación actualizado
+应用或写入闪存后，映射会在手柄上生效。|Apply or save to flash to activate the mapping.|적용하거나 플래시에 쓰면 매핑이 활성화됩니다.|適用するかフラッシュに書き込むと割り当てが有効になります。|Áp dụng hoặc ghi vào bộ nhớ flash để kích hoạt ánh xạ.|Aplica o guarda en la memoria flash para activar la asignación.
+交换 Xbox 模拟的 ○ 和 ×|Swap ○ and × in Xbox emulation|Xbox 에뮬레이션에서 ○와 × 바꾸기|Xbox エミュレーションで ○ と × を入れ替える|Đổi ○ và × trong giả lập Xbox|Intercambiar ○ y × en la emulación de Xbox
+在虚拟 Xbox 控制器上交换对应的 A 和 B。|Swap the corresponding A and B buttons on the virtual Xbox controller.|가상 Xbox 컨트롤러의 해당 A 버튼과 B 버튼을 바꿉니다.|仮想 Xbox コントローラーの対応する A と B を入れ替えます。|Đổi hai nút A và B tương ứng trên tay cầm Xbox ảo.|Intercambia los botones A y B correspondientes del mando Xbox virtual.

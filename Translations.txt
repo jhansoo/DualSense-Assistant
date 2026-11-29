@@ -1,0 +1,443 @@
+# Simplified Chinese | English | Korean | Japanese | Vietnamese | Spanish
+设备|Device|장치|デバイス|Thiết bị|Dispositivo
+反馈与音频|Feedback and audio|피드백 및 오디오|フィードバックと音声|Phản hồi và âm thanh|Respuesta y audio
+性能与电源|Performance and power|성능 및 전원|パフォーマンスと電源|Hiệu năng và nguồn|Rendimiento y energía
+按键映射|Button mapping|버튼 매핑|ボタン割り当て|Gán nút|Asignación de botones
+快捷键|Shortcuts|단축키|ショートカット|Phím tắt|Atajos
+电池与光条|Battery and light bar|배터리 및 라이트 바|バッテリーとライトバー|Pin và dải đèn|Batería y barra luminosa
+应用设置|App settings|앱 설정|アプリ設定|Cài đặt ứng dụng|Ajustes de la aplicación
+应用|Apply|적용|適用|Áp dụng|Aplicar
+写入闪存|Save to flash|플래시에 저장|フラッシュに保存|Lưu vào bộ nhớ flash|Guardar en memoria flash
+重新读取|Reload|다시 읽기|再読み込み|Đọc lại|Volver a leer
+开|On|켜기|オン|Bật|Activado
+关|Off|끄기|オフ|Tắt|Desactivado
+取消|Cancel|취소|キャンセル|Hủy|Cancelar
+确定|OK|확인|OK|Xác nhận|Aceptar
+语言与外观|Language and appearance|언어 및 모양|言語と外観|Ngôn ngữ và giao diện|Idioma y apariencia
+界面语言|Display language|표시 언어|表示言語|Ngôn ngữ hiển thị|Idioma de la interfaz
+应用外观|App theme|앱 테마|アプリのテーマ|Chủ đề ứng dụng|Tema de la aplicación
+跟随 Windows|Use Windows setting|Windows 설정 따르기|Windows の設定に従う|Theo Windows|Según Windows
+浅色|Light|라이트|ライト|Sáng|Claro
+深色|Dark|다크|ダーク|Tối|Oscuro
+界面强调色|Accent color|강조 색|アクセントカラー|Màu nhấn|Color de énfasis
+选择颜色…|Choose color…|색 선택…|色を選択…|Chọn màu…|Elegir color…
+应用到侧边栏选中标记、开关和主要控件。|Colors the sidebar selection, switches, and primary controls.|사이드바 선택 표시와 스위치, 주요 컨트롤에 적용됩니다.|サイドバーの選択表示、スイッチ、主要コントロールに適用します。|Áp dụng cho mục được chọn ở thanh bên, công tắc và điều khiển chính.|Se aplica a la selección de la barra lateral, los interruptores y los controles principales.
+使用系统颜色|Use system color|시스템 색 사용|システムの色を使用|Dùng màu hệ thống|Usar color del sistema
+透明磨砂玻璃|Frosted glass|반투명 아크릴|すりガラス効果|Kính mờ|Vidrio esmerilado
+使用 Windows Acrylic 显示模糊的桌面背景。|Blur the desktop background with Windows Acrylic.|Windows 아크릴로 바탕 화면 배경을 흐리게 표시합니다.|Windows アクリルでデスクトップの背景をぼかします。|Làm mờ nền màn hình nền bằng Windows Acrylic.|Desenfoca el escritorio con Windows Acrylic.
+上游更新|Upstream updates|원본 프로젝트 업데이트|上流プロジェクトの更新|Cập nhật dự án gốc|Actualizaciones del proyecto original
+自动检查更新|Check for updates automatically|자동으로 업데이트 확인|更新を自動確認|Tự động kiểm tra cập nhật|Buscar actualizaciones automáticamente
+检查原项目的正式固件发行版。发现更新后，在应用处于前台时打开原项目的发布页面。|Check official firmware releases. Open the upstream release page when an update is found and this app is active.|정식 펌웨어를 확인합니다. 업데이트가 있으면 앱이 활성화된 상태에서 원본 릴리스 페이지를 엽니다.|公式ファームウェアの更新を確認し、アプリが前面にあるときに元のリリースページを開きます。|Kiểm tra bản firmware chính thức và mở trang phát hành gốc khi có bản mới và ứng dụng đang ở tiền cảnh.|Busca firmware oficial. Si hay una actualización, abre la página de la versión cuando la aplicación está activa.
+检查更新|Check for updates|업데이트 확인|更新を確認|Kiểm tra cập nhật|Buscar actualizaciones
+正在检查…|Checking…|확인 중…|確認中…|Đang kiểm tra…|Buscando…
+尚未检查|Not checked yet|아직 확인 안 함|未確認|Chưa kiểm tra|Sin comprobar
+发现上游版本 {0}|Upstream release {0} is available|원본 릴리스 {0} 사용 가능|上流の {0} を利用できます|Có bản phát hành gốc {0}|Está disponible la versión {0}
+已经是最新正式版（{0}）|Latest stable release ({0})|최신 정식 릴리스({0})|最新の正式版（{0}）|Bản ổn định mới nhất ({0})|Última versión estable ({0})
+暂时无法连接 GitHub 或读取发行版本。|Could not reach GitHub or read release information.|GitHub에 연결하거나 릴리스 정보를 읽을 수 없습니다.|GitHub に接続できないか、リリース情報を取得できませんでした。|Không thể kết nối GitHub hoặc đọc thông tin phát hành.|No se pudo acceder a GitHub o leer la información de la versión.
+GitHub 发布|GitHub releases|GitHub 릴리스|GitHub リリース|Bản phát hành GitHub|Versiones de GitHub
+固件基准 v{0} · Windows 版 {1}|Firmware baseline v{0} · Windows app {1}|펌웨어 기준 v{0} · Windows 앱 {1}|基準ファームウェア v{0} · Windows アプリ {1}|Firmware cơ sở v{0} · Ứng dụng Windows {1}|Firmware de referencia v{0} · Aplicación de Windows {1}
+关于与开源|About and open source|정보 및 오픈 소스|アプリ情報とオープンソース|Giới thiệu và mã nguồn mở|Acerca de y código abierto
+原项目由 awalol 开发和维护。DualSense Assistant 是我们基于其配置协议开发的非官方 WinUI 3 桌面应用。|awalol develops and maintains the original project. We built DualSense Assistant as an unofficial WinUI 3 desktop app based on its configuration protocol.|원본 프로젝트는 awalol이 개발하고 유지 관리합니다. DualSense Assistant는 저희가 원본 프로젝트의 설정 프로토콜을 기반으로 개발한 비공식 WinUI 3 데스크톱 앱입니다.|元のプロジェクトは awalol が開発・メンテナンスしています。DualSense Assistant は、その設定プロトコルを基に私たちが開発した非公式の WinUI 3 デスクトップアプリです。|Dự án gốc do awalol phát triển và duy trì. DualSense Assistant là ứng dụng máy tính WinUI 3 không chính thức do chúng tôi phát triển dựa trên giao thức cấu hình của dự án.|awalol desarrolla y mantiene el proyecto original. Creamos DualSense Assistant como una aplicación de escritorio WinUI 3 no oficial basada en su protocolo de configuración.
+原项目 GitHub|Original project on GitHub|GitHub 원본 프로젝트|元の GitHub プロジェクト|Dự án gốc trên GitHub|Proyecto original en GitHub
+固件源码来源|Firmware source|펌웨어 소스|ファームウェアのソース|Mã nguồn firmware|Código fuente del firmware
+网页版源码来源|Web configurator source|웹 설정 도구 소스|Web 設定ツールのソース|Mã nguồn công cụ web|Código fuente del configurador web
+查看源码|View source|소스 보기|ソースを表示|Xem mã nguồn|Ver código fuente
+开放源代码许可|Open-source licenses|오픈 소스 라이선스|オープンソースライセンス|Giấy phép mã nguồn mở|Licencias de código abierto
+上游固件使用 MIT 许可。版权声明和第三方组件说明随交付目录提供。|The upstream firmware uses the MIT license. Copyright and third-party notices are included in the app folder.|원본 펌웨어에는 MIT 라이선스가 적용됩니다. 저작권 및 타사 고지는 앱 폴더에 있습니다.|元のファームウェアは MIT ライセンスです。著作権とサードパーティーの通知はアプリフォルダーにあります。|Firmware gốc dùng giấy phép MIT. Thông báo bản quyền và thành phần bên thứ ba nằm trong thư mục ứng dụng.|El firmware original usa la licencia MIT. La carpeta incluye los avisos de copyright y de terceros.
+MIT 许可|MIT license|MIT 라이선스|MIT ライセンス|Giấy phép MIT|Licencia MIT
+无法保存应用设置|Could not save app settings|앱 설정을 저장할 수 없음|アプリ設定を保存できませんでした|Không lưu được cài đặt ứng dụng|No se pudieron guardar los ajustes
+无法打开 GitHub|Could not open GitHub|GitHub를 열 수 없음|GitHub を開けませんでした|Không mở được GitHub|No se pudo abrir GitHub
+网页配置工具|Web configurator|웹 설정 도구|Web 設定ツール|Công cụ cấu hình web|Configurador web
+使用 Chrome、Edge 或其他 Chromium 浏览器打开上游网页驱动。|Open the upstream web tool in Chrome, Edge, or another Chromium browser.|Chrome, Edge 또는 다른 Chromium 브라우저에서 원본 웹 도구를 엽니다.|Chrome、Edge、その他の Chromium ブラウザーで元の Web ツールを開きます。|Mở công cụ web gốc bằng Chrome, Edge hoặc trình duyệt Chromium khác.|Abre la herramienta web original en Chrome, Edge u otro navegador Chromium.
+打开网页|Open website|웹사이트 열기|Web サイトを開く|Mở trang web|Abrir sitio web
+无法打开网页配置|Could not open web configurator|웹 설정 도구를 열 수 없음|Web 設定ツールを開けませんでした|Không mở được công cụ web|No se pudo abrir el configurador web
+没有找到可启动的 Chromium 浏览器。请安装 Chrome、Edge、Brave 或其他受支持的浏览器。|No Chromium browser found. Install Chrome, Edge, Brave, or another supported browser.|Chromium 브라우저를 찾지 못했습니다. Chrome, Edge, Brave 또는 다른 지원 브라우저를 설치하세요.|Chromium ブラウザーが見つかりません。Chrome、Edge、Brave などをインストールしてください。|Không tìm thấy trình duyệt Chromium. Hãy cài đặt Chrome, Edge, Brave hoặc trình duyệt được hỗ trợ.|No se encontró un navegador Chromium. Instala Chrome, Edge, Brave u otro navegador compatible.
+电量 —|Battery —|배터리 —|バッテリー —|Pin —|Batería —
+电量 {0}%|Battery {0}%|배터리 {0}%|バッテリー {0}%|Pin {0}%|Batería {0}%
+{0} · 正在充电|{0} · Charging|{0} · 충전 중|{0} · 充電中|{0} · Đang sạc|{0} · Cargando
+电池提醒|Battery alerts|배터리 알림|バッテリー通知|Cảnh báo pin|Avisos de batería
+低电量弹窗|Low-battery popup|배터리 부족 팝업|低バッテリー通知|Thông báo pin yếu|Aviso de batería baja
+低于或达到阈值时，在屏幕右上方显示 5 秒。|Shows for 5 seconds at the top right when the battery reaches the threshold.|배터리가 기준 이하이면 화면 오른쪽 위에 5초간 표시합니다.|しきい値以下で画面右上に 5 秒間表示します。|Hiện ở góc trên bên phải trong 5 giây khi pin chạm ngưỡng.|Se muestra 5 segundos arriba a la derecha cuando la batería alcanza el umbral.
+低电量阈值（%）|Low-battery threshold (%)|배터리 부족 기준(%)|低バッテリーのしきい値（%）|Ngưỡng pin yếu (%)|Umbral de batería baja (%)
+同时用于低电量弹窗和红色光条。|Used for both the popup and the red light bar.|팝업과 빨간색 라이트 바에 모두 적용됩니다.|通知と赤いライトバーの両方に使います。|Dùng cho cả thông báo và dải đèn đỏ.|Se usa para el aviso y la barra roja.
+充电弹窗|Charging popup|충전 팝업|充電通知|Thông báo sạc|Aviso de carga
+插上充电线或接入充电底座时，在屏幕右上方显示 5 秒。|Shows for 5 seconds at the top right when the cable or charging dock is connected.|충전 케이블이나 충전 독 연결 시 화면 오른쪽 위에 5초간 표시합니다.|充電ケーブルや充電スタンドを接続すると、画面右上に 5 秒間表示します。|Hiện ở góc trên bên phải trong 5 giây khi cắm cáp hoặc đặt lên đế sạc.|Se muestra 5 segundos arriba a la derecha al conectar el cable o la base de carga.
+弹窗音效|Popup sound|팝업 소리|通知音|Âm báo|Sonido del aviso
+弹窗出现时播放 Windows 通知声。|Play the Windows notification sound with popups.|팝업을 표시할 때 Windows 알림음을 재생합니다.|通知表示時に Windows の通知音を鳴らします。|Phát âm thông báo Windows khi hiện cửa sổ thông báo.|Reproduce el sonido de notificación de Windows con los avisos.
+手柄光条|Controller light bar|컨트롤러 라이트 바|コントローラーのライトバー|Dải đèn tay cầm|Barra luminosa del mando
+低电量时闪烁红色|Blink red on low battery|배터리 부족 시 빨간색 점멸|低バッテリー時に赤く点滅|Nháy đỏ khi pin yếu|Parpadear en rojo con batería baja
+连接设置会话后生效。结束闪烁时恢复固件默认颜色。游戏也可能控制光条。|Works during a settings session. Restores the firmware default when blinking stops. Games may also control the light bar.|설정 세션에 연결된 동안 작동합니다. 점멸이 끝나면 펌웨어 기본색으로 돌아갑니다. 게임도 라이트 바를 제어할 수 있습니다.|設定セッション中に動作します。点滅終了時はファームウェアの既定色に戻ります。ゲームがライトバーを制御する場合もあります。|Hoạt động khi kết nối phiên cài đặt. Khi ngừng nháy, đèn về màu mặc định của firmware. Trò chơi cũng có thể điều khiển đèn.|Funciona durante la sesión de configuración. Al cesar el parpadeo, restaura el color del firmware. Los juegos también pueden controlar la barra.
+手柄电量低|Controller battery low|컨트롤러 배터리 부족|コントローラーのバッテリー残量が低下|Pin tay cầm yếu|Batería del mando baja
+充电器已连接|Charger connected|충전기 연결됨|充電器を接続しました|Đã kết nối bộ sạc|Cargador conectado
+无法控制光条|Could not control light bar|라이트 바를 제어할 수 없음|ライトバーを操作できませんでした|Không điều khiển được dải đèn|No se pudo controlar la barra luminosa
+此设备没有兼容的光条输出接口。|This device has no compatible light bar output.|이 장치에는 호환되는 라이트 바 출력이 없습니다.|このデバイスに対応するライトバー出力がありません。|Thiết bị không có đầu ra dải đèn tương thích.|Este dispositivo no ofrece una salida de barra luminosa compatible.
+光条命令未完整发送。|The light bar command was sent incompletely.|라이트 바 명령이 완전히 전송되지 않았습니다.|ライトバーのコマンドを完全に送信できませんでした。|Không gửi đủ lệnh điều khiển dải đèn.|El comando de la barra luminosa se envió incompleto.
+写入光条|Write light bar|라이트 바 쓰기|ライトバーに書き込み|Ghi dải đèn|Escribir en la barra luminosa
+先连接 DS5Dongle|Connect DS5Dongle first|DS5Dongle 먼저 연결|先に DS5Dongle を接続|Kết nối DS5Dongle trước|Conecta DS5Dongle primero
+查找设备并建立连接后，可以读取和编辑设置。|Find and connect a device to read and edit settings.|장치를 찾아 연결하면 설정을 읽고 편집할 수 있습니다.|デバイスを検索して接続すると、設定を読み込み、編集できます。|Tìm và kết nối thiết bị để đọc và chỉnh cài đặt.|Busca y conecta un dispositivo para leer y editar sus ajustes.
+前往设备|Go to Devices|장치로 이동|デバイスを開く|Đến mục Thiết bị|Ir a Dispositivo
+USB 连接|USB connection|USB 연결|USB 接続|Kết nối USB|Conexión USB
+通电并唤醒已配对的手柄，等待适配器在 Windows 中出现。|Wake the paired controller and wait for the adapter to appear in Windows.|페어링된 컨트롤러를 켜고 Windows에 어댑터가 나타날 때까지 기다리세요.|ペアリング済みのコントローラーを起動し、Windows にアダプターが表示されるまで待ちます。|Bật tay cầm đã ghép đôi và đợi bộ chuyển xuất hiện trong Windows.|Enciende el mando emparejado y espera a que el adaptador aparezca en Windows.
+让已配对的手柄连上适配器，再查找 USB 设备。|Connect the paired controller to the adapter, then scan for USB devices.|페어링한 컨트롤러를 어댑터에 연결한 뒤 USB 장치를 찾아보세요.|ペアリング済みのコントローラーをアダプターに接続し、USB デバイスを検索します。|Kết nối tay cầm đã ghép đôi với bộ chuyển rồi tìm thiết bị USB.|Conecta el mando emparejado al adaptador y busca dispositivos USB.
+刷新列表|Refresh list|목록 새로 고침|一覧を更新|Làm mới danh sách|Actualizar lista
+查找设备|Find devices|장치 찾기|デバイスを検索|Tìm thiết bị|Buscar dispositivos
+选择 USB 设备|Select USB device|USB 장치 선택|USB デバイスを選択|Chọn thiết bị USB|Seleccionar dispositivo USB
+连接|Connect|연결|接続|Kết nối|Conectar
+选择适配器|Select adapter|어댑터 선택|アダプターを選択|Chọn bộ chuyển|Seleccionar adaptador
+连接时会读取固件版本，并识别使用相同 USB 标识的设备。|Reads firmware information on connection to identify the adapter.|연결할 때 펌웨어 정보를 읽어 어댑터를 식별합니다.|接続時にファームウェア情報を読み取り、アダプターを識別します。|Đọc thông tin firmware khi kết nối để nhận diện bộ chuyển.|Al conectar, lee el firmware para identificar el adaptador.
+未找到兼容的 USB 手柄接口。设备可能在等待蓝牙连接。|No compatible USB gamepad interface. The adapter may be waiting for Bluetooth.|호환되는 USB 게임패드가 없습니다. 어댑터가 Bluetooth 연결을 기다리는 중일 수 있습니다.|対応する USB ゲームパッドがありません。アダプターが Bluetooth 接続を待っている可能性があります。|Không tìm thấy giao diện tay cầm USB tương thích. Bộ chuyển có thể đang chờ Bluetooth.|No hay una interfaz USB compatible. El adaptador podría estar esperando una conexión Bluetooth.
+设备已离线|Device offline|장치 오프라인|デバイスがオフライン|Thiết bị ngoại tuyến|Dispositivo desconectado
+USB 配置会话已连接|USB settings session connected|USB 설정 세션 연결됨|USB 設定セッションに接続済み|Đã kết nối phiên cài đặt USB|Sesión de configuración USB conectada
+断开会话|Disconnect session|세션 연결 해제|セッションを切断|Ngắt phiên|Desconectar sesión
+设备状态|Device status|장치 상태|デバイスの状態|Trạng thái thiết bị|Estado del dispositivo
+固件版本|Firmware version|펌웨어 버전|ファームウェアのバージョン|Phiên bản firmware|Versión del firmware
+蓝牙信号|Bluetooth signal|Bluetooth 신호|Bluetooth 信号|Tín hiệu Bluetooth|Señal Bluetooth
+来自适配器的 RSSI|RSSI reported by the adapter|어댑터가 보고한 RSSI|アダプターの RSSI|RSSI do bộ chuyển báo cáo|RSSI informado por el adaptador
+麦克风|Microphone|마이크|マイク|Micrô|Micrófono
+扬声器与耳机|Speaker and headphones|스피커 및 헤드폰|スピーカーとヘッドホン|Loa và tai nghe|Altavoz y auriculares
+设备操作|Device actions|장치 작업|デバイスの操作|Thao tác thiết bị|Acciones del dispositivo
+重连 USB|Reconnect USB|USB 다시 연결|USB を再接続|Kết nối lại USB|Reconectar USB
+恢复默认值|Restore defaults|기본값 복원|既定値に戻す|Khôi phục mặc định|Restaurar valores predeterminados
+恢复默认设置？|Restore the default settings?|기본 설정을 복원할까요?|既定の設定に戻しますか？|Khôi phục cài đặt mặc định?|¿Restaurar los ajustes predeterminados?
+会将设备配置恢复为默认值并放入草稿。你可以检查后再应用或写入闪存。|Stages defaults as a draft. You can review before applying or saving to flash.|기본값을 초안에 넣습니다. 확인 후 적용하거나 플래시에 저장할 수 있습니다.|既定値を下書きに入れます。確認してから適用または保存できます。|Đưa giá trị mặc định vào bản nháp để xem lại trước khi áp dụng hoặc lưu.|Coloca los valores predeterminados en el borrador para revisarlos antes de aplicarlos o guardarlos.
+已恢复默认值到草稿|Defaults staged|초안에 기본값을 넣음|既定値を下書きに追加しました|Đã đưa giá trị mặc định vào bản nháp|Valores predeterminados en el borrador
+应用后会更新设备。|Apply to update the device.|적용하면 장치가 업데이트됩니다.|適用するとデバイスが更新されます。|Áp dụng để cập nhật thiết bị.|Aplica los cambios para actualizar el dispositivo.
+重新枚举 USB 设备|Re-enumerate USB device|USB 장치 다시 인식|USB デバイスを再認識|Nhận diện lại thiết bị USB|Volver a detectar el dispositivo USB
+更改轮询率、设备模式或 USB 标识等设置后，重连可使其生效。|Reconnect to apply polling rate, device mode, and USB identity changes.|폴링 속도, 장치 모드, USB 식별 변경을 적용하려면 다시 연결하세요.|ポーリングレート、デバイスモード、USB 識別情報の変更を反映するには再接続します。|Kết nối lại để áp dụng thay đổi về tần số, chế độ và nhận dạng USB.|Reconecta para aplicar cambios de frecuencia, modo e identidad USB.
+恢复配置默认值|Restore configuration defaults|설정 기본값 복원|設定を既定値に戻す|Khôi phục cấu hình mặc định|Restaurar ajustes predeterminados
+按键映射和快捷键可以在各自页面重置。|Reset mappings and shortcuts on their respective pages.|버튼 매핑과 단축키는 해당 페이지에서 초기화할 수 있습니다.|ボタン割り当てとショートカットは各ページでリセットできます。|Đặt lại gán nút và phím tắt trong trang tương ứng.|Restablece las asignaciones y los atajos en sus páginas respectivas.
+正在查找 USB 设备…|Finding USB devices…|USB 장치 검색 중…|USB デバイスを検索中…|Đang tìm thiết bị USB…|Buscando dispositivos USB…
+未找到设备|No devices found|장치를 찾지 못함|デバイスが見つかりません|Không tìm thấy thiết bị|No se encontraron dispositivos
+确认手柄与适配器已通过蓝牙连接，再刷新列表。|Confirm the Bluetooth connection to the adapter, then refresh.|어댑터와 Bluetooth로 연결되어 있는지 확인한 뒤 새로 고치세요.|アダプターとの Bluetooth 接続を確認して一覧を更新してください。|Kiểm tra kết nối Bluetooth với bộ chuyển rồi làm mới.|Comprueba la conexión Bluetooth con el adaptador y actualiza la lista.
+正在读取固件和配置…|Reading firmware and configuration…|펌웨어 및 설정 읽는 중…|ファームウェアと設定を読み込み中…|Đang đọc firmware và cấu hình…|Leyendo el firmware y la configuración…
+放弃未应用的更改？|Discard unapplied changes?|적용하지 않은 변경을 버릴까요?|未適用の変更を破棄しますか？|Bỏ thay đổi chưa áp dụng?|¿Descartar los cambios sin aplicar?
+断开设置会话将清除本地草稿。|Disconnecting clears the local draft.|연결을 해제하면 로컬 초안이 지워집니다.|セッションを切断するとローカルの下書きが消えます。|Ngắt kết nối sẽ xóa bản nháp cục bộ.|Al desconectar se borrará el borrador local.
+正在关闭设置会话…|Closing settings session…|설정 세션 닫는 중…|設定セッションを終了中…|Đang đóng phiên cài đặt…|Cerrando la sesión de configuración…
+设置会话已关闭|Settings session closed|설정 세션 종료됨|設定セッションを終了しました|Đã đóng phiên cài đặt|Sesión de configuración cerrada
+USB 手柄仍由 Windows 管理。|Windows still manages the USB controller.|USB 컨트롤러는 계속 Windows에서 관리합니다.|USB コントローラーは引き続き Windows が管理します。|Windows vẫn quản lý tay cầm USB.|Windows sigue administrando el mando USB.
+还有未应用的更改|Unapplied changes remain|적용하지 않은 변경 사항이 있음|未適用の変更があります|Còn thay đổi chưa áp dụng|Hay cambios sin aplicar
+先应用或重新读取，再重连 USB。|Apply or reload settings before reconnecting USB.|USB를 다시 연결하기 전에 적용하거나 다시 읽으세요.|USB を再接続する前に、設定を適用するか再読み込みしてください。|Áp dụng hoặc đọc lại cài đặt trước khi kết nối lại USB.|Aplica o vuelve a leer los ajustes antes de reconectar USB.
+重连 USB？|Reconnect USB?|USB를 다시 연결할까요?|USB を再接続しますか？|Kết nối lại USB?|¿Reconectar USB?
+当前手柄和 USB 音频将短暂中断，设备回来后请重新连接设置会话。|The controller and USB audio will briefly disconnect. Reopen the settings session when the device returns.|컨트롤러와 USB 오디오가 잠시 끊깁니다. 장치가 돌아오면 설정 세션을 다시 연결하세요.|コントローラーと USB オーディオが一時的に切断されます。デバイス復帰後に設定セッションへ再接続してください。|Tay cầm và âm thanh USB sẽ gián đoạn trong chốc lát. Kết nối lại phiên khi thiết bị xuất hiện.|El mando y el audio USB se interrumpirán brevemente. Conecta la sesión cuando reaparezca el dispositivo.
+正在重连 USB…|Reconnecting USB…|USB 다시 연결 중…|USB を再接続中…|Đang kết nối lại USB…|Reconectando USB…
+已发送 USB 重连命令|USB reconnect command sent|USB 재연결 명령 전송됨|USB の再接続コマンドを送信しました|Đã gửi lệnh kết nối lại USB|Comando de reconexión USB enviado
+设备出现在列表后可重新连接。|Reconnect when the device is back in the list.|장치가 목록에 다시 나타나면 연결하세요.|デバイスが一覧に戻ったら再接続できます。|Kết nối lại khi thiết bị trở lại danh sách.|Reconecta cuando el dispositivo vuelva a aparecer en la lista.
+正在应用并写入闪存…|Applying and saving to flash…|적용 후 플래시에 저장 중…|設定を適用してフラッシュに保存中…|Đang áp dụng và lưu vào bộ nhớ flash…|Aplicando y guardando en memoria flash…
+正在应用更改…|Applying changes…|변경 적용 중…|変更を適用中…|Đang áp dụng thay đổi…|Aplicando cambios…
+闪存保存命令已发送|Flash save command sent|플래시 저장 명령 전송됨|フラッシュ保存コマンドを送信しました|Đã gửi lệnh lưu vào bộ nhớ flash|Comando de guardado en memoria flash enviado
+已应用更改|Changes applied|변경 적용됨|変更を適用しました|Đã áp dụng thay đổi|Cambios aplicados
+固件调整了部分设置，页面已更新为设备回读值。|The firmware adjusted some settings. The page now shows the device values.|펌웨어가 일부 설정을 조정했습니다. 장치에서 읽은 값으로 표시했습니다.|ファームウェアが一部の設定を調整しました。デバイスから読み取った値を表示しています。|Firmware đã điều chỉnh một số mục. Trang hiển thị giá trị đọc từ thiết bị.|El firmware ajustó algunos valores. La página muestra los valores del dispositivo.
+页面已更新为设备回读值。|The page now shows the device values.|장치에서 읽은 값으로 표시했습니다.|デバイスから読み取った値を表示しています。|Trang hiển thị giá trị đọc từ thiết bị.|La página muestra los valores del dispositivo.
+与 USB 有关的设置需要在设备页重连后生效。|Reconnect USB from the Device page to apply USB-related settings.|장치 페이지에서 USB를 다시 연결하면 관련 설정이 적용됩니다.|USB 関連の設定はデバイス画面で再接続すると反映されます。|Kết nối lại USB ở trang Thiết bị để áp dụng cài đặt USB.|Reconecta USB desde Dispositivo para aplicar los ajustes relacionados.
+重新读取设备？|Reload device settings?|장치 설정을 다시 읽을까요?|デバイスの設定を再読み込みしますか？|Đọc lại cài đặt thiết bị?|¿Volver a leer los ajustes del dispositivo?
+未应用的草稿将被设备当前设置替换。|Current device settings will replace the unapplied draft.|현재 장치 설정으로 적용하지 않은 초안을 덮어씁니다.|未適用の下書きはデバイスの現在の設定で置き換わります。|Cài đặt hiện tại của thiết bị sẽ thay bản nháp chưa áp dụng.|Los ajustes actuales del dispositivo sustituirán el borrador sin aplicar.
+正在读取设备设置…|Reading device settings…|장치 설정 읽는 중…|デバイスの設定を読み込み中…|Đang đọc cài đặt thiết bị…|Leyendo los ajustes del dispositivo…
+已读取设备设置|Device settings loaded|장치 설정을 읽었음|デバイスの設定を読み込みました|Đã đọc cài đặt thiết bị|Ajustes del dispositivo leídos
+设备操作未完成|Device operation failed|장치 작업 실패|デバイスの操作に失敗しました|Thao tác thiết bị chưa hoàn tất|La operación del dispositivo no se completó
+请断开设置会话，确认设备重新出现后再查找。|Disconnect the session, then scan again when the device returns.|세션을 연결 해제하고 장치가 돌아오면 다시 찾아보세요.|設定セッションを切断し、デバイスが復帰してから再検索してください。|Ngắt phiên rồi tìm lại khi thiết bị xuất hiện.|Desconecta la sesión y vuelve a buscar cuando reaparezca el dispositivo.
+正在传输|Streaming|전송 중|転送中|Đang truyền|Transmitiendo
+空闲|Idle|유휴|待機中|Rảnh|Inactivo
+有未应用的更改|Unapplied changes|적용하지 않은 변경|未適用の変更|Thay đổi chưa áp dụng|Cambios sin aplicar
+已应用 · 待写入闪存|Applied · not saved to flash|적용됨 · 플래시 저장 대기|適用済み · フラッシュ未保存|Đã áp dụng · chưa lưu vào flash|Aplicado · pendiente de guardar
+需要重连 USB|USB reconnect required|USB 재연결 필요|USB の再接続が必要|Cần kết nối lại USB|Es necesario reconectar USB
+与设备设置一致|Matches device settings|장치 설정과 일치|デバイスの設定と一致|Khớp cài đặt thiết bị|Coincide con los ajustes del dispositivo
+手柄反馈|Controller feedback|컨트롤러 피드백|コントローラーのフィードバック|Phản hồi tay cầm|Respuesta del mando
+触觉反馈增益|Haptic gain|햅틱 게인|ハプティックゲイン|Mức khuếch đại rung|Ganancia háptica
+调节 HD 震动强度。|Adjust HD vibration intensity.|HD 진동 강도를 조절합니다.|HD 振動の強さを調整します。|Điều chỉnh cường độ rung HD.|Ajusta la intensidad de la vibración HD.
+自适应扳机力度减弱|Adaptive trigger strength reduction|적응형 트리거 강도 감소|アダプティブトリガーの強度低減|Giảm lực cò thích ứng|Reducción de fuerza del gatillo adaptativo
+0 为自动。数值越大，扳机阻力越低。|0 is automatic. Higher values reduce trigger resistance.|0은 자동입니다. 값이 높을수록 트리거 저항이 줄어듭니다.|0 は自動です。値が大きいほどトリガーの抵抗が弱くなります。|0 là tự động. Giá trị cao hơn làm giảm lực cản cò.|0 es automático. Un valor más alto reduce la resistencia del gatillo.
+音频路由与增益|Audio routing and gain|오디오 라우팅 및 게인|音声ルーティングとゲイン|Định tuyến và mức khuếch đại âm thanh|Enrutamiento y ganancia de audio
+扬声器增益|Speaker gain|스피커 게인|スピーカーゲイン|Mức khuếch đại loa|Ganancia del altavoz
+自动模式由游戏控制增益。|Automatic mode lets the game control gain.|자동 모드에서는 게임이 게인을 제어합니다.|自動モードではゲームがゲインを制御します。|Chế độ tự động cho phép trò chơi điều khiển mức khuếch đại.|En modo automático, el juego controla la ganancia.
+自动|Automatic|자동|自動|Tự động|Automático
+内置|Built-in|내장|内蔵|Tích hợp|Integrado
+耳机接口|Headset jack|헤드셋 잭|ヘッドセット端子|Cổng tai nghe|Conector de auriculares
+禁用|Disabled|사용 안 함|無効|Tắt|Deshabilitado
+麦克风输入|Microphone input|마이크 입력|マイク入力|Đầu vào micrô|Entrada de micrófono
+选择手柄的麦克风来源。|Choose the controller's microphone source.|컨트롤러의 마이크 입력을 선택합니다.|コントローラーのマイク入力を選択します。|Chọn nguồn micrô của tay cầm.|Elige la fuente de micrófono del mando.
+音频输出|Audio output|오디오 출력|音声出力|Đầu ra âm thanh|Salida de audio
+选择扬声器或耳机接口。|Choose the speaker or headset jack.|스피커 또는 헤드셋 잭을 선택합니다.|スピーカーまたはヘッドセット端子を選択します。|Chọn loa hoặc cổng tai nghe.|Elige el altavoz o el conector de auriculares.
+禁用麦克风|Disable microphone|마이크 끄기|マイクを無効にする|Tắt micrô|Deshabilitar micrófono
+关闭手柄音频输入。|Turn off controller audio input.|컨트롤러 오디오 입력을 끕니다.|コントローラーの音声入力をオフにします。|Tắt đầu vào âm thanh của tay cầm.|Desactiva la entrada de audio del mando.
+禁用扬声器与耳机|Disable speaker and headphones|스피커 및 헤드폰 끄기|スピーカーとヘッドホンを無効にする|Tắt loa và tai nghe|Deshabilitar altavoz y auriculares
+关闭手柄的音频输出。|Turn off controller audio output.|컨트롤러 오디오 출력을 끕니다.|コントローラーの音声出力をオフにします。|Tắt đầu ra âm thanh của tay cầm.|Desactiva la salida de audio del mando.
+关闭|Off|끄기|オフ|Tắt|Desactivado
+游戏与软件（HID）|Games and apps (HID)|게임 및 앱(HID)|ゲームとアプリ（HID）|Trò chơi và ứng dụng (HID)|Juegos y aplicaciones (HID)
+系统音量（UAC）|System volume (UAC)|시스템 볼륨(UAC)|システム音量（UAC）|Âm lượng hệ thống (UAC)|Volumen del sistema (UAC)
+忽略音量更改|Ignore volume changes|볼륨 변경 무시|音量変更を無視|Bỏ qua thay đổi âm lượng|Ignorar cambios de volumen
+选择固件忽略的音量与静音控制来源。|Choose which volume and mute commands the firmware ignores.|펌웨어가 무시할 볼륨 및 음소거 명령을 선택합니다.|ファームウェアが無視する音量・ミュート操作の送信元を選択します。|Chọn nguồn lệnh âm lượng và tắt tiếng mà firmware sẽ bỏ qua.|Elige qué órdenes de volumen y silencio ignora el firmware.
+音频缓冲区长度|Audio buffer length|오디오 버퍼 길이|音声バッファー長|Độ dài bộ đệm âm thanh|Tamaño del búfer de audio
+较短的缓冲区可降低延迟，也更容易出现卡顿。|Shorter buffers reduce latency but may cause stutter.|버퍼가 짧으면 지연이 줄지만 끊김이 생길 수 있습니다.|バッファーを短くすると遅延が減りますが、音切れが起きやすくなります。|Bộ đệm ngắn giảm độ trễ nhưng có thể gây giật.|Un búfer menor reduce la latencia, pero puede causar cortes.
+蓝牙音频封包|Bluetooth audio packet mode|Bluetooth 오디오 패킷 모드|Bluetooth 音声パケットモード|Chế độ gói âm thanh Bluetooth|Modo de paquetes de audio Bluetooth
+缓冲区很小时可尝试单包模式。|Try single-packet mode with very short buffers.|버퍼가 매우 짧으면 단일 패킷 모드를 사용해 보세요.|バッファーが非常に短い場合はシングルパケットを試してください。|Thử chế độ một gói khi dùng bộ đệm rất ngắn.|Prueba el modo de un paquete con búferes muy cortos.
+双包|Two packets|이중 패킷|ダブルパケット|Hai gói|Dos paquetes
+单包|Single packet|단일 패킷|シングルパケット|Một gói|Un paquete
+USB 兼容性|USB compatibility|USB 호환성|USB 互換性|Tương thích USB|Compatibilidad USB
+实时|Real-time|실시간|リアルタイム|Thời gian thực|Tiempo real
+手柄轮询率|Controller polling rate|컨트롤러 폴링 속도|コントローラーのポーリングレート|Tần số thăm dò tay cầm|Frecuencia de sondeo del mando
+更改后需要重连 USB。|Reconnect USB after changing this setting.|변경 후 USB를 다시 연결하세요.|変更後は USB を再接続してください。|Kết nối lại USB sau khi thay đổi.|Reconecta USB después de cambiar este ajuste.
+手柄模式|Controller mode|컨트롤러 모드|コントローラーモード|Chế độ tay cầm|Modo del mando
+启用 USB 序列号|Enable USB serial number|USB 일련번호 사용|USB シリアル番号を有効にする|Bật số sê-ri USB|Activar número de serie USB
+让 Windows 跨 USB 端口识别同一适配器。更改后需要重连 USB。|Lets Windows identify the same adapter across USB ports. Reconnect to apply.|다른 USB 포트에서도 같은 어댑터로 인식합니다. 적용하려면 다시 연결하세요.|USB ポートを変えても Windows が同じアダプターとして認識します。適用には再接続が必要です。|Cho phép Windows nhận diện cùng bộ chuyển qua các cổng USB. Kết nối lại để áp dụng.|Permite reconocer el mismo adaptador en otros puertos USB. Reconecta para aplicar.
+启用键盘与媒体快捷键接口|Enable keyboard and media interface|키보드 및 미디어 인터페이스 사용|キーボードとメディアのインターフェイスを有効にする|Bật giao diện bàn phím và đa phương tiện|Activar interfaz de teclado y multimedia
+为快捷键提供 USB HID 接口。更改后需要重连 USB。|Exposes a USB HID interface for shortcuts. Reconnect to apply.|단축키용 USB HID 인터페이스를 제공합니다. 적용하려면 다시 연결하세요.|ショートカット用の USB HID を公開します。適用には再接続が必要です。|Cung cấp giao diện USB HID cho phím tắt. Kết nối lại để áp dụng.|Habilita una interfaz USB HID para atajos. Reconecta para aplicar.
+启用 PS 快捷键|Enable PS shortcut|PS 단축키 사용|PS ショートカットを有効にする|Bật phím tắt PS|Activar atajo PS
+启用旧固件的 Xbox Game Bar 快捷键。|Enable the Xbox Game Bar shortcut on legacy firmware.|이전 펌웨어의 Xbox Game Bar 단축키를 켭니다.|旧ファームウェアの Xbox Game Bar ショートカットを有効にします。|Bật phím tắt Xbox Game Bar trên firmware cũ.|Activa el atajo de Xbox Game Bar en firmware antiguo.
+电源与指示灯|Power and indicators|전원 및 표시등|電源とインジケーター|Nguồn và đèn báo|Energía e indicadores
+闲置断开（分钟）|Idle disconnect (minutes)|유휴 연결 해제(분)|未操作時の切断（分）|Ngắt khi rảnh (phút)|Desconexión por inactividad (minutos)
+0 为关闭。|0 disables this setting.|0은 끄기입니다.|0 で無効になります。|0 để tắt.|0 desactiva este ajuste.
+用 PS 键唤醒电脑|Wake PC with PS button|PS 버튼으로 PC 깨우기|PS ボタンで PC を復帰|Đánh thức PC bằng nút PS|Reactivar el PC con el botón PS
+允许从支持 USB 唤醒的睡眠状态唤醒。|Wake from sleep modes that support USB wake.|USB 깨우기를 지원하는 절전 상태에서 복귀합니다.|USB 復帰に対応するスリープ状態から復帰します。|Đánh thức từ chế độ ngủ có hỗ trợ USB.|Reactiva el equipo desde estados de suspensión compatibles con USB.
+关闭板载 LED|Turn off onboard LED|보드 내장 LED 끄기|基板の LED をオフにする|Tắt LED trên bo mạch|Apagar LED de la placa
+低电量时，固件仍可用 LED 闪烁提示。|The firmware can still blink the onboard LED for low battery.|펌웨어는 배터리가 부족할 때 내장 LED를 점멸할 수 있습니다.|バッテリー残量が少ないときはファームウェアが基板の LED を点滅させることがあります。|Firmware vẫn có thể nháy LED trên bo khi pin yếu.|El firmware aún puede hacer parpadear el LED si la batería está baja.
+入座充电时断开手柄|Disconnect controller on charging dock|충전 독에서 컨트롤러 연결 해제|充電スタンド使用時にコントローラーを切断|Ngắt tay cầm khi đặt lên đế sạc|Desconectar el mando en la base de carga
+检测到充电底座后断开手柄的蓝牙连接。|Disconnect the controller's Bluetooth link when docked.|충전 독에 올리면 컨트롤러의 Bluetooth 연결을 끊습니다.|充電スタンドに置くと Bluetooth 接続を切断します。|Ngắt kết nối Bluetooth của tay cầm khi đặt lên đế.|Desconecta Bluetooth del mando al colocarlo en la base.
+入座充电时让电脑睡眠|Put PC to sleep on charging dock|충전 독에서 PC 절전|充電スタンド使用時に PC をスリープ|Cho PC ngủ khi đặt lên đế sạc|Suspender el PC al usar la base de carga
+检测到充电底座后，向 Windows 发送睡眠键。|Send a sleep key to Windows when the controller is docked.|충전 독을 감지하면 Windows에 절전 키를 보냅니다.|充電スタンドを検出すると Windows にスリープキーを送信します。|Gửi phím ngủ đến Windows khi tay cầm vào đế.|Envía una tecla de suspensión a Windows al colocar el mando en la base.
+状态 GPIO|Status GPIO|상태 GPIO|状態 GPIO|GPIO trạng thái|GPIO de estado
+输出引脚|Output pin|출력 핀|出力ピン|Chân đầu ra|Pin de salida
+选择开发板上可用的引脚。固件会拒绝占用或保留的引脚。|Choose an available board pin. The firmware rejects occupied or reserved pins.|보드에서 사용할 수 있는 핀을 선택하세요. 사용 중이거나 예약된 핀은 거부됩니다.|基板の使用可能なピンを選択します。使用中や予約済みのピンは拒否されます。|Chọn chân còn trống trên bo. Firmware từ chối chân đang dùng hoặc dành riêng.|Elige un pin disponible. El firmware rechaza pines ocupados o reservados.
+输出模式|Output mode|출력 모드|出力モード|Chế độ đầu ra|Modo de salida
+控制手柄连接时的 GPIO 电平。|Control the GPIO level when the controller connects.|컨트롤러가 연결될 때 GPIO 레벨을 제어합니다.|コントローラー接続時の GPIO レベルを制御します。|Điều khiển mức GPIO khi tay cầm kết nối.|Controla el nivel GPIO al conectar el mando.
+连接时为高电平|High while connected|연결 중 높음|接続中は High|Mức cao khi kết nối|Alto mientras está conectado
+连接时脉冲 200 ms|200 ms pulse on connection|연결 시 200ms 펄스|接続時に 200 ms パルス|Xung 200 ms khi kết nối|Pulso de 200 ms al conectar
+当前固件没有按键映射配置接口。|The current firmware has no button mapping interface.|현재 펌웨어는 버튼 매핑을 지원하지 않습니다.|現在のファームウェアにボタン割り当て機能はありません。|Firmware hiện tại không hỗ trợ gán nút.|El firmware actual no permite asignar botones.
+映射输出|Mapped outputs|매핑된 출력|割り当て先|Đầu ra được gán|Salidas asignadas
+为每个物理按键选择输出。选择同名按键可保留原样。|Choose an output for each physical button. Select its own name to leave it unchanged.|각 물리 버튼의 출력을 선택합니다. 같은 이름을 선택하면 원래대로 동작합니다.|各物理ボタンの出力を選択します。同じ名前を選ぶと元の動作を維持します。|Chọn đầu ra cho từng nút vật lý. Chọn tên của chính nút để giữ nguyên.|Elige una salida para cada botón físico. Selecciona el mismo nombre para conservarlo.
+重置映射|Reset mappings|매핑 초기화|割り当てをリセット|Đặt lại gán nút|Restablecer asignaciones
+重置按键映射？|Reset button mappings?|버튼 매핑을 초기화할까요?|ボタン割り当てをリセットしますか？|Đặt lại gán nút?|¿Restablecer las asignaciones?
+所有按键将恢复原始输出。你可以检查后再应用。|All buttons will return to their original outputs. Review before applying.|모든 버튼이 기본 출력으로 돌아갑니다. 확인 후 적용할 수 있습니다.|すべてのボタンが元の出力に戻ります。確認後に適用できます。|Mọi nút sẽ trở về đầu ra ban đầu. Hãy kiểm tra trước khi áp dụng.|Todos los botones recuperarán su salida original. Revisa los cambios antes de aplicarlos.
+方向键|D-pad|방향키|方向キー|Nút điều hướng|Cruceta
+面板按键|Face buttons|전면 버튼|フェイスボタン|Nút mặt trước|Botones frontales
+肩键与扳机|Shoulders and triggers|숄더 버튼 및 트리거|ショルダーとトリガー|Nút vai và cò|Botones superiores y gatillos
+系统与摇杆|System and sticks|시스템 및 스틱|システムとスティック|Hệ thống và cần analog|Sistema y palancas
+{0}的输出|{0} output|{0} 출력|{0} の出力|Đầu ra của {0}|Salida de {0}
+× 叉|× Cross|× 크로스|× バツ|× Dấu nhân|× Equis
+□ 方块|□ Square|□ 사각형|□ 四角|□ Vuông|□ Cuadrado
+△ 三角|△ Triangle|△ 삼각형|△ 三角|△ Tam giác|△ Triángulo
+○ 圆圈|○ Circle|○ 원|○ 丸|○ Tròn|○ Círculo
+创建|Create|만들기|クリエイト|Tạo|Crear
+选项|Options|옵션|オプション|Tùy chọn|Opciones
+触摸板|Touch pad|터치패드|タッチパッド|Bàn cảm ứng|Panel táctil
+静音|Mute|음소거|ミュート|Tắt tiếng|Silencio
+左 Fn|Left Fn|왼쪽 Fn|左 Fn|Fn trái|Fn izquierdo
+右 Fn|Right Fn|오른쪽 Fn|右 Fn|Fn phải|Fn derecho
+左背键|Left rear button|왼쪽 후면 버튼|左背面ボタン|Nút lưng trái|Botón trasero izquierdo
+右背键|Right rear button|오른쪽 후면 버튼|右背面ボタン|Nút lưng phải|Botón trasero derecho
+左 {0}|Left {0}|왼쪽 {0}|左 {0}|{0} trái|{0} izquierdo
+右 {0}|Right {0}|오른쪽 {0}|右 {0}|{0} phải|{0} derecho
+当前固件不支持配置快捷键槽位。|The current firmware does not support configurable shortcuts.|현재 펌웨어는 단축키 설정을 지원하지 않습니다.|現在のファームウェアはショートカット設定に対応していません。|Firmware hiện tại không hỗ trợ cấu hình phím tắt.|El firmware actual no admite atajos configurables.
+在性能与电源中开启键盘与媒体快捷键接口，然后重连 USB 以启用快捷键。|Enable the keyboard and media interface under Performance and power, then reconnect USB.|성능 및 전원에서 키보드 및 미디어 인터페이스를 켜고 USB를 다시 연결하세요.|「パフォーマンスと電源」でキーボードとメディアを有効にし、USB を再接続してください。|Bật giao diện bàn phím và đa phương tiện trong Hiệu năng và nguồn, rồi kết nối lại USB.|Activa la interfaz de teclado y multimedia en Rendimiento y energía y reconecta USB.
+选择物理按键作为触发，再指定键盘、媒体或蓝牙断开动作。|Choose physical buttons, then assign a keyboard, media, or Bluetooth disconnect action.|물리 버튼을 선택한 뒤 키보드, 미디어 또는 Bluetooth 연결 해제 동작을 지정하세요.|物理ボタンを選び、キーボード、メディア、Bluetooth 切断の動作を割り当てます。|Chọn nút vật lý rồi gán hành động bàn phím, đa phương tiện hoặc ngắt Bluetooth.|Elige botones físicos y asigna una acción de teclado, multimedia o desconexión Bluetooth.
+手柄快捷键|Controller shortcuts|컨트롤러 단축키|コントローラーのショートカット|Phím tắt tay cầm|Atajos del mando
+清空快捷键|Clear shortcuts|단축키 지우기|ショートカットを消去|Xóa phím tắt|Borrar atajos
+清空所有快捷键？|Clear all shortcuts?|모든 단축키를 지울까요?|すべてのショートカットを消去しますか？|Xóa tất cả phím tắt?|¿Borrar todos los atajos?
+将停用 9 个槽位。你可以检查后再应用。|Disables all 9 slots. Review before applying.|슬롯 9개를 모두 끕니다. 확인 후 적용하세요.|9 個のスロットすべてを無効にします。確認後に適用できます。|Tắt cả 9 ô. Hãy kiểm tra trước khi áp dụng.|Desactiva las 9 ranuras. Revisa antes de aplicar.
+编辑|Edit|편집|編集|Chỉnh sửa|Editar
+编辑快捷键 {0}|Edit shortcut {0}|단축키 {0} 편집|ショートカット {0} を編集|Chỉnh phím tắt {0}|Editar atajo {0}
+快捷键 {0}|Shortcut {0}|단축키 {0}|ショートカット {0}|Phím tắt {0}|Atajo {0}
+启用快捷键|Enable shortcut|단축키 사용|ショートカットを有効にする|Bật phím tắt|Activar atajo
+触发方式|Trigger gesture|트리거 방식|トリガー操作|Cách kích hoạt|Gesto de activación
+动作|Action|동작|アクション|Hành động|Acción
+第一按键|First button|첫 번째 버튼|1 つ目のボタン|Nút thứ nhất|Primer botón
+第二按键|Second button|두 번째 버튼|2 つ目のボタン|Nút thứ hai|Segundo botón
+捕捉按键|Capture button|버튼 감지|ボタンを検出|Nhận nút|Detectar botón
+从手柄捕捉第一按键|Capture the first controller button|컨트롤러의 첫 번째 버튼 감지|コントローラーの 1 つ目のボタンを検出|Nhận nút thứ nhất từ tay cầm|Detectar el primer botón del mando
+从手柄捕捉第二按键|Capture the second controller button|컨트롤러의 두 번째 버튼 감지|コントローラーの 2 つ目のボタンを検出|Nhận nút thứ hai từ tay cầm|Detectar el segundo botón del mando
+普通键|Regular key|일반 키|通常のキー|Phím thường|Tecla normal
+无普通键|No regular key|일반 키 없음|通常のキーなし|Không có phím thường|Sin tecla normal
+菜单键|Menu key|메뉴 키|メニューキー|Phím menu|Tecla de menú
+空格|Space|스페이스|スペース|Phím cách|Espacio
+媒体与系统动作|Media and system action|미디어 및 시스템 동작|メディアとシステムのアクション|Hành động đa phương tiện và hệ thống|Acción multimedia y del sistema
+两键一起按住触发。松开第二键会释放普通键，第一键继续保持修饰键。|Hold both buttons. Releasing the second releases the regular key while the first keeps the modifier held.|두 버튼을 함께 누르세요. 두 번째를 놓으면 일반 키가 해제되고 첫 번째는 보조 키를 유지합니다.|2 つのボタンを同時に押します。2 つ目を離すと通常キーが解除され、1 つ目は修飾キーを保持します。|Giữ cả hai nút. Thả nút thứ hai để nhả phím thường, trong khi nút đầu vẫn giữ phím bổ trợ.|Mantén ambos botones. Al soltar el segundo se libera la tecla normal y el primero sostiene la modificadora.
+松开手柄，再按一个键|Release the controller buttons, then press one|버튼을 모두 놓은 다음 하나를 누르세요|すべてのボタンを離してから 1 つ押してください|Thả các nút rồi nhấn một nút|Suelta los botones y luego pulsa uno
+捕捉期间，固件会暂时停用快捷键输出。|The firmware temporarily suppresses shortcuts during capture.|감지 중에는 펌웨어가 단축키를 잠시 끕니다.|検出中はファームウェアがショートカットを一時停止します。|Firmware tạm tắt phím tắt trong lúc nhận nút.|El firmware desactiva temporalmente los atajos durante la detección.
+已捕捉 {0}|Captured {0}|{0} 감지됨|{0} を検出しました|Đã nhận {0}|Se detectó {0}
+按键捕捉未完成|Button capture incomplete|버튼 감지 미완료|ボタンを検出できませんでした|Chưa nhận được nút|No se completó la detección del botón
+检查快捷键配置|Check shortcut settings|단축키 설정 확인|ショートカット設定を確認|Kiểm tra cài đặt phím tắt|Revisar el atajo
+未启用|Disabled|사용 안 함|無効|Chưa bật|Deshabilitado
+单击|Single press|한 번 누르기|1 回押し|Nhấn một lần|Pulsación simple
+双击|Double press|두 번 누르기|2 回押し|Nhấn hai lần|Pulsación doble
+组合键|Button combo|버튼 조합|ボタンの組み合わせ|Tổ hợp nút|Combinación de botones
+双击组合键|Double-press combo|조합 두 번 누르기|組み合わせを 2 回押す|Nhấn tổ hợp hai lần|Pulsación doble de la combinación
+按住|Hold|길게 누르기|長押し|Nhấn giữ|Mantener pulsado
+按住组合键|Hold combo|조합 길게 누르기|組み合わせを長押し|Giữ tổ hợp|Mantener la combinación
+分离式修饰键保持|Independent modifier hold|보조 키 독립 유지|修飾キーを独立して保持|Giữ phím bổ trợ riêng|Mantener la modificadora por separado
+键盘|Keyboard|키보드|キーボード|Bàn phím|Teclado
+断开手柄蓝牙|Disconnect controller Bluetooth|컨트롤러 Bluetooth 연결 해제|コントローラーの Bluetooth を切断|Ngắt Bluetooth của tay cầm|Desconectar Bluetooth del mando
+媒体与系统控制|Media and system controls|미디어 및 시스템 제어|メディアとシステムの操作|Điều khiển đa phương tiện và hệ thống|Control multimedia y del sistema
+提高音量|Volume up|볼륨 높이기|音量を上げる|Tăng âm lượng|Subir volumen
+降低音量|Volume down|볼륨 낮추기|音量を下げる|Giảm âm lượng|Bajar volumen
+播放 / 暂停|Play / pause|재생 / 일시 정지|再生 / 一時停止|Phát / tạm dừng|Reproducir / pausar
+下一曲|Next track|다음 트랙|次の曲|Bài tiếp theo|Pista siguiente
+上一曲|Previous track|이전 트랙|前の曲|Bài trước|Pista anterior
+停止播放|Stop playback|재생 중지|再生停止|Dừng phát|Detener reproducción
+提高亮度|Brightness up|밝기 높이기|明るさを上げる|Tăng độ sáng|Subir brillo
+降低亮度|Brightness down|밝기 낮추기|明るさを下げる|Giảm độ sáng|Bajar brillo
+选择有效的手柄按键与触发方式。|Choose a valid controller button and trigger.|올바른 컨트롤러 버튼과 트리거를 선택하세요.|有効なボタンとトリガーを選択してください。|Chọn nút tay cầm và cách kích hoạt hợp lệ.|Elige un botón del mando y una activación válidos.
+选择两个不同的按钮。两个方向键方向无法组成组合键。|Choose two different buttons. Two D-pad directions cannot form a combo.|서로 다른 버튼을 고르세요. 방향키 방향 두 개는 조합할 수 없습니다.|異なる 2 つのボタンを選択してください。方向キーの 2 方向は組み合わせられません。|Chọn hai nút khác nhau. Không thể ghép hai hướng của nút điều hướng.|Elige dos botones distintos. No puedes combinar dos direcciones de la cruceta.
+按住触发仅支持键盘动作。|Hold gestures only support keyboard actions.|길게 누르기는 키보드 동작만 지원합니다.|長押しはキーボードのアクションにのみ対応します。|Nhấn giữ chỉ hỗ trợ hành động bàn phím.|Mantener pulsado solo admite acciones de teclado.
+双击与按住不能同时使用。|Double press and hold cannot be combined.|두 번 누르기와 길게 누르기를 함께 사용할 수 없습니다.|2 回押しと長押しは併用できません。|Không thể kết hợp nhấn hai lần và nhấn giữ.|No se pueden combinar pulsación doble y pulsación mantenida.
+分离式保持需要兼容固件、至少一个修饰键和一个普通键。|Independent modifier hold requires compatible firmware, a modifier, and a regular key.|보조 키 독립 유지에는 호환 펌웨어와 보조 키, 일반 키가 필요합니다.|修飾キーの独立保持には、対応ファームウェア、修飾キー、通常キーが必要です。|Cần firmware tương thích, phím bổ trợ và phím thường để giữ phím riêng.|Se requiere firmware compatible, una modificadora y una tecla normal.
+请选择一个键盘键或修饰键。|Choose a keyboard key or modifier.|키보드 키 또는 보조 키를 선택하세요.|キーボードのキーまたは修飾キーを選択してください。|Chọn phím bàn phím hoặc phím bổ trợ.|Elige una tecla o modificadora.
+请选择一个媒体或系统控制动作。|Choose a media or system control.|미디어 또는 시스템 동작을 선택하세요.|メディアまたはシステムの操作を選択してください。|Chọn hành động đa phương tiện hoặc hệ thống.|Elige una acción multimedia o del sistema.
+选择有效的快捷键动作。|Choose a valid shortcut action.|올바른 단축키 동작을 선택하세요.|有効なショートカットのアクションを選択してください。|Chọn hành động phím tắt hợp lệ.|Elige una acción válida para el atajo.
+{0}失败（Windows {1}：{2}）|{0} failed (Windows {1}: {2})|{0} 실패(Windows {1}: {2})|{0}に失敗しました（Windows {1}: {2}）|{0} thất bại (Windows {1}: {2})|Error en «{0}» (Windows {1}: {2})
+{0}超时。|{0} timed out.|{0} 시간 초과.|{0}がタイムアウトしました。|{0} quá thời gian chờ.|Se agotó el tiempo para «{0}».
+无法枚举 USB HID 设备（配置管理器 0x{0:X}）。|Could not enumerate USB HID devices (Configuration Manager 0x{0:X}).|USB HID 장치를 열거할 수 없습니다(구성 관리자 0x{0:X}).|USB HID デバイスを列挙できませんでした（構成マネージャー 0x{0:X}）。|Không thể liệt kê thiết bị USB HID (Trình quản lý cấu hình 0x{0:X}).|No se pudieron enumerar los dispositivos USB HID (Administrador de configuración 0x{0:X}).
+无法读取 USB HID 设备列表（配置管理器 0x{0:X}）。|Could not read the USB HID device list (Configuration Manager 0x{0:X}).|USB HID 장치 목록을 읽을 수 없습니다(구성 관리자 0x{0:X}).|USB HID デバイスの一覧を取得できませんでした（構成マネージャー 0x{0:X}）。|Không đọc được danh sách USB HID (Trình quản lý cấu hình 0x{0:X}).|No se pudo leer la lista USB HID (Administrador de configuración 0x{0:X}).
+发送 HID 报文 0x{0:X2}|Send HID report 0x{0:X2}|HID 보고서 0x{0:X2} 전송|HID レポート 0x{0:X2} の送信|Gửi báo cáo HID 0x{0:X2}|Enviar informe HID 0x{0:X2}
+打开 USB HID 设备|Open USB HID device|USB HID 장치 열기|USB HID デバイスを開く|Mở thiết bị USB HID|Abrir dispositivo USB HID
+未在 5 秒内捕捉到单个按键。先松开手柄按键再试，或直接从列表选择。|No single button was captured within 5 seconds. Release all buttons and retry, or choose from the list.|5초 안에 단일 버튼을 감지하지 못했습니다. 모든 버튼을 놓고 다시 시도하거나 목록에서 선택하세요.|5 秒以内に単一のボタンを検出できませんでした。ボタンをすべて離して再試行するか、一覧から選択してください。|Không nhận được một nút trong 5 giây. Thả tất cả nút rồi thử lại hoặc chọn từ danh sách.|No se detectó un solo botón en 5 segundos. Suelta todos los botones y vuelve a intentarlo, o elige en la lista.
+有快捷键不符合当前固件的规则。请检查后再应用。|Some shortcuts are invalid for this firmware. Review them before applying.|현재 펌웨어에서 유효하지 않은 단축키가 있습니다. 적용하기 전에 확인하세요.|現在のファームウェアで無効なショートカットがあります。適用前に確認してください。|Một số phím tắt không hợp lệ với firmware này. Hãy kiểm tra trước khi áp dụng.|Algunos atajos no son válidos para este firmware. Revísalos antes de aplicar.
+此固件使用了未知配置长度（{0} 字节）。|Unknown firmware configuration length ({0} bytes).|알 수 없는 펌웨어 설정 길이({0}바이트)입니다.|不明なファームウェア設定サイズです（{0} バイト）。|Độ dài cấu hình firmware không xác định ({0} byte).|Longitud de configuración desconocida ({0} bytes).
+此固件的配置格式无法识别。请使用固件对应版本的配置工具。|Unrecognized firmware configuration format. Use the matching configuration tool.|펌웨어 설정 형식을 인식하지 못했습니다. 해당 버전의 설정 도구를 사용하세요.|ファームウェア設定形式を認識できません。対応する設定ツールを使用してください。|Không nhận diện được định dạng cấu hình. Hãy dùng công cụ cấu hình đúng phiên bản.|No se reconoce el formato de configuración. Usa la herramienta correspondiente al firmware.
+设备固件已变化，请断开后重新连接。|Device firmware changed. Disconnect and reconnect.|장치 펌웨어가 변경되었습니다. 연결을 해제한 뒤 다시 연결하세요.|デバイスのファームウェアが変わりました。切断して再接続してください。|Firmware đã thay đổi. Ngắt rồi kết nối lại.|El firmware cambió. Desconecta y vuelve a conectar.
+设备返回了无效的快捷键数据。|The device returned invalid shortcut data.|장치가 잘못된 단축키 데이터를 반환했습니다.|デバイスから無効なショートカットデータが返されました。|Thiết bị trả về dữ liệu phím tắt không hợp lệ.|El dispositivo devolvió datos de atajos no válidos.
+设备返回了无效的按键映射。|The device returned invalid button mappings.|장치가 잘못된 버튼 매핑을 반환했습니다.|デバイスから無効なボタン割り当てが返されました。|Thiết bị trả về dữ liệu gán nút không hợp lệ.|El dispositivo devolvió asignaciones no válidas.
+设备返回了未知或损坏的配置。请确认当前选择的是 DS5Dongle。|The device returned unknown or invalid settings. Verify that DS5Dongle is selected.|알 수 없거나 손상된 설정이 반환되었습니다. DS5Dongle을 선택했는지 확인하세요.|不明または無効な設定が返されました。DS5Dongle が選択されているか確認してください。|Thiết bị trả về cấu hình lạ hoặc hỏng. Hãy kiểm tra đã chọn DS5Dongle.|El dispositivo devolvió ajustes desconocidos o dañados. Comprueba que seleccionaste DS5Dongle.
+设备返回的配置报文比连接时短，请重新连接。|The configuration report is shorter than at connection. Reconnect the device.|설정 보고서가 연결할 때보다 짧습니다. 다시 연결하세요.|設定レポートが接続時より短くなりました。再接続してください。|Báo cáo cấu hình ngắn hơn lúc kết nối. Hãy kết nối lại.|El informe es más corto que al conectar. Vuelve a conectar el dispositivo.
+这个输出对应多个物理按键或没有对应的物理按键。请在列表中直接选择。|This output matches zero or multiple physical buttons. Choose the button in the list.|출력에 대응하는 물리 버튼이 없거나 여러 개입니다. 목록에서 선택하세요.|この出力に対応する物理ボタンがないか、複数あります。一覧から選択してください。|Đầu ra này khớp với nhiều nút vật lý hoặc không khớp nút nào. Hãy chọn từ danh sách.|Esta salida corresponde a varios botones físicos o a ninguno. Elige el botón en la lista.
+这台设备没有返回可识别的 DS5Dongle 固件版本。|This device did not return a recognizable DS5Dongle firmware version.|이 장치가 인식할 수 있는 DS5Dongle 펌웨어 버전을 반환하지 않았습니다.|このデバイスから認識できる DS5Dongle ファームウェアバージョンが返されませんでした。|Thiết bị không trả về phiên bản firmware DS5Dongle nhận diện được.|El dispositivo no devolvió una versión reconocible de firmware DS5Dongle.
+读取 HID 报文 0x{0:X2}|Read HID report 0x{0:X2}|HID 보고서 0x{0:X2} 읽기|HID レポート 0x{0:X2} の読み取り|Đọc báo cáo HID 0x{0:X2}|Leer informe HID 0x{0:X2}
+读取手柄输入|Read controller input|컨트롤러 입력 읽기|コントローラー入力の読み取り|Đọc đầu vào tay cầm|Leer entrada del mando
+HID 报文 0x{0:X2} 的响应无效。|Invalid response to HID report 0x{0:X2}.|HID 보고서 0x{0:X2} 응답이 잘못되었습니다.|HID レポート 0x{0:X2} の応答が無効です。|Phản hồi cho báo cáo HID 0x{0:X2} không hợp lệ.|Respuesta no válida al informe HID 0x{0:X2}.
+USB 设备列表正在变化，请再次查找设备。|The USB device list is changing. Scan again.|USB 장치 목록이 바뀌고 있습니다. 다시 검색하세요.|USB デバイスの一覧が変化しています。再検索してください。|Danh sách thiết bị USB đang thay đổi. Hãy tìm lại.|La lista de dispositivos USB está cambiando. Busca de nuevo.
+DualSense无线控制器装置软件|DualSense Wireless Controller Utility|DualSense 무선 컨트롤러 유틸리티|DualSense ワイヤレスコントローラーユーティリティ|Tiện ích tay cầm không dây DualSense|Utilidad del mando inalámbrico DualSense
+手柄型号|Controller model|컨트롤러 모델|コントローラーモデル|Mẫu tay cầm|Modelo del mando
+手柄按键图|Controller diagram|컨트롤러 그림|コントローラーの図|Sơ đồ tay cầm|Diagrama del mando
+示意图来源 · dualsense-tester|Artwork by dualsense-tester|그림 출처 · dualsense-tester|図の出典 · dualsense-tester|Hình từ dualsense-tester|Ilustración de dualsense-tester
+已修改 {0} 项|{0} changed|{0}개 변경됨|{0} 件変更|Đã đổi {0} mục|{0} cambios
+已修改的映射|Changed mappings|변경된 매핑|変更した割り当て|Gán nút đã đổi|Asignaciones modificadas
+当前使用默认的一对一映射。|All buttons have their default mapping.|모든 버튼이 기본 매핑을 사용합니다.|すべてのボタンが既定の割り当てです。|Tất cả nút dùng gán mặc định.|Todos los botones tienen su asignación predeterminada.
+源按键|Source button|원본 버튼|元のボタン|Nút nguồn|Botón de origen
+在图上选择|Pick on the diagram|그림에서 선택|図で選択|Chọn trên sơ đồ|Elegir en el diagrama
+取消选择|Cancel selection|선택 취소|選択をキャンセル|Hủy chọn|Cancelar selección
+恢复此按键|Restore this button|이 버튼 복원|このボタンを元に戻す|Khôi phục nút này|Restaurar este botón
+{0} · 默认|{0} · default|{0} · 기본값|{0} · 既定|{0} · mặc định|{0} · predeterminado
+在图上选择 {0} 要输出的按键。按 Esc 取消。|Pick an output for {0} on the diagram. Press Esc to cancel.|그림에서 {0}의 출력을 선택하세요. Esc를 눌러 취소합니다.|図で {0} の割り当て先を選択します。Esc でキャンセルします。|Chọn đầu ra cho {0} trên sơ đồ. Nhấn Esc để hủy.|Elige una salida para {0} en el diagrama. Pulsa Esc para cancelar.
+点击手柄图上的按键，再指定它应输出的目标按键。|Select a button on the controller diagram, then assign its output.|그림에서 버튼을 선택한 다음 출력을 지정하세요.|コントローラーの図でボタンを選び、割り当て先を指定します。|Chọn một nút trên sơ đồ rồi gán đầu ra.|Elige un botón en el diagrama y asigna su salida.
+编辑 {0} 的映射|Edit mapping for {0}|{0} 매핑 편집|{0} の割り当てを編集|Sửa gán của {0}|Editar asignación de {0}
+映射输出为 {0}|Map output to {0}|출력을 {0}(으)로 매핑|{0} に割り当てる|Gán đầu ra thành {0}|Asignar la salida a {0}
+连接设备后即可修改映射。|Connect a device to edit mappings.|장치를 연결하면 매핑을 수정할 수 있습니다.|デバイスを接続すると割り当てを変更できます。|Kết nối thiết bị để sửa gán nút.|Conecta un dispositivo para editar asignaciones.
+查看 {0} 的说明|Help for {0}|{0} 도움말|{0} のヘルプ|Trợ giúp về {0}|Ayuda sobre {0}
+网页版通过 WebHID 访问设备，需要支持 WebHID 的 Chromium 浏览器和安全的 HTTPS 页面。|The web configurator requires a Chromium browser with WebHID and a secure HTTPS page.|웹 설정 도구에는 WebHID를 지원하는 Chromium 브라우저와 안전한 HTTPS 페이지가 필요합니다.|Web 設定ツールには WebHID 対応の Chromium ブラウザーと HTTPS が必要です。|Công cụ web cần trình duyệt Chromium hỗ trợ WebHID và trang HTTPS an toàn.|El configurador web requiere un navegador Chromium con WebHID y una página HTTPS segura.
+RSSI 范围为 −128 至 0 dBm。越接近 0，信号越好。每 5 秒刷新一次。|RSSI ranges from −128 to 0 dBm. Closer to 0 is stronger. Refreshes every 5 seconds.|RSSI 범위는 −128~0 dBm입니다. 0에 가까울수록 강하며 5초마다 갱신됩니다.|RSSI は −128～0 dBm です。0 に近いほど強く、5 秒ごとに更新します。|RSSI từ −128 đến 0 dBm. Càng gần 0 càng mạnh. Cập nhật mỗi 5 giây.|El RSSI va de −128 a 0 dBm. Cuanto más cerca de 0, mejor. Se actualiza cada 5 segundos.
+自定义光条|Custom light bar|사용자 지정 라이트 바|カスタムライトバー|Tùy chỉnh dải đèn|Barra luminosa personalizada
+启用自定义光条|Enable custom light bar|사용자 지정 라이트 바 켜기|カスタムライトバーを有効にする|Bật dải đèn tùy chỉnh|Activar barra personalizada
+连接手柄后生效。检测到前台游戏时自动暂停，低电量红色提醒优先。|Works when connected. Pauses for detected foreground games. The red low-battery alert takes priority.|컨트롤러 연결 후 작동합니다. 전면 게임을 감지하면 중지하며 빨간 배터리 경고가 우선됩니다.|接続中に動作します。前面のゲームを検出すると一時停止し、低バッテリーの赤色通知を優先します。|Hoạt động khi đã kết nối. Tạm dừng khi phát hiện trò chơi ở tiền cảnh. Đèn báo pin yếu được ưu tiên.|Funciona al conectar el mando. Se pausa al detectar un juego en primer plano. El aviso rojo de batería tiene prioridad.
+灯光效果|Light effect|조명 효과|ライト効果|Hiệu ứng đèn|Efecto de luz
+常亮|Steady|계속 켜짐|常時点灯|Sáng liên tục|Luz fija
+呼吸|Breathe|숨쉬기|呼吸|Thở|Respiración
+闪烁|Blink|점멸|点滅|Nhấp nháy|Parpadeo
+光条颜色|Light bar color|라이트 바 색|ライトバーの色|Màu dải đèn|Color de la barra luminosa
+循环周期（秒）|Cycle period (seconds)|주기(초)|周期（秒）|Chu kỳ (giây)|Duración del ciclo (segundos)
+数值越小，呼吸或闪烁越快。|Lower values make the effect faster.|값이 작을수록 효과가 빨라집니다.|値を小さくすると効果が速くなります。|Giá trị nhỏ hơn làm hiệu ứng nhanh hơn.|Un valor menor acelera el efecto.
+调整 HD 震动强度和自适应扳机反馈。|Adjust HD vibration and adaptive trigger feedback.|HD 진동과 적응형 트리거 피드백을 조절합니다.|HD 振動とアダプティブトリガーの反応を調整します。|Điều chỉnh rung HD và phản hồi cò thích ứng.|Ajusta la vibración HD y la respuesta de los gatillos adaptativos.
+触觉增益默认为 1.0 倍。|The default haptic gain is 1.0×.|기본 햅틱 게인은 1.0배입니다.|既定のハプティックゲインは 1.0 倍です。|Mức khuếch đại rung mặc định là 1,0×.|La ganancia háptica predeterminada es 1,0×.
+设置手柄的音频输入、输出、扬声器增益和蓝牙音频缓冲。扬声器与耳机的音量可在 Windows 声音设置中调节。|Choose audio input, output, speaker gain, and Bluetooth buffering. Adjust speaker and headphone volume in Windows Sound settings.|오디오 입출력, 스피커 게인, Bluetooth 버퍼를 설정합니다. 스피커와 헤드폰 볼륨은 Windows 소리 설정에서 조절합니다.|音声入出力、スピーカーゲイン、Bluetooth バッファーを設定します。音量は Windows のサウンド設定で調整します。|Đặt đầu vào, đầu ra, khuếch đại loa và bộ đệm Bluetooth. Chỉnh âm lượng loa và tai nghe trong cài đặt âm thanh Windows.|Configura entrada, salida, ganancia del altavoz y búfer Bluetooth. Ajusta el volumen en la configuración de sonido de Windows.
+音频缓冲较短|Short audio buffer|짧은 오디오 버퍼|音声バッファーが短い|Bộ đệm âm thanh ngắn|Búfer de audio corto
+长度低于 32 时，双包模式可能造成卡顿。可以开启单包模式。|With a buffer below 32, two-packet mode may stutter. Try single-packet mode.|버퍼가 32 미만이면 이중 패킷 모드에서 끊길 수 있습니다. 단일 패킷 모드를 사용해 보세요.|32 未満ではダブルパケットで音切れすることがあります。シングルパケットを試してください。|Khi bộ đệm dưới 32, chế độ hai gói có thể bị giật. Hãy thử chế độ một gói.|Con un búfer menor de 32, el modo de dos paquetes puede causar cortes. Prueba el modo de un paquete.
+开启单包模式|Enable single-packet mode|단일 패킷 모드 켜기|シングルパケットを有効にする|Bật chế độ một gói|Activar modo de un paquete
+选择 USB 上报频率以及 Windows 识别到的设备模式。|Choose the USB report rate and device identity shown in Windows.|USB 보고 속도와 Windows에 표시될 장치 모드를 선택합니다.|USB レポートの頻度と Windows に表示するデバイスモードを選択します。|Chọn tần số báo cáo USB và chế độ thiết bị hiển thị trong Windows.|Elige la frecuencia de informes USB y la identidad que muestra Windows.
+设置闲置断开、充电底座、Pico 指示灯和 USB 唤醒。|Configure idle disconnect, charging dock behavior, the Pico LED, and USB wake.|유휴 연결 해제, 충전 독, Pico LED, USB 깨우기를 설정합니다.|未操作時の切断、充電スタンド、Pico LED、USB 復帰を設定します。|Cấu hình ngắt khi rảnh, đế sạc, đèn Pico và đánh thức qua USB.|Configura la desconexión por inactividad, la base, el LED del Pico y la reactivación por USB.
+用开发板的 GPIO 输出手柄连接状态或连接脉冲。|Use a board GPIO to signal controller connection as a level or pulse.|보드 GPIO에서 연결 상태나 연결 펄스를 출력합니다.|基板の GPIO から接続状態または接続時のパルスを出力します。|Dùng GPIO trên bo để báo trạng thái kết nối hoặc phát xung.|Usa un GPIO de la placa para indicar la conexión mediante un nivel o pulso.
+增益用于提高内置扬声器的输出音量。设为自动（0）时，由支持的游戏设置。耳机和扬声器的系统音量请在 Windows 声音设置中调节。|Boosts the built-in speaker. At 0, compatible games control the gain. Adjust speaker and headphone volume in Windows Sound settings.|내장 스피커를 증폭합니다. 0이면 지원되는 게임이 게인을 조절합니다. 스피커와 헤드폰 음량은 Windows 소리 설정에서 조절하세요.|内蔵スピーカーを増幅します。0 では対応ゲームがゲインを制御します。音量は Windows のサウンド設定で調整します。|Tăng âm lượng loa tích hợp. Ở mức 0, trò chơi tương thích chỉnh khuếch đại. Chỉnh âm lượng loa và tai nghe trong cài đặt âm thanh Windows.|Amplifica el altavoz integrado. Con 0, los juegos compatibles controlan la ganancia. Ajusta el volumen en la configuración de sonido de Windows.
+手柄长时间没有操作时自动断开。单位是分钟，0 表示关闭。|Disconnect the controller after this many idle minutes. 0 turns it off.|설정한 시간(분) 동안 입력이 없으면 연결을 끊습니다. 0은 끄기입니다.|指定した分数だけ操作がなければ切断します。0 で無効です。|Ngắt tay cầm khi không dùng trong số phút đã đặt. 0 để tắt.|Desconecta el mando tras los minutos de inactividad indicados. 0 lo desactiva.
+关闭 Pico 的常亮指示灯。手柄电量过低时，固件仍可能让 Pico 指示灯闪烁。|Turn off the Pico indicator. The firmware may still blink it for a low controller battery.|Pico 표시등을 끕니다. 컨트롤러 배터리가 낮으면 펌웨어가 표시등을 깜박일 수 있습니다.|Pico の点灯をオフにします。バッテリー残量が少ないときは点滅することがあります。|Tắt đèn báo Pico. Firmware vẫn có thể nháy đèn khi pin tay cầm yếu.|Apaga el indicador del Pico. El firmware puede hacerlo parpadear si la batería está baja.
+1000 Hz 固定为 1 毫秒上报一次。实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。|1000 Hz sends reports every millisecond. Real-time forwarding can jitter the gyro. The web tool recommends 500 Hz. Reconnect USB after changing.|1000 Hz는 1ms마다 보고합니다. 실시간 전달은 자이로를 불안정하게 할 수 있습니다. 웹 도구는 500 Hz를 권장합니다. 변경 후 USB를 다시 연결하세요.|1000 Hz は 1 ミリ秒ごとに送信します。リアルタイム転送ではジャイロが不安定になることがあります。Web ツールは 500 Hz を推奨します。変更後は USB を再接続します。|1000 Hz báo mỗi mili giây. Chuyển ngay có thể làm con quay giật. Công cụ web khuyên dùng 500 Hz. Kết nối lại USB sau khi đổi.|A 1000 Hz se informa cada milisegundo. El envío en tiempo real puede causar fluctuaciones en el giroscopio. La web recomienda 500 Hz. Reconecta USB tras cambiar.
+实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。|Real-time forwarding can jitter the gyro. The web tool recommends 500 Hz. Reconnect USB after changing.|실시간 전달은 자이로를 불안정하게 할 수 있습니다. 웹 도구는 500 Hz를 권장합니다. 변경 후 USB를 다시 연결하세요.|リアルタイム転送ではジャイロが不安定になることがあります。Web ツールは 500 Hz を推奨します。変更後は USB を再接続します。|Chuyển ngay có thể làm con quay giật. Công cụ web khuyên dùng 500 Hz. Kết nối lại USB sau khi đổi.|El envío en tiempo real puede causar fluctuaciones en el giroscopio. La web recomienda 500 Hz. Reconecta USB tras cambiar.
+这个缓冲区用于 HD 震动、扬声器和耳机。越小延迟越低，也越容易卡顿。调大可以提高稳定性。|This buffer serves HD vibration, the speaker, and headphones. A lower value reduces latency; a higher value reduces stutter.|HD 진동, 스피커, 헤드폰에 쓰입니다. 값이 낮으면 지연이 줄고, 높으면 끊김이 줄어듭니다.|HD 振動、スピーカー、ヘッドホンに使います。小さくすると遅延が減り、大きくすると音切れが減ります。|Bộ đệm dùng cho rung HD, loa và tai nghe. Giảm để bớt trễ, tăng để bớt giật.|El búfer sirve para la vibración HD, el altavoz y los auriculares. Reducirlo baja la latencia; aumentarlo evita cortes.
+选择适配器在 USB 侧报告为 DualSense 或 DualSense Edge。自动模式随连接的手柄型号选择。修改后重连 USB。|Choose whether the adapter reports DualSense or DualSense Edge over USB. Auto follows the connected model. Reconnect USB to apply.|어댑터의 USB 장치 이름을 DualSense 또는 DualSense Edge로 선택합니다. 자동은 연결된 모델을 따릅니다. 적용하려면 USB를 다시 연결하세요.|USB で名乗るモデルを DualSense または DualSense Edge から選びます。自動では接続したモデルに従います。適用には USB の再接続が必要です。|Chọn cách bộ chuyển báo qua USB là DualSense hay DualSense Edge. Tự động theo mẫu đã kết nối. Kết nối lại USB để áp dụng.|Elige si el adaptador se identifica como DualSense o DualSense Edge por USB. El modo automático sigue el modelo conectado. Reconecta para aplicar.
+0 自动，1 内置，2 耳机接口，3 禁用。|0 automatic, 1 built-in, 2 headset jack, 3 disabled.|0 자동, 1 내장, 2 헤드셋 잭, 3 사용 안 함.|0 自動、1 内蔵、2 ヘッドセット端子、3 無効。|0 tự động, 1 tích hợp, 2 cổng tai nghe, 3 tắt.|0 automático, 1 integrado, 2 conector de auriculares, 3 deshabilitado.
+启用通过 USB 唤醒电脑。开启后，即使手柄休眠或断开，适配器也会为唤醒保留 USB 接口。|Enable USB wake. The adapter keeps a USB interface available even if the controller sleeps or disconnects.|USB 깨우기를 켭니다. 컨트롤러가 절전 상태이거나 연결이 끊겨도 USB 인터페이스를 유지합니다.|USB 復帰を有効にします。コントローラーがスリープ中または未接続でも USB インターフェイスを維持します。|Bật đánh thức qua USB. Bộ chuyển giữ giao diện USB khi tay cầm ngủ hoặc ngắt kết nối.|Activa la reactivación por USB. El adaptador mantiene una interfaz aunque el mando se suspenda o desconecte.
+0 由游戏自动决定。数值越高，削弱的自适应扳机反馈越多。实际变化取决于游戏和扳机效果。|At 0, the game controls strength. Higher values reduce adaptive trigger feedback. Results depend on the game and effect.|0이면 게임이 강도를 정합니다. 값이 높을수록 적응형 트리거 피드백이 감소하며 게임과 효과에 따라 다릅니다.|0 ではゲームが強さを制御します。値を上げるとアダプティブトリガーが弱くなります。効果はゲームと設定に依存します。|Ở mức 0, trò chơi đặt lực. Giá trị lớn giảm phản hồi cò thích ứng. Kết quả tùy trò chơi và hiệu ứng.|Con 0, el juego decide la fuerza. Valores más altos reducen la respuesta del gatillo. El resultado depende del juego y el efecto.
+HID 会忽略游戏或软件的音量和静音指令。支持 UAC 的固件可改为忽略系统音量指令。|HID ignores game and app volume or mute commands. UAC mode ignores system volume commands if the firmware supports it.|HID는 게임과 앱의 볼륨·음소거 명령을 무시합니다. 지원 펌웨어에서는 UAC로 시스템 볼륨을 무시할 수 있습니다.|HID はゲームとアプリの音量・ミュート指示を無視します。対応ファームウェアでは UAC でシステム音量の指示を無視できます。|HID bỏ qua lệnh âm lượng và tắt tiếng từ trò chơi hoặc ứng dụng. Firmware hỗ trợ UAC có thể bỏ qua lệnh âm lượng hệ thống.|HID ignora órdenes de volumen y silencio de juegos y aplicaciones. UAC ignora el volumen del sistema si el firmware lo admite.
+忽略游戏或软件的音量设置。|Ignore game or app volume changes.|게임이나 앱의 볼륨 변경을 무시합니다.|ゲームやアプリの音量変更を無視します。|Bỏ qua thay đổi âm lượng từ trò chơi hoặc ứng dụng.|Ignora los cambios de volumen de juegos o aplicaciones.
+Pico 2 W 可用 GPIO 2–22 和 26–28。GPIO 0/1 留给 UART，23/24/25/29 为板载硬件保留。255 表示禁用。其他开发板请查看引脚定义。|Pico 2 W supports GPIO 2–22 and 26–28. UART uses 0/1 and onboard hardware reserves 23/24/25/29. 255 disables output. Check other boards' pinouts.|Pico 2 W는 GPIO 2–22와 26–28을 지원합니다. 0/1과 23/24/25/29는 예약되어 있습니다. 255는 비활성화입니다. 다른 보드는 핀 설명을 확인하세요.|Pico 2 W は GPIO 2–22 と 26–28 を使用できます。0/1 と 23/24/25/29 は予約済みです。255 は無効です。他の基板はピン配置を確認してください。|Pico 2 W dùng GPIO 2–22 và 26–28. Các chân 0/1 và 23/24/25/29 được dành riêng. 255 để tắt. Xem sơ đồ chân với bo khác.|Pico 2 W admite GPIO 2–22 y 26–28. Los pines 0/1 y 23/24/25/29 están reservados. 255 desactiva la salida. Consulta el pinout de otras placas.
+默认每个蓝牙包发送两帧音频。单包模式每包发一帧，适合缓冲长度低于 32 的情况。|Each Bluetooth packet normally carries two audio frames. Single-packet mode carries one and suits buffers under 32.|기본적으로 Bluetooth 패킷에 오디오 프레임 2개를 넣습니다. 단일 패킷 모드는 1개를 사용하며 32 미만 버퍼에 적합합니다.|既定では Bluetooth パケットに音声フレームを 2 つ含めます。シングルパケットは 1 つで、32 未満のバッファーに適しています。|Gói Bluetooth mặc định chứa hai khung âm thanh. Chế độ một gói chứa một khung, phù hợp với bộ đệm dưới 32.|Cada paquete Bluetooth lleva normalmente dos tramas. El modo de un paquete lleva una y sirve para búferes menores de 32.
+设备可保存 9 个操作。快捷键触发时，原手柄按键仍会生效。只想输出键盘按键时，可以在按键映射中禁用原按键。|The device stores 9 actions. The original buttons still work when a shortcut fires. For keyboard-only output, disable the original button in Button mapping.|장치는 동작 9개를 저장합니다. 단축키가 작동해도 원래 버튼 입력이 유지됩니다. 키보드만 출력하려면 버튼 매핑에서 원래 버튼을 끄세요.|9 個の操作を保存できます。ショートカット時も元のボタン入力は有効です。キーボードだけを出力するには割り当て画面で元のボタンを無効にします。|Thiết bị lưu 9 hành động. Các nút gốc vẫn hoạt động khi chạy phím tắt. Để chỉ xuất bàn phím, hãy tắt nút gốc trong mục Gán nút.|El dispositivo guarda 9 acciones. El botón original sigue activo al ejecutar un atajo. Para emitir solo teclado, deshabilita el botón original en Asignación.
+按一次手柄按键，触发一次操作。|Press one button once to trigger the action.|버튼을 한 번 누르면 동작이 실행됩니다.|ボタンを 1 回押すと操作を実行します。|Nhấn một nút một lần để kích hoạt.|Pulsa una vez un botón para activar la acción.
+快速按两次同一按键，触发一次操作。|Press the same button twice quickly to trigger the action.|같은 버튼을 빠르게 두 번 누르면 동작이 실행됩니다.|同じボタンをすばやく 2 回押すと操作を実行します。|Nhấn nhanh cùng một nút hai lần để kích hoạt.|Pulsa dos veces rápidamente el mismo botón para activar la acción.
+同时按两个按键，触发一次操作。|Press two buttons together to trigger the action.|버튼 두 개를 함께 누르면 동작이 실행됩니다.|2 つのボタンを同時に押すと操作を実行します。|Nhấn hai nút cùng lúc để kích hoạt.|Pulsa dos botones a la vez para activar la acción.
+连续两次按下组合键，触发一次操作。|Press the combination twice to trigger the action.|버튼 조합을 연속 두 번 누르면 동작이 실행됩니다.|組み合わせを連続して 2 回押すと操作を実行します。|Nhấn tổ hợp hai lần liên tiếp để kích hoạt.|Pulsa dos veces seguidas la combinación para activar la acción.
+按住手柄按键时保持键盘按下，松开时释放。|Hold the controller button to hold the key. Let go to release it.|컨트롤러 버튼을 누르면 키가 유지되고 놓으면 해제됩니다.|コントローラーのボタンを押している間はキーを保持し、離すと解除します。|Giữ nút tay cầm để giữ phím. Thả nút để nhả phím.|Mantén el botón del mando para sostener la tecla. Suéltalo para liberarla.
+同时按住两个手柄按键时保持键盘按下，松开任意一个时释放。|Hold both controller buttons to hold the key. Releasing either releases it.|두 버튼을 누르면 키가 유지되고 하나라도 놓으면 해제됩니다.|2 つのボタンを押している間はキーを保持し、どちらかを離すと解除します。|Giữ cả hai nút để giữ phím. Thả một nút bất kỳ để nhả phím.|Mantén ambos botones para sostener la tecla. Suelta cualquiera para liberarla.
+调试|Diagnostics|진단|診断|Chẩn đoán|Diagnóstico
+实时输入|Live input|실시간 입력|リアルタイム入力|Đầu vào trực tiếp|Entrada en directo
+图上显示适配器输出的按键状态。已启用的按键映射会反映在这里。|Shows the adapter's reported input, including active button mappings.|어댑터가 보고한 입력을 표시합니다. 활성 버튼 매핑도 반영됩니다.|アダプターが報告する入力を表示します。有効なボタン割り当ても反映されます。|Hiển thị đầu vào từ bộ chuyển, bao gồm gán nút đang áp dụng.|Muestra la entrada del adaptador con las asignaciones activas.
+连接后即可查看手柄输入并试用震动效果。|Connect to view controller input and preview effects.|연결하면 컨트롤러 입력을 보고 효과를 미리 체험할 수 있습니다.|接続するとコントローラー入力を確認し、効果を試せます。|Kết nối để xem đầu vào tay cầm và thử hiệu ứng.|Conecta el mando para ver las entradas y probar efectos.
+等待连接|Waiting for connection|연결 대기 중|接続待ち|Đang chờ kết nối|Esperando conexión
+等待手柄输入…|Waiting for controller input…|컨트롤러 입력 대기 중…|コントローラー入力待ち…|Đang chờ đầu vào tay cầm…|Esperando la entrada del mando…
+正在接收手柄输入|Receiving controller input|컨트롤러 입력 수신 중|コントローラー入力を受信中|Đang nhận đầu vào tay cầm|Recibiendo entrada del mando
+读取手柄输入失败|Could not read controller input|컨트롤러 입력 읽기 실패|コントローラーの入力を読み取れませんでした|Không đọc được đầu vào tay cầm|No se pudo leer la entrada del mando
+重试读取|Retry reading|다시 읽기|読み取りを再試行|Thử đọc lại|Reintentar lectura
+当前按下：{0}|Pressed: {0}|누른 버튼: {0}|押しているボタン: {0}|Đang nhấn: {0}|Pulsado: {0}
+触点 {0}：X {1} / Y {2}|Touch {0}: X {1} / Y {2}|터치 {0}: X {1} / Y {2}|タッチ {0}: X {1} / Y {2}|Điểm chạm {0}: X {1} / Y {2}|Toque {0}: X {1} / Y {2}
+触摸板：未触摸|Touchpad: no contact|터치패드: 접촉 없음|タッチパッド: タッチなし|Bàn cảm ứng: chưa chạm|Panel táctil: sin contacto
+陀螺仪|Gyroscope|자이로스코프|ジャイロスコープ|Con quay hồi chuyển|Giroscopio
+最近约 2.5 秒，显示传感器原始值。|Raw sensor readings from the last 2.5 seconds or so.|최근 약 2.5초의 센서 원시값입니다.|過去約 2.5 秒のセンサーの生データです。|Giá trị cảm biến thô trong khoảng 2,5 giây gần nhất.|Lecturas sin procesar de los últimos 2,5 segundos aproximadamente.
+加速度计|Accelerometer|가속도계|加速度センサー|Gia tốc kế|Acelerómetro
+扳机行程|Trigger travel|트리거 입력 범위|トリガーのストローク|Hành trình cò|Recorrido de los gatillos
+震动与自适应扳机|Vibration and adaptive triggers|진동 및 적응형 트리거|振動とアダプティブトリガー|Rung và cò thích ứng|Vibración y gatillos adaptativos
+点击试播才会输出。达到时长、点击停止或离开调试页时会清除效果。|Effects start when you select Preview. They stop when time runs out, you press Stop, or you leave Diagnostics.|미리 재생을 누르면 효과가 시작됩니다. 시간이 끝나거나 중지하거나 진단 화면을 나가면 해제됩니다.|試すボタンで効果が始まります。時間切れ、停止、診断画面を離れたときに効果を解除します。|Hiệu ứng chỉ chạy khi bấm Thử. Hết thời gian, bấm Dừng hoặc rời màn hình Chẩn đoán sẽ dừng hiệu ứng.|Los efectos se inician al pulsar Probar y se detienen al agotar el tiempo, pulsar Detener o salir de Diagnóstico.
+效果模式|Effect mode|효과 모드|効果モード|Chế độ hiệu ứng|Modo de efecto
+手柄震动|Controller vibration|컨트롤러 진동|コントローラーの振動|Rung tay cầm|Vibración del mando
+扳机阻力|Trigger resistance|트리거 저항|トリガー抵抗|Lực cản cò|Resistencia del gatillo
+扳机震动|Trigger vibration|트리거 진동|トリガーの振動|Rung cò|Vibración del gatillo
+扳机段落感|Trigger detent|트리거 걸림점|トリガーのクリック感|Điểm nấc cò|Punto de retención del gatillo
+扳机选择|Trigger selection|트리거 선택|トリガーの選択|Chọn cò|Seleccionar gatillo
+双侧 L2 + R2|Both L2 + R2|양쪽 L2 + R2|両方 L2 + R2|Cả L2 + R2|Ambos L2 + R2
+左侧 L2|Left L2|왼쪽 L2|左 L2|Trái L2|Izquierdo L2
+右侧 R2|Right R2|오른쪽 R2|右 R2|Phải R2|Derecho R2
+左侧马达（%）|Left motor (%)|왼쪽 모터(%)|左モーター（%）|Mô-tơ trái (%)|Motor izquierdo (%)
+右侧马达（%）|Right motor (%)|오른쪽 모터(%)|右モーター（%）|Mô-tơ phải (%)|Motor derecho (%)
+低频震动强度。|Low-frequency vibration strength.|저주파 진동 강도입니다.|低周波振動の強さです。|Cường độ rung tần số thấp.|Intensidad de vibración de baja frecuencia.
+高频震动强度。|High-frequency vibration strength.|고주파 진동 강도입니다.|高周波振動の強さです。|Cường độ rung tần số cao.|Intensidad de vibración de alta frecuencia.
+选择要试播的 L2 或 R2。|Choose L2, R2, or both for the preview.|미리 재생할 L2, R2 또는 양쪽을 선택하세요.|効果を試すトリガーを L2、R2、または両方から選びます。|Chọn thử L2, R2 hoặc cả hai.|Elige L2, R2 o ambos para probar el efecto.
+扳机起始区段|Trigger start zone|트리거 시작 구간|トリガーの開始区間|Vùng bắt đầu của cò|Zona de inicio del gatillo
+数值越大，扳机需要按得越深才出现效果。|Higher values trigger the effect deeper into the press.|값이 클수록 트리거를 더 깊게 눌러야 효과가 시작됩니다.|値を大きくするほど、深く押したときに効果が始まります。|Giá trị càng lớn, càng cần bóp cò sâu để kích hoạt.|Un valor mayor requiere pulsar más a fondo para activar el efecto.
+扳机结束区段|Trigger end zone|트리거 종료 구간|トリガーの終了区間|Vùng kết thúc của cò|Zona final del gatillo
+超过这一段，阻力会释放。|Resistance releases past this zone.|이 구간을 지나면 저항이 해제됩니다.|この区間を過ぎると抵抗が解除されます。|Lực cản được nhả sau vùng này.|La resistencia desaparece al superar esta zona.
+扳机力度|Trigger strength|트리거 강도|トリガーの強さ|Lực cò|Intensidad del gatillo
+从 1 到 8 调整阻力或震动强度。|Set resistance or vibration strength from 1 to 8.|1~8로 저항이나 진동 강도를 조절합니다.|抵抗または振動の強さを 1～8 で調整します。|Chỉnh lực cản hoặc cường độ rung từ 1 đến 8.|Ajusta la resistencia o la vibración del 1 al 8.
+震动频率（Hz）|Vibration frequency (Hz)|진동 주파수(Hz)|振動周波数（Hz）|Tần số rung (Hz)|Frecuencia de vibración (Hz)
+调整扳机震动的节奏。|Adjust the rate of the trigger pulses.|트리거 진동 속도를 조절합니다.|トリガー振動の速さを調整します。|Chỉnh nhịp rung của cò.|Ajusta el ritmo de los pulsos del gatillo.
+试播时长（秒）|Preview duration (seconds)|미리 재생 시간(초)|試す時間（秒）|Thời lượng thử (giây)|Duración de la prueba (segundos)
+试播|Preview|미리 재생|試す|Thử|Probar
+停止效果|Stop effect|효과 중지|効果を停止|Dừng hiệu ứng|Detener efecto
+正在试播手柄效果…|Previewing controller effect…|컨트롤러 효과 미리 재생 중…|コントローラーの効果を試しています…|Đang thử hiệu ứng tay cầm…|Probando el efecto del mando…
+等待试播|Ready to preview|미리 재생 대기|試す準備ができました|Sẵn sàng thử|Listo para probar
+手柄效果未完成|Controller effect did not complete|컨트롤러 효과가 완료되지 않음|コントローラーの効果が完了しませんでした|Hiệu ứng tay cầm chưa hoàn tất|El efecto del mando no se completó
+手柄输出报文未完整发送。|The controller output report was sent incompletely.|컨트롤러 출력 보고서를 완전히 전송하지 못했습니다.|コントローラーの出力レポートを完全に送信できませんでした。|Không gửi hết báo cáo đầu ra tay cầm.|No se envió el informe de salida completo.
+写入手柄输出|Write controller output|컨트롤러 출력 쓰기|コントローラー出力を書き込み|Ghi đầu ra tay cầm|Escribir salida del mando
+此设备没有兼容的手柄输出接口。|This device has no compatible controller output interface.|이 장치에는 호환되는 컨트롤러 출력 인터페이스가 없습니다.|このデバイスには対応するコントローラー出力インターフェイスがありません。|Thiết bị không có giao diện đầu ra tay cầm tương thích.|El dispositivo no dispone de una interfaz de salida compatible.
+DualSense无线控制器尚未连接。|The DualSense wireless controller is not connected.|DualSense 무선 컨트롤러가 연결되지 않았습니다.|DualSense ワイヤレスコントローラーが接続されていません。|Tay cầm không dây DualSense chưa được kết nối.|El mando inalámbrico DualSense no está conectado.
+通过 USB 电缆连接|Connect with a USB cable|USB 케이블로 연결|USB ケーブルで接続|Kết nối bằng cáp USB|Conectar mediante cable USB
+使用 DS5Dongle 连接|Connect using DS5Dongle|DS5Dongle로 연결|DS5Dongle で接続|Kết nối bằng DS5Dongle|Conectar con DS5Dongle
+将 DualSense 用数据线接到电脑，可使用 EXTRA 功能。|Plug DualSense into the PC with a data cable to use EXTRA features.|DualSense를 데이터 케이블로 PC에 연결해 EXTRA 기능을 사용합니다.|DualSense をデータケーブルで PC に接続すると EXTRA を利用できます。|Cắm DualSense vào PC bằng cáp dữ liệu để dùng EXTRA.|Conecta DualSense al PC con un cable de datos para usar EXTRA.
+将手柄与适配器配对，可使用固件设置与 EXTRA 功能。|Pair the controller to the adapter to use firmware settings and EXTRA features.|컨트롤러와 어댑터를 페어링하면 펌웨어 설정과 EXTRA를 사용할 수 있습니다.|コントローラーをアダプターとペアリングすると、設定と EXTRA を利用できます。|Ghép tay cầm với bộ chuyển để dùng cài đặt firmware và EXTRA.|Empareja el mando con el adaptador para usar los ajustes del firmware y EXTRA.
+查找并连接|Find and connect|찾아서 연결|検索して接続|Tìm và kết nối|Buscar y conectar
+正在连接手柄…|Connecting controller…|컨트롤러 연결 중…|コントローラーに接続中…|Đang kết nối tay cầm…|Conectando el mando…
+未找到直连的 DualSense。检查 USB 数据线后再查找。|No wired DualSense was found. Check the USB data cable and try again.|유선 DualSense를 찾지 못했습니다. USB 데이터 케이블을 확인하고 다시 시도하세요.|有線 DualSense が見つかりません。USB データケーブルを確認して再試行してください。|Không tìm thấy DualSense có dây. Kiểm tra cáp dữ liệu USB rồi thử lại.|No se encontró un DualSense con cable. Comprueba el cable de datos USB y vuelve a intentarlo.
+设备没有返回 DualSense USB 输入。请确认 USB 电缆支持数据传输。|The device did not return DualSense USB input. Check that the cable supports data.|장치가 DualSense USB 입력을 반환하지 않았습니다. 데이터 전송이 가능한 케이블인지 확인하세요.|DualSense の USB 入力を受信できませんでした。データ対応ケーブルを確認してください。|Không nhận được đầu vào USB DualSense. Kiểm tra cáp có hỗ trợ dữ liệu.|No se recibió entrada USB de DualSense. Comprueba que el cable admite datos.
+已连接 · DS5Dongle|Connected · DS5Dongle|연결됨 · DS5Dongle|接続済み · DS5Dongle|Đã kết nối · DS5Dongle|Conectado · DS5Dongle
+已连接 · USB|Connected · USB|연결됨 · USB|接続済み · USB|Đã kết nối · USB|Conectado · USB
+未连接|Disconnected|연결 안 됨|未接続|Chưa kết nối|Sin conectar
+请重新连接手柄后再查找。|Reconnect the controller and search again.|컨트롤러를 다시 연결하고 검색하세요.|コントローラーを再接続してから検索してください。|Kết nối lại tay cầm rồi tìm lại.|Vuelve a conectar el mando y busca otra vez.
+设置|Settings|설정|設定|Cài đặt|Ajustes
+DS5Dongle 更新|DS5Dongle updates|DS5Dongle 업데이트|DS5Dongle の更新|Cập nhật DS5Dongle|Actualizaciones de DS5Dongle
+发现新的 DS5Dongle 正式版时，在软件内显示更新提示。|Show an in-app alert when a new stable DS5Dongle version is available.|새 DS5Dongle 정식 버전이 나오면 앱에 알림을 표시합니다.|DS5Dongle の新しい正式版があるとアプリ内に通知を表示します。|Hiện thông báo trong ứng dụng khi có bản DS5Dongle ổn định mới.|Muestra un aviso en la aplicación cuando hay una versión estable nueva de DS5Dongle.
+DS5Dongle 有更新的版本，可以使用最新的原生 DS5Dongle|A newer DS5Dongle version is available. You can use the latest official DS5Dongle release.|새 DS5Dongle 버전이 있습니다. 최신 공식 DS5Dongle 릴리스를 사용할 수 있습니다.|新しい DS5Dongle が利用できます。最新の公式リリースを使用できます。|Có phiên bản DS5Dongle mới. Bạn có thể dùng bản phát hành chính thức mới nhất.|Hay una versión nueva de DS5Dongle. Puedes usar la última versión oficial.
+查看 GitHub 发布|View GitHub release|GitHub 릴리스 보기|GitHub リリースを表示|Xem bản phát hành GitHub|Ver versión en GitHub
+手柄震动按时长播放。扳机效果持续播放，可手动暂停，切出窗口或离开调试页也会暂停。|Controller vibration uses a timer. Trigger effects run until paused, the window loses focus, or you leave Diagnostics.|컨트롤러 진동은 지정한 시간만큼 재생됩니다. 트리거 효과는 일시 중지하거나 창의 포커스를 잃거나 진단을 나가면 멈춥니다.|コントローラーの振動にはタイマーがあります。トリガー効果は一時停止、ウィンドウの非アクティブ化、診断画面からの移動で止まります。|Rung tay cầm chạy theo thời lượng. Hiệu ứng cò chạy đến khi tạm dừng, mất tiêu điểm hoặc rời Chẩn đoán.|La vibración del mando usa un temporizador. Los efectos de gatillo se detienen al pausar, perder el foco o salir de Diagnóstico.
+暂停|Pause|일시 중지|一時停止|Tạm dừng|Pausar
+鼠标模拟|Mouse emulation|마우스 에뮬레이션|マウスエミュレーション|Giả lập chuột|Emulación de ratón
+启用鼠标模拟|Enable mouse emulation|마우스 에뮬레이션 사용|マウス操作を有効にする|Bật giả lập chuột|Activar emulación de ratón
+开启总开关后，按一下 PS 键打开或关闭鼠标模拟。|When enabled, press the PS button to toggle mouse emulation.|기능을 켠 뒤 PS 버튼으로 마우스 에뮬레이션을 켜거나 끌 수 있습니다.|機能を有効にすると、PS ボタンでマウス操作を切り替えられます。|Sau khi bật, nhấn nút PS để bật hoặc tắt giả lập chuột.|Con esta función activada, pulsa PS para alternar la emulación de ratón.
+鼠标模拟状态|Mouse emulation status|마우스 에뮬레이션 상태|マウス操作の状態|Trạng thái giả lập chuột|Estado de la emulación de ratón
+总开关已关闭|Master switch is off|기능 스위치 꺼짐|機能スイッチはオフです|Công tắc chính đang tắt|Interruptor principal desactivado
+按 PS 键开启|Press PS to activate|PS 버튼을 눌러 켜기|PS ボタンで開始|Nhấn PS để bật|Pulsa PS para activar
+鼠标模拟已开启|Mouse emulation active|마우스 에뮬레이션 켜짐|マウス操作中|Giả lập chuột đang bật|Emulación de ratón activa
+在触控板上滑动以移动光标。单指按下触控板为左键，双指按下为右键。按住触控板并滑动可以拖动。|Slide on the touchpad to move the pointer. Press with one finger for left-click or two fingers for right-click. Hold and slide to drag.|터치패드를 쓸어 포인터를 움직입니다. 한 손가락으로 누르면 왼쪽, 두 손가락으로 누르면 오른쪽 클릭입니다. 누른 상태에서 이동하면 드래그합니다.|タッチパッドをなぞってポインターを動かします。1 本指で押すと左クリック、2 本指では右クリックです。押しながら動かすとドラッグできます。|Vuốt bàn cảm ứng để di chuyển con trỏ. Nhấn một ngón để bấm trái, hai ngón để bấm phải. Giữ và vuốt để kéo.|Desliza el dedo para mover el puntero. Presiona con uno para clic izquierdo o con dos para clic derecho. Mantén pulsado y desliza para arrastrar.
+通过 DS5Dongle 连接时，请保留 PS 键和触控板按键的原始映射。|When using DS5Dongle, keep the original PS and touchpad button mappings.|DS5Dongle을 사용할 때 PS와 터치패드 버튼의 기본 매핑을 유지하세요.|DS5Dongle を使用する場合は PS ボタンとタッチパッドの既定の割り当てを維持してください。|Khi dùng DS5Dongle, giữ gán mặc định của nút PS và bàn cảm ứng.|Al usar DS5Dongle, conserva las asignaciones originales de PS y del panel táctil.

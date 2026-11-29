@@ -1,0 +1,568 @@
+# Simplified Chinese | Thai | French
+设备|อุปกรณ์|Périphérique
+反馈与音频|การตอบสนองและเสียง|Retour haptique et audio
+性能与电源|ประสิทธิภาพและพลังงาน|Performances et alimentation
+按键映射|การกำหนดปุ่ม|Affectation des boutons
+快捷键|ปุ่มลัด|Raccourcis
+光条|แถบไฟ|Barre lumineuse
+电池|แบตเตอรี่|Batterie
+调试|การวินิจฉัย|Diagnostic
+触摸板|ทัชแพด|Pavé tactile
+兼容性|ความเข้ากันได้|Compatibilité
+设置|การตั้งค่า|Paramètres
+应用|นำไปใช้|Appliquer
+写入闪存|บันทึกลงแฟลช|Enregistrer en mémoire flash
+重新读取|อ่านอีกครั้ง|Relire
+开|เปิด|Activé
+关|ปิด|Désactivé
+取消|ยกเลิก|Annuler
+确定|ตกลง|OK
+关闭|ปิด|Fermer
+语言与外观|ภาษาและรูปลักษณ์|Langue et apparence
+语言/Language|ภาษา / Language|Langue / Language
+应用外观|ธีมแอป|Thème de l’application
+跟随 Windows|ตามการตั้งค่า Windows|Selon Windows
+浅色|สว่าง|Clair
+深色|มืด|Sombre
+界面强调色|สีเน้นของอินเทอร์เฟซ|Couleur d’accentuation
+选择颜色…|เลือกสี…|Choisir une couleur…
+应用到侧边栏选中标记、开关和主要控件。|ใช้กับตัวบ่งชี้ที่เลือกในแถบด้านข้าง สวิตช์ และตัวควบคุมหลัก|S’applique à la sélection latérale, aux interrupteurs et aux commandes principales.
+使用系统颜色|ใช้สีของระบบ|Utiliser la couleur système
+透明磨砂玻璃|กระจกฝ้าโปร่งแสง|Verre dépoli
+使用 Windows Acrylic 显示模糊的桌面背景。|ใช้ Windows Acrylic เพื่อเบลอพื้นหลังเดสก์ท็อป|Floute l’arrière-plan du bureau avec Windows Acrylic.
+DS5Dongle 更新|อัปเดต DS5Dongle|Mises à jour de DS5Dongle
+自动检查更新|ตรวจสอบอัปเดตอัตโนมัติ|Vérifier automatiquement les mises à jour
+发现新的 DS5Dongle 正式版时，在软件内显示更新提示。|แสดงการแจ้งเตือนในแอปเมื่อมี DS5Dongle รุ่นเสถียรใหม่|Affiche une notification dans l’application lorsqu’une nouvelle version stable est disponible.
+DS5Dongle 有更新的版本，可以使用最新的原生 DS5Dongle|มี DS5Dongle รุ่นใหม่ สามารถใช้รุ่นทางการล่าสุดได้|Une version plus récente de DS5Dongle est disponible. Vous pouvez utiliser la dernière version officielle.
+检查更新|ตรวจสอบอัปเดต|Vérifier les mises à jour
+正在检查…|กำลังตรวจสอบ…|Vérification…
+尚未检查|ยังไม่ได้ตรวจสอบ|Vérification en attente
+发现上游版本 {0}|มีรุ่นต้นทาง {0}|La version officielle {0} est disponible
+已经是最新正式版（{0}）|เป็นรุ่นเสถียรล่าสุดแล้ว ({0})|Dernière version stable ({0})
+暂时无法连接 GitHub 或读取发行版本。|เชื่อมต่อ GitHub หรืออ่านข้อมูลรุ่นไม่ได้ชั่วคราว|Impossible d’accéder à GitHub ou de lire les informations de version.
+GitHub 发布|รุ่นที่เผยแพร่บน GitHub|Versions GitHub
+查看 GitHub 发布|ดูรุ่นบน GitHub|Voir la version sur GitHub
+固件基准 v{0} · Windows 版 {1}|เฟิร์มแวร์อ้างอิง v{0} · แอป Windows {1}|Micrologiciel de référence v{0} · Application Windows {1}
+关于与开源|เกี่ยวกับและโอเพนซอร์ส|À propos et code source
+原项目由 awalol 开发和维护。DualSense Assistant 是我们基于其配置协议开发的非官方 WinUI 3 桌面应用。|awalol พัฒนาและดูแลโครงการต้นฉบับ ส่วน DualSense Assistant เป็นแอปเดสก์ท็อป WinUI 3 แบบไม่เป็นทางการที่เราพัฒนาตามโปรโตคอลการตั้งค่าของโครงการนั้น|awalol développe et maintient le projet d’origine. Nous avons créé DualSense Assistant, une application de bureau WinUI 3 non officielle qui s’appuie sur son protocole de configuration.
+原项目 GitHub|โครงการต้นฉบับบน GitHub|Projet d’origine sur GitHub
+固件源码来源|ซอร์สโค้ดเฟิร์มแวร์|Code source du micrologiciel
+网页版源码来源|ซอร์สโค้ดเครื่องมือเว็บ|Code source du configurateur web
+查看源码|ดูซอร์สโค้ด|Voir le code source
+示意图来源 · dualsense-tester|ภาพประกอบโดย dualsense-tester|Illustration par dualsense-tester
+开放源代码许可|สัญญาอนุญาตโอเพนซอร์ส|Licences libres
+上游固件使用 MIT 许可。版权声明和第三方组件说明随交付目录提供。|เฟิร์มแวร์ต้นฉบับใช้สัญญาอนุญาต MIT ดูลิขสิทธิ์และข้อมูลส่วนประกอบในโฟลเดอร์แอป|Le micrologiciel d’origine est sous licence MIT. Les mentions légales figurent dans le dossier de l’application.
+MIT 许可|สัญญาอนุญาต MIT|Licence MIT
+无法保存应用设置|บันทึกการตั้งค่าแอปไม่ได้|Impossible d’enregistrer les paramètres
+无法打开 GitHub|เปิด GitHub ไม่ได้|Impossible d’ouvrir GitHub
+网页配置工具|เครื่องมือตั้งค่าบนเว็บ|Configurateur web
+使用 Chrome、Edge 或其他 Chromium 浏览器打开上游网页驱动。|เปิดเครื่องมือเว็บของโครงการต้นฉบับด้วย Chrome, Edge หรือเบราว์เซอร์ Chromium อื่น|Ouvrez l’outil web d’origine dans Chrome, Edge ou un autre navigateur Chromium.
+打开网页|เปิดเว็บไซต์|Ouvrir le site
+网页版通过 WebHID 访问设备，需要支持 WebHID 的 Chromium 浏览器和安全的 HTTPS 页面。|เครื่องมือเว็บต้องใช้เบราว์เซอร์ Chromium ที่รองรับ WebHID และหน้า HTTPS ที่ปลอดภัย|Le configurateur nécessite un navigateur Chromium compatible WebHID et une page HTTPS sécurisée.
+无法打开网页配置|เปิดเครื่องมือตั้งค่าบนเว็บไม่ได้|Impossible d’ouvrir le configurateur web
+没有找到可启动的 Chromium 浏览器。请安装 Chrome、Edge、Brave 或其他受支持的浏览器。|ไม่พบเบราว์เซอร์ Chromium ติดตั้ง Chrome, Edge, Brave หรือเบราว์เซอร์ที่รองรับ|Aucun navigateur Chromium trouvé. Installez Chrome, Edge, Brave ou un autre navigateur compatible.
+DualSense无线控制器尚未连接。|ยังไม่ได้เชื่อมต่อคอนโทรลเลอร์ไร้สาย DualSense.|La manette sans fil DualSense n’est pas connectée.
+未连接|ไม่ได้เชื่อมต่อ|Déconnecté
+透过USB连接|เชื่อมต่อผ่าน USB|Connecté par USB
+透过Bluetooth连接|เชื่อมต่อผ่าน Bluetooth|Connecté par Bluetooth
+透过USB电缆直接与您的PC建立连接|เชื่อมต่อกับพีซีโดยตรงด้วยสาย USB|Connecter directement au PC avec un câble USB
+透过DS5 Dongle 使用Bluetooth与您的PC建立连接|เชื่อมต่อ Bluetooth กับพีซีผ่าน DS5 Dongle|Connecter au PC en Bluetooth via DS5 Dongle
+使用Bluetooth直接与您的PC建立连接|เชื่อมต่อกับพีซีโดยตรงผ่าน Bluetooth|Connecter directement au PC en Bluetooth
+查找并连接|ค้นหาและเชื่อมต่อ|Rechercher et connecter
+选择设备|เลือกอุปกรณ์|Choisir un périphérique
+连接|เชื่อมต่อ|Connecter
+正在查找设备…|กำลังค้นหาอุปกรณ์…|Recherche de périphériques…
+正在连接手柄…|กำลังเชื่อมต่อคอนโทรลเลอร์…|Connexion de la manette…
+未找到设备|ไม่พบอุปกรณ์|Aucun périphérique trouvé
+确认手柄与适配器已通过蓝牙连接，再刷新列表。|ตรวจสอบว่าคอนโทรลเลอร์เชื่อมต่อ Bluetooth กับอะแดปเตอร์แล้ว จากนั้นรีเฟรช|Vérifiez que la manette est connectée à l’adaptateur en Bluetooth, puis actualisez.
+请先在 Windows 蓝牙设置中配对并连接手柄。|จับคู่และเชื่อมต่อคอนโทรลเลอร์ในการตั้งค่า Bluetooth ของ Windows ก่อน|Associez et connectez d’abord la manette dans les paramètres Bluetooth de Windows.
+未找到直连的 DualSense。检查 USB 数据线后再查找。|ไม่พบ DualSense ที่ต่อโดยตรง ตรวจสอบสายข้อมูล USB แล้วค้นหาอีกครั้ง|Aucune DualSense filaire détectée. Vérifiez le câble de données USB et réessayez.
+设备没有返回可识别的 DualSense 输入。|อุปกรณ์ไม่ส่งข้อมูลอินพุต DualSense ที่รู้จัก|Le périphérique n’a pas renvoyé de données DualSense reconnues.
+只有使用透过 DS5 Dongle 建立的 Bluetooth 连接才可以使用这些功能。|ฟังก์ชันเหล่านี้ต้องใช้การเชื่อมต่อ Bluetooth ผ่าน DS5 Dongle|Ces fonctions nécessitent une connexion Bluetooth via DS5 Dongle.
+只有使用 USB 电缆或者透过 DS5 Dongle 建立的 Bluetooth 连接才可以使用这些功能。|ฟังก์ชันเหล่านี้ต้องใช้สาย USB หรือ Bluetooth ผ่าน DS5 Dongle|Ces fonctions nécessitent un câble USB ou une connexion Bluetooth via DS5 Dongle.
+断开连接|ตัดการเชื่อมต่อ|Déconnecter
+断开连接？|ตัดการเชื่อมต่อกับแอปหรือไม่?|Déconnecter la manette de l’application ?
+断开设置会话将清除本地草稿。|การตัดการเชื่อมต่อจะล้างการเปลี่ยนแปลงที่ยังไม่ได้ใช้|La déconnexion effacera le brouillon local.
+正在关闭设置会话…|กำลังปิดเซสชันการตั้งค่า…|Fermeture de la session de réglage…
+设置会话已关闭|ปิดเซสชันการตั้งค่าแล้ว|Session de réglage fermée
+DualSense控制器可能仍与Windows连接并由Windows管理。|คอนโทรลเลอร์ DualSense อาจยังเชื่อมต่อและอยู่ภายใต้การจัดการของ Windows|La manette DualSense peut rester connectée à Windows et gérée par le système.
+关闭 DualSense 控制器|ปิดคอนโทรลเลอร์ DualSense|Éteindre la manette DualSense
+关闭 DualSense 控制器？|ปิดคอนโทรลเลอร์ DualSense หรือไม่?|Éteindre la manette DualSense ?
+关闭控制器|ปิดคอนโทรลเลอร์|Éteindre la manette
+正在关闭 DualSense 控制器…|กำลังปิดคอนโทรลเลอร์ DualSense…|Extinction de la manette DualSense…
+Windows 将断开手柄的蓝牙连接。|Windows จะตัดการเชื่อมต่อ Bluetooth ของคอนโทรลเลอร์|Windows coupera la connexion Bluetooth de la manette.
+当前连接方式无法通过软件关闭手柄|ปิดคอนโทรลเลอร์ผ่านแอปไม่ได้สำหรับการเชื่อมต่อนี้|L’extinction par logiciel est indisponible avec cette connexion
+请拔下 USB 电缆，再长按 PS 键关闭手柄。|ถอดสาย USB แล้วกดปุ่ม PS ค้างเพื่อปิดคอนโทรลเลอร์|Débranchez le câble USB et maintenez le bouton PS enfoncé pour éteindre la manette.
+该 DS5Dongle 固件没有关机指令。请长按 PS 键关闭手柄。|เฟิร์มแวร์ DS5Dongle นี้ไม่มีคำสั่งปิด กดปุ่ม PS ค้างเพื่อปิดคอนโทรลเลอร์|Ce micrologiciel DS5Dongle ne dispose pas d’une commande d’extinction. Maintenez le bouton PS enfoncé.
+Windows 未提供手柄的蓝牙地址。请长按 PS 键关闭手柄。|Windows ไม่ได้ให้ที่อยู่ Bluetooth ของคอนโทรลเลอร์ กดปุ่ม PS ค้างเพื่อปิด|Windows n’a pas fourni l’adresse Bluetooth de la manette. Maintenez le bouton PS enfoncé pour l’éteindre.
+已断开手柄蓝牙连接|ตัดการเชื่อมต่อ Bluetooth ของคอนโทรลเลอร์แล้ว|Connexion Bluetooth de la manette coupée
+设备状态|สถานะอุปกรณ์|État du périphérique
+固件版本|เวอร์ชันเฟิร์มแวร์|Version du micrologiciel
+蓝牙信号|สัญญาณ Bluetooth|Signal Bluetooth
+蓝牙信号 {0}|สัญญาณ Bluetooth {0}|Signal Bluetooth {0}
+信号不可用|ไม่มีข้อมูลสัญญาณ|Signal indisponible
+麦克风|ไมโครโฟน|Microphone
+扬声器与耳机|ลำโพงและหูฟัง|Haut-parleur et casque
+设备操作|การจัดการอุปกรณ์|Actions sur le périphérique
+恢复配置默认值|คืนค่าการตั้งค่าเริ่มต้น|Rétablir la configuration par défaut
+恢复默认值|คืนค่าเริ่มต้น|Restaurer les valeurs par défaut
+恢复默认设置？|คืนค่าการตั้งค่าเริ่มต้นหรือไม่?|Rétablir les paramètres par défaut ?
+会将设备配置恢复为默认值并放入草稿。你可以检查后再应用或写入闪存。|คืนค่าเริ่มต้นในฉบับร่าง คุณสามารถตรวจสอบก่อนนำไปใช้หรือบันทึกลงแฟลช|Inscrit les valeurs par défaut dans le brouillon. Vérifiez-les avant de les appliquer ou de les enregistrer.
+按键映射和快捷键可以在各自页面重置。|รีเซ็ตการกำหนดปุ่มและปุ่มลัดได้ในหน้าของแต่ละรายการ|L’affectation des boutons et les raccourcis se réinitialisent dans leurs pages respectives.
+已恢复默认值到草稿|คืนค่าเริ่มต้นในฉบับร่างแล้ว|Valeurs par défaut préparées
+应用后会更新设备。|นำไปใช้เพื่ออัปเดตอุปกรณ์|Appliquez pour mettre à jour le périphérique.
+设备已离线|อุปกรณ์ออฟไลน์|Périphérique hors ligne
+请重新连接手柄后再查找。|เชื่อมต่อคอนโทรลเลอร์อีกครั้งแล้วค้นหาใหม่|Reconnectez la manette et relancez la recherche.
+设备操作未完成|ดำเนินการกับอุปกรณ์ไม่สำเร็จ|Échec de l’opération sur le périphérique
+电量 —|แบตเตอรี่ —|Batterie —
+电量 {0}%|แบตเตอรี่ {0}%|Batterie {0} %
+{0} · 正在充电|{0} · กำลังชาร์จ|{0} · En charge
+电池提醒|การแจ้งเตือนแบตเตอรี่|Alertes de batterie
+低电量弹窗|แจ้งเตือนแบตเตอรี่ต่ำ|Notification de batterie faible
+低于或达到阈值时，在屏幕右上方显示 5 秒。|แสดงที่มุมขวาบน 5 วินาทีเมื่อแบตเตอรี่ถึงหรือต่ำกว่าเกณฑ์|Affiche une notification 5 secondes en haut à droite lorsque le seuil est atteint.
+低电量阈值（%）|เกณฑ์แบตเตอรี่ต่ำ (%)|Seuil de batterie faible (%)
+同时用于低电量弹窗和红色光条。|ใช้กับการแจ้งเตือนแบตเตอรี่ต่ำและแถบไฟสีแดง|S’applique à la notification et à la barre lumineuse rouge.
+充电弹窗|แจ้งเตือนการชาร์จ|Notification de charge
+连接或断开交流电时，在屏幕右上方显示 5 秒。|แสดงที่มุมขวาบน 5 วินาทีเมื่อเสียบหรือถอดแหล่งจ่ายไฟ|Affiche une notification en haut à droite pendant 5 secondes au branchement ou au débranchement.
+断开连接弹窗|แจ้งเตือนการตัดการเชื่อมต่อ|Notification de déconnexion
+手柄断开连接时，在屏幕右上方显示 5 秒。|แสดงที่มุมขวาบน 5 วินาทีเมื่อคอนโทรลเลอร์หลุดการเชื่อมต่อ|Affiche une notification 5 secondes en haut à droite lorsque la manette se déconnecte.
+弹窗音效|เสียงแจ้งเตือน|Son des notifications
+弹窗出现时播放 Windows 通知声。|เล่นเสียงแจ้งเตือน Windows เมื่อมีข้อความแจ้งเตือน|Joue le son de notification de Windows.
+低电量闪烁红色|กะพริบสีแดงเมื่อแบตเตอรี่ต่ำ|Clignotement rouge sur batterie faible
+低电量时闪烁红色|กะพริบสีแดงเมื่อแบตเตอรี่ต่ำ|Clignoter en rouge lorsque la batterie est faible
+连接设置会话后生效。结束闪烁时恢复固件默认颜色。游戏也可能控制光条。|ใช้เมื่อเชื่อมต่อกับแอป เมื่อหยุดกะพริบจะคืนสีเริ่มต้นของเฟิร์มแวร์ เกมอาจควบคุมแถบไฟได้|Actif pendant la session. La couleur par défaut est rétablie à la fin du clignotement. Les jeux peuvent aussi contrôler la barre lumineuse.
+用玩家指示灯显示电量|แสดงระดับแบตเตอรี่ด้วยไฟผู้เล่น|Afficher la batterie avec les voyants de joueur
+75% 至 100% 亮四个灯，50% 至 74% 亮三个灯，25% 至 49% 亮两个灯，其余亮一个灯。|ไฟ 4 ดวงที่ 75–100% ไฟ 3 ดวงที่ 50–74% ไฟ 2 ดวงที่ 25–49% และไฟ 1 ดวงเมื่อต่ำกว่า 25%|Quatre voyants de 75 à 100 %, trois de 50 à 74 %, deux de 25 à 49 %, et un en dessous de 25 %.
+手柄电量低|แบตเตอรี่คอนโทรลเลอร์ต่ำ|Batterie de la manette faible
+DualSense控制器已连接交流电|DualSense เชื่อมต่อแหล่งจ่ายไฟแล้ว|DualSense branchée à l’alimentation
+DualSense控制器已断开交流电|DualSense ถูกถอดจากแหล่งจ่ายไฟ|DualSense débranchée de l’alimentation
+DualSense控制器已断开连接|คอนโทรลเลอร์ DualSense ตัดการเชื่อมต่อแล้ว|Manette DualSense déconnectée
+自定义光条|ปรับแต่งแถบไฟ|Barre lumineuse personnalisée
+启用自定义光条|เปิดใช้แถบไฟแบบกำหนดเอง|Activer la barre lumineuse personnalisée
+连接手柄后生效。检测到前台游戏时自动暂停，低电量红色提醒优先。|ใช้งานเมื่อเชื่อมต่อคอนโทรลเลอร์ หยุดเมื่อพบเกมที่อยู่เบื้องหน้า และให้การเตือนสีแดงมีลำดับสูงสุด|Actif quand la manette est connectée. Suspendu lorsqu’un jeu est détecté au premier plan. L’alerte rouge est prioritaire.
+灯光效果|เอฟเฟกต์แสง|Effet lumineux
+常亮|สว่างคงที่|Fixe
+呼吸|ค่อย ๆ สว่างและหรี่|Pulsation
+闪烁|กะพริบ|Clignotement
+霓虹灯|ไล่สีนีออน|Cycle néon
+关闭灯光|ปิดไฟ|Éteindre la lumière
+光条颜色|สีแถบไฟ|Couleur de la barre lumineuse
+循环周期（秒）|รอบการทำงาน (วินาที)|Durée d’un cycle (secondes)
+数值越小，灯光循环越快。|ค่าที่น้อยลงทำให้ไฟเปลี่ยนเร็วขึ้น|Un cycle plus court accélère l’effet.
+无法控制光条|ควบคุมแถบไฟไม่ได้|Impossible de contrôler la barre lumineuse
+此设备没有兼容的手柄输出接口。|อุปกรณ์นี้ไม่มีช่องทางส่งเอาต์พุตที่เข้ากันได้|Ce périphérique ne dispose pas d’une interface de sortie compatible.
+启用鼠标模拟|เปิดใช้การจำลองเมาส์|Activer l’émulation de la souris
+开启总开关后，按一下 PS 键打开或关闭鼠标模拟。|เมื่อเปิดสวิตช์นี้ กดปุ่ม PS เพื่อสลับการจำลองเมาส์|Une fois l’option activée, appuyez sur PS pour basculer l’émulation de la souris.
+鼠标模拟状态|สถานะการจำลองเมาส์|État de l’émulation de la souris
+按 PS 键开启|กด PS เพื่อเปิด|Appuyez sur PS pour activer
+鼠标模拟已开启|เปิดการจำลองเมาส์แล้ว|Émulation de la souris active
+灵敏度|ความไว|Sensibilité
+在触控板上滑动以移动光标。单指按下触控板为左键，双指按下为右键。按住触控板并滑动可以拖动。|ปัดบนทัชแพดเพื่อเลื่อนตัวชี้ กดหนึ่งนิ้วเพื่อคลิกซ้ายหรือสองนิ้วเพื่อคลิกขวา กดค้างแล้วเลื่อนเพื่อลาก|Glissez sur le pavé tactile pour déplacer le pointeur. Appuyez avec un doigt pour un clic gauche, ou deux pour un clic droit. Maintenez et glissez pour faire glisser.
+通过 DS5Dongle 连接时，请保留 PS 键和触控板按键的原始映射。|เมื่อใช้ DS5Dongle ให้คงการกำหนดเดิมของปุ่ม PS และทัชแพด|Avec DS5Dongle, conservez l’affectation d’origine des boutons PS et du pavé tactile.
+模拟 Xbox 控制器|จำลองคอนโทรลเลอร์ Xbox|Émuler une manette Xbox
+创建一个 Xbox 360 虚拟控制器，供支持 XInput 的游戏使用。|สร้างคอนโทรลเลอร์ Xbox 360 เสมือนสำหรับเกมที่รองรับ XInput|Crée une manette Xbox 360 virtuelle pour les jeux compatibles XInput.
+虚拟控制器状态|สถานะคอนโทรลเลอร์เสมือน|État de la manette virtuelle
+下载 ViGEmBus|ดาวน์โหลด ViGEmBus|Télécharger ViGEmBus
+需要单独安装 ViGEmBus。游戏可能同时识别实体手柄和虚拟手柄。|ต้องติดตั้ง ViGEmBus แยกต่างหาก เกมอาจตรวจพบทั้งคอนโทรลเลอร์จริงและเสมือน|Installez ViGEmBus séparément. Un jeu peut détecter à la fois les manettes physique et virtuelle.
+转发 Xbox 游戏震动|ส่งต่อการสั่นจากเกม Xbox|Transmettre les vibrations Xbox
+将游戏的双马达震动转发到当前的 DualSense 控制器。|ส่งการสั่นมอเตอร์คู่ของเกมไปยังคอนโทรลเลอร์ DualSense ที่เชื่อมต่อ|Transmet la vibration à deux moteurs du jeu à la manette DualSense connectée.
+PS 键打开 Xbox Game Bar|เปิด Xbox Game Bar ด้วยปุ่ม PS|Ouvrir Xbox Game Bar avec PS
+把 PS 键用作 Xbox 键来打开 Xbox Game Bar，可独立于 Xbox 控制器模拟使用。|ใช้ปุ่ม PS เป็นปุ่ม Xbox เพื่อเปิด Game Bar ใช้ได้แม้ปิดการจำลอง|Utilise PS comme bouton Xbox pour ouvrir Game Bar, même si l’émulation est désactivée.
+无法启动虚拟控制器。确认已安装 ViGEmBus 后，重新打开模拟开关。|เริ่มคอนโทรลเลอร์เสมือนไม่ได้ ตรวจสอบว่าได้ติดตั้ง ViGEmBus แล้วปิดและเปิดการจำลองอีกครั้ง|Impossible de démarrer la manette virtuelle. Installez ViGEmBus puis désactivez et réactivez l’émulation.
+Xbox 360 控制器已连接|เชื่อมต่อคอนโทรลเลอร์ Xbox 360 แล้ว|Manette Xbox 360 connectée
+虚拟控制器已断开。|ตัดการเชื่อมต่อคอนโทรลเลอร์เสมือนแล้ว|La manette virtuelle a été déconnectée.
+Xbox 震动转发失败|ส่งต่อการสั่น Xbox ไม่สำเร็จ|Échec de la transmission des vibrations Xbox
+如何使用DS5 Dongle建立连接|คู่มือเชื่อมต่อ DS5Dongle|Guide de connexion de DS5Dongle
+返回连接|กลับไปหน้าการเชื่อมต่อ|Revenir aux connexions
+准备好 Raspberry Pi Pico 2W。|เตรียม Raspberry Pi Pico 2W|Préparez un Raspberry Pi Pico 2W.
+下载适用于 Raspberry Pi Pico 2W 的 .uf2 固件。|ดาวน์โหลดเฟิร์มแวร์ .uf2 สำหรับ Raspberry Pi Pico 2W|Téléchargez le micrologiciel .uf2 pour Raspberry Pi Pico 2W.
+下载 DS5Dongle v0.8.0 固件|ดาวน์โหลดเฟิร์มแวร์ DS5Dongle v0.8.0|Télécharger le micrologiciel DS5Dongle v0.8.0
+按住 Raspberry Pi Pico 2W 上的 BOOTSEL 键，再将它连接到电脑。它会显示为一个驱动器。|กด BOOTSEL บน Raspberry Pi Pico 2W ค้างไว้ขณะเสียบเข้ากับพีซี อุปกรณ์จะปรากฏเป็นไดรฟ์|Maintenez BOOTSEL enfoncé en branchant le Raspberry Pi Pico 2W au PC. Il apparaîtra comme un lecteur.
+将 .uf2 文件复制到驱动器的根目录。|คัดลอกไฟล์ .uf2 ไปยังโฟลเดอร์รากของไดรฟ์|Copiez le fichier .uf2 à la racine du lecteur.
+确保 DualSense 的玩家指示灯已熄灭。若指示灯亮起，长按 PS 键直至熄灭。拔下手柄的 USB 电缆。|ตรวจสอบว่าไฟผู้เล่น DualSense ดับแล้ว หากยังติด ให้กดปุ่ม PS ค้างจนดับ ถอดสาย USB ของคอนโทรลเลอร์|Vérifiez que les voyants de joueur de la DualSense sont éteints. Sinon, maintenez PS jusqu’à leur extinction. Débranchez le câble USB de la manette.
+同时长按创建键和 PS 键，直到光条开始闪烁。|กดปุ่มสร้างและ PS ค้างพร้อมกันจนแถบไฟกะพริบ|Maintenez les boutons Création et PS enfoncés jusqu’au clignotement de la barre lumineuse.
+将 DualSense 控制器靠近 Raspberry Pi Pico 2W。|นำคอนโทรลเลอร์ DualSense เข้าใกล้ Raspberry Pi Pico 2W|Rapprochez la manette DualSense du Raspberry Pi Pico 2W.
+等到 Raspberry Pi Pico 2W 的指示灯常亮，DualSense 的光条停止闪烁。|รอจนไฟ Raspberry Pi Pico 2W ติดค้างและแถบไฟ DualSense หยุดกะพริบ|Attendez que le voyant du Raspberry Pi Pico 2W reste allumé et que la barre de la DualSense cesse de clignoter.
+实时输入|อินพุตแบบเรียลไทม์|Entrées en direct
+图上显示适配器输出的按键状态。已启用的按键映射会反映在这里。|แผนภาพแสดงปุ่มตามรายงานของอะแดปเตอร์ รวมถึงการกำหนดปุ่มที่เปิดใช้|Le schéma montre les entrées de l’adaptateur, y compris les affectations actives.
+等待手柄输入…|กำลังรออินพุตจากคอนโทรลเลอร์…|En attente des entrées de la manette…
+等待连接|กำลังรอการเชื่อมต่อ|En attente de connexion
+正在接收手柄输入|กำลังรับอินพุตจากคอนโทรลเลอร์|Réception des entrées de la manette
+读取手柄输入失败|อ่านอินพุตคอนโทรลเลอร์ไม่สำเร็จ|Impossible de lire les entrées de la manette
+重试读取|ลองอ่านอีกครั้ง|Réessayer la lecture
+当前按下：{0}|ปุ่มที่กด: {0}|Appuyés : {0}
+触点 {0}：X {1} / Y {2}|จุดสัมผัส {0}: X {1} / Y {2}|Contact {0} : X {1} / Y {2}
+触摸板：未触摸|ทัชแพด: ไม่มีการสัมผัส|Pavé tactile : aucun contact
+陀螺仪|ไจโรสโคป|Gyroscope
+最近约 2.5 秒，显示传感器原始值。|ค่าดิบของเซ็นเซอร์ในช่วงประมาณ 2.5 วินาทีล่าสุด|Valeurs brutes du capteur sur environ 2,5 secondes.
+加速度计|มาตรวัดความเร่ง|Accéléromètre
+扳机行程|ระยะกดไก|Course des gâchettes
+震动与自适应扳机|การสั่นและไกแบบปรับแรงต้าน|Vibrations et gâchettes adaptatives
+手柄震动按时长播放。扳机效果持续播放，可手动暂停，切出窗口或离开调试页也会暂停。|การสั่นของคอนโทรลเลอร์เล่นตามเวลาที่ตั้งไว้ เอฟเฟกต์ไกจะเล่นต่อจนกว่าจะหยุด สลับหน้าต่าง หรือออกจากการวินิจฉัย|La vibration suit la durée choisie. Les effets de gâchette continuent jusqu’à une pause, une perte de focus ou la sortie de la page Diagnostic.
+无论焦点是否在窗口上，始终保持播放|เล่นต่อแม้หน้าต่างเสียโฟกัส|Continuer la lecture quand la fenêtre perd le focus
+效果模式|โหมดเอฟเฟกต์|Mode d’effet
+手柄震动|การสั่นคอนโทรลเลอร์|Vibration de la manette
+自适应扳机|ไกแบบปรับแรงต้าน|Gâchettes adaptatives
+扳机阻力|แรงต้านไก|Résistance de la gâchette
+扳机震动|การสั่นของไก|Vibration de la gâchette
+扳机段落感|จุดต้านของไก|Point dur de la gâchette
+扳机阻力 · 扳机震动 · 扳机段落感|แรงต้าน · การสั่น · จุดต้าน|Résistance · Vibration · Point dur
+扳机选择|เลือกไก|Choix des gâchettes
+双侧 L2 + R2|ทั้ง L2 และ R2|L2 et R2
+左侧 L2|L2 ด้านซ้าย|L2 gauche
+右侧 R2|R2 ด้านขวา|R2 droite
+左侧马达（%）|มอเตอร์ซ้าย (%)|Moteur gauche (%)
+右侧马达（%）|มอเตอร์ขวา (%)|Moteur droit (%)
+低频震动强度。|ความแรงการสั่นความถี่ต่ำ|Intensité des vibrations basses fréquences.
+高频震动强度。|ความแรงการสั่นความถี่สูง|Intensité des vibrations hautes fréquences.
+选择要试播的 L2 或 R2。|เลือก L2, R2 หรือทั้งสองเพื่อทดสอบ|Choisissez L2, R2 ou les deux pour l’aperçu.
+扳机起始区段|ช่วงเริ่มของไก|Zone de début
+数值越大，扳机需要按得越深才出现效果。|ค่าที่สูงขึ้นทำให้ต้องกดไกลึกขึ้นก่อนมีเอฟเฟกต์|Une valeur supérieure déclenche l’effet plus loin dans la course.
+扳机结束区段|ช่วงสิ้นสุดของไก|Zone de fin
+超过这一段，阻力会释放。|แรงต้านจะหายไปเมื่อเกินช่วงนี้|La résistance cesse au-delà de cette zone.
+扳机力度|ความแรงของไก|Intensité de la gâchette
+从 1 到 8 调整阻力或震动强度。|ปรับแรงต้านหรือความแรงการสั่นจาก 1 ถึง 8|Règle la résistance ou l’intensité de 1 à 8.
+震动频率（Hz）|ความถี่การสั่น (Hz)|Fréquence de vibration (Hz)
+调整扳机震动的节奏。|ปรับจังหวะการสั่นของไก|Règle le rythme de la vibration de la gâchette.
+试播时长（秒）|ระยะเวลาทดสอบ (วินาที)|Durée de l’aperçu (secondes)
+试播|ทดสอบเอฟเฟกต์|Lancer l’aperçu
+暂停|พัก|Mettre en pause
+停止效果|หยุดเอฟเฟกต์|Arrêter l’effet
+正在试播手柄效果…|กำลังทดสอบเอฟเฟกต์…|Aperçu de l’effet en cours…
+等待试播|พร้อมทดสอบ|Prêt pour l’aperçu
+手柄效果未完成|เอฟเฟกต์คอนโทรลเลอร์ไม่สำเร็จ|L’effet de la manette a échoué
+查看 {0} 的说明|ดูความช่วยเหลือสำหรับ {0}|Aide pour {0}
+触摸板：不可用|ทัชแพด: ใช้งานไม่ได้|Pavé tactile : indisponible
+USB 音频和 HD 触觉反馈|เสียง USB และการตอบสนองแบบ HD|Audio USB et retour haptique HD
+重连 USB|เชื่อมต่อ USB ใหม่|Reconnecter l’USB
+重新枚举 USB 设备|ตรวจหาอุปกรณ์ USB ใหม่|Redétecter le périphérique USB
+更改轮询率、设备模式或 USB 标识等设置后，重连可使其生效。|เชื่อมต่อ USB ใหม่หลังเปลี่ยนอัตรารายงาน โหมดอุปกรณ์ หรือตัวระบุ USB|Reconnectez l’USB après un changement de fréquence, de mode ou d’identité USB.
+还有未应用的更改|ยังมีการเปลี่ยนแปลงที่ไม่ได้ใช้งาน|Il reste des modifications non appliquées
+先应用或重新读取，再重连 USB。|นำไปใช้หรืออ่านการตั้งค่าอีกครั้งก่อนเชื่อมต่อ USB ใหม่|Appliquez ou relisez les réglages avant de reconnecter l’USB.
+重连 USB？|เชื่อมต่อ USB ใหม่หรือไม่?|Reconnecter l’USB ?
+当前手柄和 USB 音频将短暂中断，设备回来后请重新连接设置会话。|คอนโทรลเลอร์และเสียง USB จะขาดการเชื่อมต่อชั่วครู่ เปิดเซสชันอีกครั้งเมื่ออุปกรณ์กลับมา|La manette et l’audio USB seront brièvement interrompus. Rouvrez la session une fois le périphérique de retour.
+正在重连 USB…|กำลังเชื่อมต่อ USB ใหม่…|Reconnexion USB en cours…
+已发送 USB 重连命令|ส่งคำสั่งเชื่อมต่อ USB ใหม่แล้ว|Commande de reconnexion USB envoyée
+设备出现在列表后可重新连接。|เชื่อมต่ออีกครั้งเมื่ออุปกรณ์กลับมาในรายการ|Reconnectez le périphérique lorsqu’il réapparaît dans la liste.
+正在应用并写入闪存…|กำลังนำไปใช้และบันทึกลงแฟลช…|Application et enregistrement en mémoire flash…
+正在应用更改…|กำลังนำการเปลี่ยนแปลงไปใช้…|Application des modifications…
+闪存保存命令已发送|ส่งคำสั่งบันทึกแฟลชแล้ว|Commande d’enregistrement en mémoire flash envoyée
+已应用更改|นำการเปลี่ยนแปลงไปใช้แล้ว|Modifications appliquées
+固件调整了部分设置，页面已更新为设备回读值。|เฟิร์มแวร์ปรับการตั้งค่าบางรายการ หน้านี้แสดงค่าที่อ่านกลับจากอุปกรณ์|Le micrologiciel a ajusté certains réglages. La page affiche les valeurs relues.
+页面已更新为设备回读值。|หน้านี้แสดงค่าที่อ่านกลับจากอุปกรณ์แล้ว|La page affiche les valeurs relues sur le périphérique.
+与 USB 有关的设置需要在设备页重连后生效。|เชื่อมต่อ USB ใหม่ในหน้าอุปกรณ์เพื่อใช้การตั้งค่าที่เกี่ยวกับ USB|Reconnectez l’USB depuis la page Périphérique pour appliquer ces réglages.
+重新读取设备？|อ่านการตั้งค่าจากอุปกรณ์อีกครั้งหรือไม่?|Relire les réglages du périphérique ?
+未应用的草稿将被设备当前设置替换。|ค่าปัจจุบันในอุปกรณ์จะแทนที่ฉบับร่างที่ยังไม่ได้ใช้|Les réglages actuels du périphérique remplaceront le brouillon.
+正在读取设备设置…|กำลังอ่านการตั้งค่าอุปกรณ์…|Lecture des réglages du périphérique…
+已读取设备设置|อ่านการตั้งค่าอุปกรณ์แล้ว|Réglages du périphérique chargés
+正在传输|กำลังส่งข้อมูล|Transmission active
+空闲|ว่าง|Inactif
+有未应用的更改|มีการเปลี่ยนแปลงที่ยังไม่ได้ใช้|Modifications non appliquées
+已应用 · 待写入闪存|ใช้แล้ว · ยังไม่ได้บันทึกลงแฟลช|Appliqué · en attente d’enregistrement
+需要重连 USB|ต้องเชื่อมต่อ USB ใหม่|Reconnexion USB nécessaire
+与设备设置一致|ตรงกับการตั้งค่าบนอุปกรณ์|Identique aux réglages du périphérique
+手柄反馈|การตอบสนองของคอนโทรลเลอร์|Retour de la manette
+触觉反馈增益|ระดับการตอบสนองแบบสัมผัส|Gain du retour haptique
+调节 HD 震动强度。|ปรับความแรงการสั่น HD|Règle l’intensité des vibrations HD.
+调整 HD 震动强度和自适应扳机反馈。|ปรับความแรงการสั่น HD และการตอบสนองของไก|Règle l’intensité des vibrations HD et le retour des gâchettes adaptatives.
+触觉增益默认为 1.0 倍。|ค่าการตอบสนองแบบสัมผัสเริ่มต้นคือ 1.0 เท่า|Le gain haptique par défaut est de 1,0×.
+自适应扳机力度减弱|ลดแรงของไกแบบปรับแรงต้าน|Atténuation de la force des gâchettes adaptatives
+0 为自动。数值越大，扳机阻力越低。|0 คืออัตโนมัติ ค่ายิ่งสูง แรงต้านไกยิ่งลดลง|0 correspond au mode automatique. Une valeur plus élevée réduit la résistance.
+音频路由与增益|การกำหนดเส้นทางและระดับเสียง|Routage et gain audio
+设置手柄的音频输入、输出、扬声器增益和蓝牙音频缓冲。扬声器与耳机的音量可在 Windows 声音设置中调节。|ตั้งค่าอินพุต เอาต์พุต ระดับลำโพง และบัฟเฟอร์เสียง Bluetooth ปรับเสียงลำโพงและหูฟังในการตั้งค่าเสียง Windows|Configurez l’entrée, la sortie, le gain du haut-parleur et le tampon Bluetooth. Le volume du casque et du haut-parleur se règle dans les paramètres audio de Windows.
+扬声器增益|ระดับขยายลำโพง|Gain du haut-parleur
+自动模式由游戏控制增益。|ในโหมดอัตโนมัติ เกมจะควบคุมระดับขยาย|En mode automatique, le jeu contrôle le gain.
+自动|อัตโนมัติ|Automatique
+内置|ในตัว|Intégré
+耳机接口|ช่องเสียบหูฟัง|Prise casque
+禁用|ปิดใช้งาน|Désactivé
+麦克风输入|อินพุตไมโครโฟน|Entrée microphone
+选择手柄的麦克风来源。|เลือกแหล่งเสียงไมโครโฟนของคอนโทรลเลอร์|Choisissez la source du microphone de la manette.
+音频输出|เอาต์พุตเสียง|Sortie audio
+选择扬声器或耳机接口。|เลือกลำโพงหรือช่องเสียบหูฟัง|Choisissez le haut-parleur ou la prise casque.
+禁用麦克风|ปิดไมโครโฟน|Désactiver le microphone
+关闭手柄音频输入。|ปิดอินพุตเสียงของคอนโทรลเลอร์|Coupe l’entrée audio de la manette.
+禁用扬声器与耳机|ปิดลำโพงและหูฟัง|Désactiver le haut-parleur et le casque
+关闭手柄的音频输出。|ปิดเอาต์พุตเสียงของคอนโทรลเลอร์|Coupe la sortie audio de la manette.
+游戏与软件（HID）|เกมและแอป (HID)|Jeux et applications (HID)
+系统音量（UAC）|ระดับเสียงระบบ (UAC)|Volume système (UAC)
+忽略音量更改|ไม่ใช้การเปลี่ยนระดับเสียง|Ignorer les changements de volume
+选择固件忽略的音量与静音控制来源。|เลือกแหล่งคำสั่งปรับเสียงและปิดเสียงที่เฟิร์มแวร์จะไม่ใช้|Choisissez les commandes de volume et de sourdine à ignorer.
+音频缓冲区长度|ขนาดบัฟเฟอร์เสียง|Taille du tampon audio
+较短的缓冲区可降低延迟，也更容易出现卡顿。|บัฟเฟอร์ขนาดเล็กลดความหน่วง แต่อาจทำให้เสียงสะดุด|Un tampon plus court réduit la latence, avec un risque accru de saccades.
+音频缓冲较短|บัฟเฟอร์เสียงขนาดเล็ก|Tampon audio court
+长度低于 32 时，双包模式可能造成卡顿。可以开启单包模式。|โหมดสองแพ็กเก็ตอาจสะดุดเมื่อขนาดต่ำกว่า 32 ลองโหมดแพ็กเก็ตเดียว|Sous 32, le mode à deux paquets peut provoquer des saccades. Essayez le mode à un paquet.
+开启单包模式|เปิดโหมดแพ็กเก็ตเดียว|Activer le mode à un paquet
+蓝牙音频封包|โหมดแพ็กเก็ตเสียง Bluetooth|Mode des paquets audio Bluetooth
+缓冲区很小时可尝试单包模式。|ลองใช้โหมดแพ็กเก็ตเดียวเมื่อบัฟเฟอร์เล็กมาก|Essayez le mode à un paquet pour les tampons très courts.
+双包|สองแพ็กเก็ต|Deux paquets
+单包|หนึ่งแพ็กเก็ต|Un paquet
+USB 兼容性|ความเข้ากันได้กับ USB|Compatibilité USB
+选择 USB 上报频率以及 Windows 识别到的设备模式。|เลือกความถี่การรายงาน USB และโหมดอุปกรณ์ที่ Windows จะเห็น|Choisissez la fréquence de rapport USB et le mode de périphérique présenté à Windows.
+实时|เรียลไทม์|Temps réel
+手柄轮询率|อัตราการรายงานคอนโทรลเลอร์|Fréquence d’interrogation de la manette
+更改后需要重连 USB。|เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|Reconnectez l’USB après une modification.
+手柄模式|โหมดคอนโทรลเลอร์|Mode de la manette
+启用 USB 序列号|เปิดใช้หมายเลขประจำอุปกรณ์ USB|Activer le numéro de série USB
+让 Windows 跨 USB 端口识别同一适配器。更改后需要重连 USB。|ให้ Windows รู้จักอะแดปเตอร์เดิมแม้เปลี่ยนพอร์ต USB เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|Windows reconnaît le même adaptateur d’un port USB à l’autre. Reconnectez l’USB après une modification.
+启用键盘与媒体快捷键接口|เปิดอินเทอร์เฟซปุ่มลัดแป้นพิมพ์และสื่อ|Activer l’interface clavier et multimédia
+为快捷键提供 USB HID 接口。更改后需要重连 USB。|เปิดอินเทอร์เฟซ USB HID สำหรับปุ่มลัด เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|Expose une interface USB HID pour les raccourcis. Reconnectez l’USB après une modification.
+启用 PS 快捷键|เปิดปุ่มลัด PS|Activer le raccourci PS
+启用旧固件的 Xbox Game Bar 快捷键。|เปิดปุ่มลัด Xbox Game Bar ของเฟิร์มแวร์รุ่นเก่า|Active le raccourci Xbox Game Bar des anciens micrologiciels.
+电源与指示灯|พลังงานและไฟแสดงสถานะ|Alimentation et voyants
+设置闲置断开、充电底座、Pico 指示灯和 USB 唤醒。|ตั้งค่าการตัดการเชื่อมต่อเมื่อว่าง แท่นชาร์จ ไฟ Pico และการปลุกผ่าน USB|Configurez la déconnexion sur inactivité, la station de charge, le voyant Pico et le réveil USB.
+闲置断开（分钟）|ตัดการเชื่อมต่อเมื่อว่าง (นาที)|Déconnexion après inactivité (minutes)
+0 为关闭。|0 คือปิด|0 désactive ce réglage.
+用 PS 键唤醒电脑|ปลุกพีซีด้วยปุ่ม PS|Réveiller le PC avec PS
+允许从支持 USB 唤醒的睡眠状态唤醒。|ปลุกจากโหมดพักที่รองรับการปลุกผ่าน USB|Réveille le PC depuis les modes veille compatibles avec le réveil USB.
+关闭板载 LED|ปิดไฟ LED บนบอร์ด|Éteindre le voyant intégré
+低电量时，固件仍可用 LED 闪烁提示。|เฟิร์มแวร์ยังสามารถกะพริบ LED เมื่อแบตเตอรี่ต่ำได้|Le micrologiciel peut toujours faire clignoter le voyant lorsque la batterie est faible.
+入座充电时断开手柄|ตัดการเชื่อมต่อเมื่อวางบนแท่นชาร์จ|Déconnecter la manette sur la station de charge
+检测到充电底座后断开手柄的蓝牙连接。|ตัดการเชื่อมต่อ Bluetooth เมื่อพบแท่นชาร์จ|Coupe le Bluetooth lorsque la manette est posée sur la station.
+入座充电时让电脑睡眠|ให้พีซีเข้าสู่โหมดพักเมื่อวางบนแท่นชาร์จ|Mettre le PC en veille sur la station de charge
+检测到充电底座后，向 Windows 发送睡眠键。|ส่งปุ่มพักเครื่องไปยัง Windows เมื่อวางคอนโทรลเลอร์บนแท่น|Envoie une commande de mise en veille à Windows quand la manette est posée sur la station.
+状态 GPIO|GPIO แสดงสถานะ|GPIO d’état
+用开发板的 GPIO 输出手柄连接状态或连接脉冲。|ใช้ GPIO ของบอร์ดเพื่อส่งสัญญาณสถานะคอนโทรลเลอร์เป็นระดับหรือพัลส์|Utilise une broche GPIO pour signaler la connexion de la manette par un niveau ou une impulsion.
+输出引脚|ขาเอาต์พุต|Broche de sortie
+选择开发板上可用的引脚。固件会拒绝占用或保留的引脚。|เลือกขาที่ว่างบนบอร์ด เฟิร์มแวร์จะปฏิเสธขาที่ถูกใช้หรือสงวนไว้|Choisissez une broche libre. Le micrologiciel refuse les broches occupées ou réservées.
+输出模式|โหมดเอาต์พุต|Mode de sortie
+控制手柄连接时的 GPIO 电平。|ควบคุมระดับ GPIO เมื่อเชื่อมต่อคอนโทรลเลอร์|Contrôle le niveau GPIO à la connexion de la manette.
+连接时为高电平|ระดับสูงขณะเชื่อมต่อ|Niveau haut pendant la connexion
+连接时脉冲 200 ms|พัลส์ 200 ms เมื่อเชื่อมต่อ|Impulsion de 200 ms à la connexion
+当前固件没有按键映射配置接口。|เฟิร์มแวร์นี้ไม่มีอินเทอร์เฟซกำหนดปุ่ม|Le micrologiciel actuel n’offre pas d’interface d’affectation des boutons.
+手柄型号|รุ่นคอนโทรลเลอร์|Modèle de manette
+手柄按键图|แผนภาพปุ่มคอนโทรลเลอร์|Schéma de la manette
+点击手柄图上的按键，再指定它应输出的目标按键。|เลือกปุ่มในแผนภาพ แล้วเลือกปุ่มที่จะให้ส่งออก|Sélectionnez un bouton sur le schéma, puis choisissez sa sortie.
+已修改 {0} 项|แก้ไขแล้ว {0} รายการ|{0} modification(s)
+已修改的映射|การกำหนดปุ่มที่แก้ไข|Affectations modifiées
+当前使用默认的一对一映射。|ทุกปุ่มใช้การกำหนดเริ่มต้น|Tous les boutons utilisent leur affectation par défaut.
+映射输出|เอาต์พุตที่กำหนด|Sortie affectée
+源按键|ปุ่มต้นทาง|Bouton source
+在图上选择|เลือกบนแผนภาพ|Choisir sur le schéma
+取消选择|ยกเลิกการเลือก|Annuler la sélection
+恢复此按键|คืนค่าปุ่มนี้|Rétablir ce bouton
+{0} · 默认|{0} · ค่าเริ่มต้น|{0} · par défaut
+在图上选择 {0} 要输出的按键。按 Esc 取消。|เลือกเอาต์พุตของ {0} บนแผนภาพ กด Esc เพื่อยกเลิก|Choisissez la sortie de {0} sur le schéma. Appuyez sur Échap pour annuler.
+编辑 {0} 的映射|แก้ไขการกำหนด {0}|Modifier l’affectation de {0}
+映射输出为 {0}|กำหนดเอาต์พุตเป็น {0}|Affecter la sortie à {0}
+连接设备后即可修改映射。|เชื่อมต่ออุปกรณ์เพื่อแก้ไขการกำหนดปุ่ม|Connectez un périphérique pour modifier les affectations.
+重置映射|รีเซ็ตการกำหนดปุ่ม|Réinitialiser les affectations
+重置按键映射？|รีเซ็ตการกำหนดปุ่มหรือไม่?|Réinitialiser l’affectation des boutons ?
+所有按键将恢复原始输出。你可以检查后再应用。|คืนเอาต์พุตเดิมสำหรับทุกปุ่ม ตรวจสอบก่อนนำไปใช้ได้|Rétablit la sortie d’origine de tous les boutons. Vérifiez avant d’appliquer.
+方向键|ปุ่มทิศทาง|Croix directionnelle
+创建|สร้าง|Création
+选项|ตัวเลือก|Options
+静音|ปิดเสียง|Sourdine
+左 Fn|Fn ซ้าย|Fn gauche
+右 Fn|Fn ขวา|Fn droite
+左背键|ปุ่มด้านหลังซ้าย|Palette gauche
+右背键|ปุ่มด้านหลังขวา|Palette droite
+左 {0}|{0} ซ้าย|{0} gauche
+右 {0}|{0} ขวา|{0} droite
+× 叉|× กากบาท|× Croix
+□ 方块|□ สี่เหลี่ยม|□ Carré
+△ 三角|△ สามเหลี่ยม|△ Triangle
+○ 圆圈|○ วงกลม|○ Cercle
+{0}的输出|เอาต์พุตของ {0}|Sortie de {0}
+当前固件不支持配置快捷键槽位。|เฟิร์มแวร์นี้ไม่รองรับการตั้งค่าช่องปุ่มลัด|Ce micrologiciel ne permet pas de configurer des raccourcis.
+在性能与电源中开启键盘与媒体快捷键接口，然后重连 USB 以启用快捷键。|เปิดอินเทอร์เฟซแป้นพิมพ์และสื่อในหน้าประสิทธิภาพและพลังงาน แล้วเชื่อมต่อ USB ใหม่|Activez l’interface clavier et multimédia dans Performances et alimentation, puis reconnectez l’USB.
+选择物理按键作为触发，再指定键盘、媒体或蓝牙断开动作。|เลือกปุ่มจริงเพื่อสั่งงาน แล้วกำหนดคำสั่งแป้นพิมพ์ สื่อ หรือการตัด Bluetooth|Choisissez les boutons physiques puis une action clavier, multimédia ou de déconnexion Bluetooth.
+手柄快捷键|ปุ่มลัดคอนโทรลเลอร์|Raccourcis de la manette
+清空快捷键|ล้างปุ่มลัด|Effacer les raccourcis
+清空所有快捷键？|ล้างปุ่มลัดทั้งหมดหรือไม่?|Effacer tous les raccourcis ?
+将停用 9 个槽位。你可以检查后再应用。|จะปิดทั้ง 9 ช่อง คุณสามารถตรวจสอบก่อนนำไปใช้ได้|Désactive les 9 emplacements. Vérifiez avant d’appliquer.
+编辑|แก้ไข|Modifier
+编辑快捷键 {0}|แก้ไขปุ่มลัด {0}|Modifier le raccourci {0}
+快捷键 {0}|ปุ่มลัด {0}|Raccourci {0}
+启用快捷键|เปิดใช้ปุ่มลัด|Activer le raccourci
+触发方式|วิธีเรียกใช้|Type de déclenchement
+动作|คำสั่ง|Action
+第一按键|ปุ่มแรก|Premier bouton
+第二按键|ปุ่มที่สอง|Deuxième bouton
+捕捉按键|ตรวจจับปุ่ม|Capturer un bouton
+从手柄捕捉第一按键|ตรวจจับปุ่มแรกจากคอนโทรลเลอร์|Capturer le premier bouton de la manette
+从手柄捕捉第二按键|ตรวจจับปุ่มที่สองจากคอนโทรลเลอร์|Capturer le deuxième bouton de la manette
+普通键|ปุ่มปกติ|Touche ordinaire
+无普通键|ไม่มีปุ่มปกติ|Aucune touche ordinaire
+菜单键|ปุ่มเมนู|Touche Menu
+空格|เว้นวรรค|Espace
+媒体与系统动作|คำสั่งสื่อและระบบ|Action multimédia ou système
+两键一起按住触发。松开第二键会释放普通键，第一键继续保持修饰键。|กดสองปุ่มค้างพร้อมกัน ปล่อยปุ่มที่สองเพื่อปล่อยปุ่มปกติ ส่วนปุ่มแรกยังคงกดปุ่มปรับค้างไว้|Maintenez les deux boutons. Relâchez le second pour libérer la touche ordinaire. Le premier maintient la touche modificatrice.
+松开手柄，再按一个键|ปล่อยทุกปุ่ม แล้วกดหนึ่งปุ่ม|Relâchez les boutons de la manette puis appuyez sur l’un d’eux
+捕捉期间，固件会暂时停用快捷键输出。|เฟิร์มแวร์ระงับการส่งปุ่มลัดระหว่างการตรวจจับ|Le micrologiciel suspend les raccourcis pendant la capture.
+已捕捉 {0}|ตรวจจับ {0} แล้ว|{0} capturé
+按键捕捉未完成|ตรวจจับปุ่มไม่สำเร็จ|Échec de capture du bouton
+检查快捷键配置|ตรวจสอบการตั้งค่าปุ่มลัด|Vérifier les réglages des raccourcis
+未启用|ไม่ได้เปิดใช้|Désactivé
+单击|กดครั้งเดียว|Appui simple
+双击|กดสองครั้ง|Double appui
+组合键|กดปุ่มพร้อมกัน|Combinaison de boutons
+双击组合键|กดชุดปุ่มสองครั้ง|Double appui sur une combinaison
+按住|กดค้าง|Appui prolongé
+按住组合键|กดชุดปุ่มค้าง|Maintenir une combinaison
+分离式修饰键保持|กดปุ่มปรับแยกค้างไว้|Maintien séparé d’une touche modificatrice
+键盘|แป้นพิมพ์|Clavier
+断开手柄蓝牙|ตัด Bluetooth ของคอนโทรลเลอร์|Déconnecter le Bluetooth de la manette
+媒体与系统控制|การควบคุมสื่อและระบบ|Commandes multimédia et système
+提高音量|เพิ่มระดับเสียง|Augmenter le volume
+降低音量|ลดระดับเสียง|Baisser le volume
+播放 / 暂停|เล่น / พัก|Lecture / pause
+下一曲|แทร็กถัดไป|Piste suivante
+上一曲|แทร็กก่อนหน้า|Piste précédente
+停止播放|หยุดเล่น|Arrêter la lecture
+提高亮度|เพิ่มความสว่าง|Augmenter la luminosité
+降低亮度|ลดความสว่าง|Baisser la luminosité
+选择有效的手柄按键与触发方式。|เลือกปุ่มคอนโทรลเลอร์และวิธีเรียกใช้ที่ถูกต้อง|Choisissez un bouton et un mode de déclenchement valides.
+选择两个不同的按钮。两个方向键方向无法组成组合键。|เลือกคนละปุ่ม ไม่สามารถใช้สองทิศทางของปุ่มทิศทางร่วมกัน|Choisissez deux boutons distincts. Deux directions de la croix directionnelle sont incompatibles.
+按住触发仅支持键盘动作。|การกดค้างรองรับเฉพาะคำสั่งแป้นพิมพ์|L’appui prolongé s’applique uniquement aux actions clavier.
+双击与按住不能同时使用。|ไม่สามารถใช้การกดสองครั้งร่วมกับการกดค้าง|Le double appui ne peut pas être combiné à l’appui prolongé.
+分离式保持需要兼容固件、至少一个修饰键和一个普通键。|การกดค้างแบบแยกต้องใช้เฟิร์มแวร์ที่รองรับ ปุ่มปรับอย่างน้อยหนึ่งปุ่ม และปุ่มปกติ|Le maintien séparé exige un micrologiciel compatible, une touche modificatrice et une touche ordinaire.
+请选择一个键盘键或修饰键。|เลือกปุ่มแป้นพิมพ์หรือปุ่มปรับ|Choisissez une touche clavier ou une touche modificatrice.
+请选择一个媒体或系统控制动作。|เลือกคำสั่งสื่อหรือระบบ|Choisissez une commande multimédia ou système.
+选择有效的快捷键动作。|เลือกคำสั่งปุ่มลัดที่ถูกต้อง|Choisissez une action de raccourci valide.
+{0}失败（Windows {1}：{2}）|{0} ไม่สำเร็จ (Windows {1}: {2})|Échec de {0} (Windows {1} : {2})
+{0}超时。|{0} หมดเวลา|Délai dépassé pour {0}.
+无法枚举 USB HID 设备（配置管理器 0x{0:X}）。|ค้นหาอุปกรณ์ USB HID ไม่สำเร็จ (ตัวจัดการการกำหนดค่า 0x{0:X})|Impossible d’énumérer les périphériques USB HID (gestionnaire de configuration 0x{0:X}).
+无法读取 USB HID 设备列表（配置管理器 0x{0:X}）。|อ่านรายการอุปกรณ์ USB HID ไม่ได้ (ตัวจัดการการกำหนดค่า 0x{0:X})|Impossible de lire la liste des périphériques USB HID (gestionnaire de configuration 0x{0:X}).
+发送 HID 报文 0x{0:X2}|ส่งรายงาน HID 0x{0:X2}|Envoi du rapport HID 0x{0:X2}
+打开 USB HID 设备|เปิดอุปกรณ์ HID|Ouverture du périphérique HID
+未在 5 秒内捕捉到单个按键。先松开手柄按键再试，或直接从列表选择。|ไม่ได้ตรวจพบปุ่มเดียวใน 5 วินาที ปล่อยทุกปุ่มแล้วลองใหม่ หรือเลือกจากรายการ|Aucun bouton isolé capturé en 5 secondes. Relâchez les boutons et réessayez, ou choisissez dans la liste.
+有快捷键不符合当前固件的规则。请检查后再应用。|ปุ่มลัดบางรายการไม่รองรับในเฟิร์มแวร์นี้ ตรวจสอบก่อนนำไปใช้|Certains raccourcis sont incompatibles avec ce micrologiciel. Vérifiez-les avant d’appliquer.
+此固件使用了未知配置长度（{0} 字节）。|เฟิร์มแวร์ใช้ความยาวการตั้งค่าที่ไม่รู้จัก ({0} ไบต์)|Longueur de configuration inconnue ({0} octets).
+此固件的配置格式无法识别。请使用固件对应版本的配置工具。|ไม่รู้จักรูปแบบการตั้งค่า ใช้เครื่องมือที่ตรงกับเฟิร์มแวร์|Format de configuration inconnu. Utilisez l’outil correspondant au micrologiciel.
+设备固件已变化，请断开后重新连接。|เฟิร์มแวร์ของอุปกรณ์เปลี่ยนแล้ว ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่|Le micrologiciel a changé. Déconnectez puis reconnectez le périphérique.
+设备返回了无效的快捷键数据。|อุปกรณ์ส่งข้อมูลปุ่มลัดที่ไม่ถูกต้อง|Le périphérique a renvoyé des raccourcis invalides.
+设备返回了无效的按键映射。|อุปกรณ์ส่งข้อมูลการกำหนดปุ่มที่ไม่ถูกต้อง|Le périphérique a renvoyé des affectations de boutons invalides.
+设备返回了未知或损坏的配置。请确认当前选择的是 DS5Dongle。|อุปกรณ์ส่งการตั้งค่าที่ไม่รู้จักหรือเสียหาย ตรวจสอบว่าเลือก DS5Dongle แล้ว|Le périphérique a renvoyé une configuration inconnue ou corrompue. Vérifiez que DS5Dongle est sélectionné.
+设备返回的配置报文比连接时短，请重新连接。|รายงานการตั้งค่าสั้นกว่าตอนเชื่อมต่อ เชื่อมต่ออุปกรณ์ใหม่|Le rapport de configuration est plus court qu’à la connexion. Reconnectez le périphérique.
+这个输出对应多个物理按键或没有对应的物理按键。请在列表中直接选择。|เอาต์พุตนี้ตรงกับหลายปุ่มหรือไม่ตรงกับปุ่มใด เลือกจากรายการโดยตรง|Cette sortie correspond à plusieurs boutons physiques ou à aucun. Choisissez dans la liste.
+这台设备没有返回可识别的 DS5Dongle 固件版本。|อุปกรณ์ไม่ส่งเวอร์ชันเฟิร์มแวร์ DS5Dongle ที่รู้จัก|Le périphérique n’a pas renvoyé de version DS5Dongle reconnue.
+读取 HID 报文 0x{0:X2}|อ่านรายงาน HID 0x{0:X2}|Lecture du rapport HID 0x{0:X2}
+读取手柄输入|อ่านอินพุตคอนโทรลเลอร์|Lecture des entrées de la manette
+写入手柄输出|เขียนเอาต์พุตคอนโทรลเลอร์|Écriture de la sortie de la manette
+手柄输出报文未完整发送。|ส่งรายงานเอาต์พุตของคอนโทรลเลอร์ไม่ครบ|Le rapport de sortie de la manette a été envoyé partiellement.
+HID 报文 0x{0:X2} 的响应无效。|การตอบกลับรายงาน HID 0x{0:X2} ไม่ถูกต้อง|Réponse invalide au rapport HID 0x{0:X2}.
+USB 设备列表正在变化，请再次查找设备。|รายการอุปกรณ์ USB กำลังเปลี่ยน ค้นหาอีกครั้ง|La liste des périphériques USB change. Relancez la recherche.
+按一次手柄按键，触发一次操作。|กดปุ่มหนึ่งครั้งเพื่อเรียกใช้คำสั่ง|Appuyez une fois sur un bouton pour déclencher l’action.
+快速按两次同一按键，触发一次操作。|กดปุ่มเดิมสองครั้งเร็ว ๆ เพื่อเรียกใช้คำสั่ง|Appuyez deux fois rapidement sur le même bouton pour déclencher l’action.
+同时按两个按键，触发一次操作。|กดสองปุ่มพร้อมกันเพื่อเรียกใช้คำสั่ง|Appuyez sur deux boutons ensemble pour déclencher l’action.
+连续两次按下组合键，触发一次操作。|กดชุดปุ่มสองครั้งติดต่อกันเพื่อเรียกใช้คำสั่ง|Appuyez deux fois sur la combinaison pour déclencher l’action.
+按住手柄按键时保持键盘按下，松开时释放。|กดปุ่มคอนโทรลเลอร์ค้างเพื่อค้างปุ่มแป้นพิมพ์ ปล่อยเพื่อยกเลิก|Maintenez le bouton de la manette pour garder la touche enfoncée. Relâchez-le pour libérer la touche.
+同时按住两个手柄按键时保持键盘按下，松开任意一个时释放。|กดสองปุ่มคอนโทรลเลอร์ค้างพร้อมกันเพื่อค้างปุ่มแป้นพิมพ์ ปล่อยปุ่มใดก็ได้เพื่อยกเลิก|Maintenez les deux boutons pour garder la touche enfoncée. Relâchez l’un d’eux pour libérer la touche.
+设备可保存 9 个操作。快捷键触发时，原手柄按键仍会生效。只想输出键盘按键时，可以在按键映射中禁用原按键。|อุปกรณ์เก็บได้ 9 คำสั่ง ปุ่มคอนโทรลเลอร์เดิมยังทำงานเมื่อใช้ปุ่มลัด หากต้องการเฉพาะคีย์บอร์ด ให้ปิดปุ่มเดิมในการกำหนดปุ่ม|Le périphérique mémorise 9 actions. Les boutons d’origine restent actifs. Pour une sortie clavier seule, désactivez le bouton d’origine dans Affectation des boutons.
+增益用于提高内置扬声器的输出音量。设为自动（0）时，由支持的游戏设置。耳机和扬声器的系统音量请在 Windows 声音设置中调节。|ระดับขยายเพิ่มเสียงลำโพงในตัว เมื่อเป็นอัตโนมัติ (0) เกมที่รองรับจะควบคุม ปรับระดับเสียงระบบได้ในการตั้งค่าเสียง Windows|Le gain amplifie le haut-parleur intégré. Sur 0, les jeux compatibles le règlent automatiquement. Réglez le volume général du casque et du haut-parleur dans Windows.
+手柄长时间没有操作时自动断开。单位是分钟，0 表示关闭。|ตัดการเชื่อมต่อหลังไม่ใช้งานตามจำนวนนาทีที่ตั้งไว้ 0 คือปิด|Déconnecte la manette après le nombre de minutes d’inactivité indiqué. 0 désactive la fonction.
+关闭 Pico 的常亮指示灯。手柄电量过低时，固件仍可能让 Pico 指示灯闪烁。|ปิดไฟติดค้างของ Pico เฟิร์มแวร์ยังอาจกะพริบไฟเมื่อแบตเตอรี่คอนโทรลเลอร์ต่ำ|Éteint le voyant allumé en continu du Pico. Le micrologiciel peut encore le faire clignoter si la batterie est faible.
+1000 Hz 固定为 1 毫秒上报一次。实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。|1000 Hz ส่งรายงานทุก 1 มิลลิวินาที โหมดเรียลไทม์ส่งข้อมูลทันทีและอาจทำให้ไจโรสโคปไม่นิ่ง เครื่องมือเว็บแนะนำ 500 Hz เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|À 1000 Hz, un rapport est envoyé toutes les millisecondes. Le mode temps réel peut faire fluctuer le gyroscope. Le configurateur recommande 500 Hz. Reconnectez l’USB après modification.
+实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。|โหมดเรียลไทม์ส่งข้อมูลทันทีและอาจทำให้ไจโรสโคปไม่นิ่ง เครื่องมือเว็บแนะนำ 500 Hz เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|Le mode temps réel transmet immédiatement les données et peut faire fluctuer le gyroscope. Le configurateur recommande 500 Hz. Reconnectez l’USB après modification.
+这个缓冲区用于 HD 震动、扬声器和耳机。越小延迟越低，也越容易卡顿。调大可以提高稳定性。|บัฟเฟอร์นี้ใช้สำหรับการสั่น HD ลำโพงและหูฟัง ค่ายิ่งน้อยยิ่งหน่วงต่ำและสะดุดง่าย เพิ่มค่าเพื่อความเสถียร|Ce tampon sert aux vibrations HD, au haut-parleur et au casque. Une valeur basse réduit la latence. Une valeur haute atténue les saccades.
+选择适配器在 USB 侧报告为 DualSense 或 DualSense Edge。自动模式随连接的手柄型号选择。修改后重连 USB。|เลือกให้อะแดปเตอร์แสดงเป็น DualSense หรือ DualSense Edge ผ่าน USB โหมดอัตโนมัติใช้รุ่นที่เชื่อมต่อ เชื่อมต่อ USB ใหม่หลังเปลี่ยนค่า|Choisissez si l’adaptateur se présente en USB comme DualSense ou DualSense Edge. Le mode automatique suit le modèle connecté. Reconnectez l’USB après modification.
+0 自动，1 内置，2 耳机接口，3 禁用。|0 อัตโนมัติ 1 ในตัว 2 ช่องเสียบหูฟัง 3 ปิดใช้งาน|0 automatique, 1 intégré, 2 prise casque, 3 désactivé.
+启用通过 USB 唤醒电脑。开启后，即使手柄休眠或断开，适配器也会为唤醒保留 USB 接口。|เปิดการปลุกพีซีผ่าน USB เมื่อเปิดไว้ อะแดปเตอร์จะรักษาอินเทอร์เฟซ USB แม้คอนโทรลเลอร์พักหรือตัดการเชื่อมต่อ|Active le réveil par USB. L’adaptateur conserve l’interface USB disponible, même lorsque la manette est en veille ou déconnectée.
+0 由游戏自动决定。数值越高，削弱的自适应扳机反馈越多。实际变化取决于游戏和扳机效果。|เมื่อเป็น 0 เกมจะกำหนดอัตโนมัติ ค่ายิ่งสูง การตอบสนองของไกยิ่งอ่อน ผลขึ้นอยู่กับเกมและเอฟเฟกต์|À 0, l’intensité est réglée par le jeu. Elle diminue quand la valeur augmente. Le résultat dépend du jeu et de l’effet.
+HID 会忽略游戏或软件的音量和静音指令。支持 UAC 的固件可改为忽略系统音量指令。|HID ไม่ใช้คำสั่งปรับหรือปิดเสียงจากเกมและแอป เฟิร์มแวร์ที่รองรับ UAC สามารถเลือกไม่ใช้คำสั่งระดับเสียงระบบได้|HID ignore le volume et la sourdine des jeux et applications. UAC ignore les commandes du système sur les micrologiciels compatibles.
+忽略游戏或软件的音量设置。|ไม่ใช้ระดับเสียงที่ตั้งโดยเกมหรือแอป|Ignore les réglages de volume des jeux ou applications.
+Pico 2 W 可用 GPIO 2–22 和 26–28。GPIO 0/1 留给 UART，23/24/25/29 为板载硬件保留。255 表示禁用。其他开发板请查看引脚定义。|Pico 2 W ใช้ GPIO 2–22 และ 26–28 ได้ GPIO 0/1 สงวนให้ UART และ 23/24/25/29 ใช้กับฮาร์ดแวร์บนบอร์ด 255 คือปิด สำหรับบอร์ดอื่นให้ดูผังขา|Les GPIO 2–22 et 26–28 sont libres sur Pico 2 W. Les broches 0/1 servent à l’UART et 23/24/25/29 au matériel intégré. 255 désactive la sortie. Consultez le brochage des autres cartes.
+默认每个蓝牙包发送两帧音频。单包模式每包发一帧，适合缓冲长度低于 32 的情况。|ค่าเริ่มต้นส่งเสียงสองเฟรมต่อแพ็กเก็ต Bluetooth โหมดแพ็กเก็ตเดียวส่งหนึ่งเฟรม เหมาะกับบัฟเฟอร์ที่ต่ำกว่า 32|Par défaut, chaque paquet Bluetooth contient deux trames audio. Le mode à un paquet en transmet une seule, adapté aux tampons inférieurs à 32.
+播放选项|ตัวเลือกการเล่น|Options de lecture
+创建键、PS 键和光条|ปุ่มสร้าง ปุ่ม PS และแถบไฟ|Bouton Création, bouton PS et barre lumineuse
+先连接 DS5Dongle|เชื่อมต่อ DS5Dongle ก่อน|Connectez d’abord DS5Dongle
+前往设备|ไปที่หน้าอุปกรณ์|Ouvrir la page Périphérique
+连接后即可查看手柄输入并试用震动效果。|เชื่อมต่อเพื่อดูอินพุตและลองเอฟเฟกต์การสั่น|Connectez une manette pour consulter ses entrées et essayer les effets.
+此设备是 DS5Dongle。请使用 DS5Dongle 入口重新查找。|อุปกรณ์นี้คือ DS5Dongle ให้ค้นหาใหม่โดยใช้ตัวเลือก DS5Dongle|Ce périphérique est un DS5Dongle. Relancez la recherche avec l’option DS5Dongle.
+游戏库|คลังเกม|Bibliothèque de jeux
+打开游戏库|เปิดคลังเกม|Ouvrir la bibliothèque
+搜索游戏|ค้นหาเกม|Rechercher un jeu
+刷新游戏库|รีเฟรชคลังเกม|Actualiser la bibliothèque
+已安装游戏|เกมที่ติดตั้ง|Jeux installés
+正在查找已安装的游戏…|กำลังค้นหาเกมที่ติดตั้ง…|Recherche des jeux installés…
+{0} 款游戏|{0} เกม|{0} jeux
+没有符合搜索条件的游戏。|ไม่มีเกมที่ตรงกับการค้นหา|Aucun jeu ne correspond à votre recherche.
+未找到支持的已安装游戏。|ไม่พบเกมที่ติดตั้งที่รองรับ|Aucun jeu installé compatible n’a été trouvé.
+启动 {0}|เปิด {0}|Lancer {0}
+无法启动 {0}|เปิด {0} ไม่ได้|Impossible de lancer {0}
+游戏启动文件已不存在。请刷新游戏库。|ไม่พบไฟล์สำหรับเปิดเกม รีเฟรชคลังเกม|Le fichier de lancement a disparu. Actualisez la bibliothèque.
+Windows 游戏快捷方式|ทางลัดเกม Windows|Raccourcis de jeux Windows
+音频转震动|การสั่นตามเสียง|Vibrations selon l’audio
+启用音频转震动|เปิดการสั่นตามเสียง|Activer les vibrations selon l’audio
+将 Windows 默认播放设备的声音转换为普通震动。音乐、视频和其他应用的播放声音都可触发。|แปลงเสียงจากอุปกรณ์เล่นเริ่มต้นของ Windows เป็นการสั่นแบบปกติ เพลง วิดีโอ และเสียงจากแอปอื่นสามารถทำให้สั่นได้|Convertit le son de la sortie Windows par défaut en vibrations standard. La musique, les vidéos et le son des autres applications peuvent les déclencher.
+音频震动强度|ความแรงของการสั่นตามเสียง|Intensité des vibrations audio
+音频转震动状态|สถานะการสั่นตามเสียง|État des vibrations audio
+停止播放时会自动停止震动。音频只在本机处理。|หยุดสั่นโดยอัตโนมัติเมื่อหยุดเล่น ระบบประมวลผลเสียงบนเครื่องเท่านั้น|Les vibrations cessent à l’arrêt de la lecture. Le son est traité sur cet appareil.
+正在监听系统播放音频|กำลังรับเสียงที่ระบบเล่น|Écoute de la sortie audio du système
+音频转震动未能启动或已中断|ไม่สามารถเริ่มการสั่นตามเสียงหรือถูกขัดจังหวะ|Les vibrations audio n’ont pas démarré ou ont été interrompues
+系统音频输出已中断。|เอาต์พุตเสียงของระบบถูกขัดจังหวะ|La sortie audio du système a été interrompue.
+当前音频输出格式无法用于震动。|รูปแบบเสียงปัจจุบันใช้สร้างการสั่นไม่ได้|Le format audio actuel ne permet pas de produire des vibrations.
+手柄导航|การนำทางด้วยคอนโทรลเลอร์|Navigation à la manette
+使用手柄操控界面|ควบคุมแอปด้วยคอนโทรลเลอร์|Utiliser la manette dans l’application
+方向键或左摇杆移动焦点，L1 返回侧栏。默认按 × 确认、按 ○ 返回。|ใช้ปุ่มทิศทางหรือสติกซ้ายเพื่อย้ายโฟกัส กด L1 เพื่อกลับแถบด้านข้าง โดยค่าเริ่มต้น × คือยืนยัน และ ○ คือย้อนกลับ|La croix directionnelle ou le stick gauche déplace le focus. L1 revient à la barre latérale. Par défaut, × confirme et ○ revient en arrière.
+交换 ○ 和 × 的界面功能|สลับหน้าที่ ○ และ × ในแอป|Intervertir ○ et × dans l’application
+只交换界面的确认与返回。调试时仍长按物理 ○ 退出。|สลับเฉพาะยืนยันและย้อนกลับในแอป กดปุ่ม ○ จริงค้างเพื่อออกจากการวินิจฉัย|Intervertit les commandes de confirmation et de retour. Maintenez le bouton physique ○ pour quitter le diagnostic.
+长按 ○ 约一秒退出调试。其他按键仅用于测试。|กด ○ ค้างประมาณหนึ่งวินาทีเพื่อออกจากการวินิจฉัย ปุ่มอื่นใช้ทดสอบเท่านั้น|Maintenez ○ environ une seconde pour quitter le diagnostic. Les autres boutons servent uniquement aux essais.
+捕捉时短按 ○ 可选中该键，长按 ○ 约一秒可取消捕捉。|กด ○ สั้น ๆ เพื่อเลือก กดค้างประมาณหนึ่งวินาทีเพื่อยกเลิก|Appuyez brièvement sur ○ pour le capturer. Maintenez-le environ une seconde pour annuler.
+已取消按键捕捉|ยกเลิกการตรวจจับปุ่มแล้ว|Capture de bouton annulée
+交换 ○ 和 ×|สลับ ○ กับ ×|Intervertir ○ et ×
+已更新按键映射草稿|อัปเดตฉบับร่างการกำหนดปุ่มแล้ว|Brouillon d’affectation mis à jour
+应用或写入闪存后，映射会在手柄上生效。|นำไปใช้หรือบันทึกลงแฟลชเพื่อเปิดใช้การกำหนดปุ่ม|Appliquez ou enregistrez en mémoire flash pour activer l’affectation.
+交换 Xbox 模拟的 ○ 和 ×|สลับ ○ กับ × ในการจำลอง Xbox|Intervertir ○ et × dans l’émulation Xbox
+在虚拟 Xbox 控制器上交换对应的 A 和 B。|สลับปุ่ม A และ B ที่ตรงกันบนคอนโทรลเลอร์ Xbox เสมือน|Intervertit les boutons A et B correspondants sur la manette Xbox virtuelle.
+模拟模式|โหมดจำลอง|Mode d’émulation
+选择 Xbox 360 或 DualShock 4。每次只启用一种虚拟手柄。|เลือก Xbox 360 หรือ DualShock 4 เปิดคอนโทรลเลอร์เสมือนได้ทีละแบบ|Choisissez Xbox 360 ou DualShock 4. Une seule manette virtuelle est active à la fois.
+DualShock 4 控制器已连接|เชื่อมต่อคอนโทรลเลอร์ DualShock 4 แล้ว|Manette DualShock 4 connectée
+转发虚拟手柄震动|ส่งต่อการสั่นจากคอนโทรลเลอร์เสมือน|Transmettre les vibrations de la manette virtuelle
+将 Xbox 360 或 DualShock 4 的游戏震动转发到 DualSense。|ส่งต่อการสั่นจากเกม Xbox 360 หรือ DualShock 4 ไปยัง DualSense|Transmet les vibrations de jeu de la manette Xbox 360 ou DualShock 4 à la DualSense.
+虚拟手柄震动转发失败|ส่งต่อการสั่นจากคอนโทรลเลอร์เสมือนไม่สำเร็จ|Impossible de transmettre les vibrations de la manette virtuelle
+无法启动虚拟控制器。请确认已安装 ViGEmBus，再选择关闭并重试。|เปิดคอนโทรลเลอร์เสมือนไม่ได้ ตรวจสอบการติดตั้ง ViGEmBus แล้วเลือกปิดก่อนลองใหม่|Impossible de démarrer la manette virtuelle. Vérifiez que ViGEmBus est installé, désactivez le mode et réessayez.
+从 Windows 默认播放设备获取声音。有可用的手柄四声道输出时使用立体声触觉，否则使用普通震动。|รับเสียงจากอุปกรณ์เล่นเสียงเริ่มต้นของ Windows หากคอนโทรลเลอร์มีเอาต์พุตสี่ช่องสัญญาณจะใช้การตอบสนองสเตอริโอ มิฉะนั้นจะสั่นแบบปกติ|Capture le son de la sortie Windows par défaut. Utilise le retour haptique stéréo si la manette dispose d’une sortie à quatre canaux. Sinon, utilise la vibration standard.
+立体声触觉|การตอบสนองสัมผัสแบบสเตอริโอ|Retour haptique stéréo
+普通震动|การสั่นแบบปกติ|Vibration standard
+DS5 Dongle 附加功能|ฟังก์ชันเสริม DS5 Dongle|Fonctions supplémentaires de DS5 Dongle
+为极限竞速地平线增强手柄反馈|เพิ่มการตอบสนองของคอนโทรลเลอร์ใน Forza Horizon|Améliorer le retour de la manette dans Forza Horizon
+检测到极限竞速地平线 4、5 或 6。推荐查看 FH-DualSense-Enhanced，为游戏添加 DualSense 自适应扳机和触觉反馈。|พบ Forza Horizon 4, 5 หรือ 6 ดู FH-DualSense-Enhanced เพื่อเพิ่มทริกเกอร์แบบปรับได้และการตอบสนองสัมผัสของ DualSense|Forza Horizon 4, 5 ou 6 est installé. Consultez FH-DualSense-Enhanced pour ajouter les gâchettes adaptatives et le retour haptique de DualSense.
+查看 FH-DualSense-Enhanced|ดู FH-DualSense-Enhanced|Voir FH-DualSense-Enhanced
+
+DS5 Dongle 状态|สถานะ DS5 Dongle|État du DS5 Dongle
+DS5 Dongle 更新|การอัปเดต DS5 Dongle|Mises à jour du DS5 Dongle
+适配器固件基准 v{0}|เฟิร์มแวร์อะแดปเตอร์อ้างอิง v{0}|Firmware de référence de l’adaptateur v{0}
+关于|เกี่ยวกับ|À propos
+Windows 版 {0}|เวอร์ชัน Windows {0}|Version Windows {0}
+第三方组件与许可证|คอมโพเนนต์และสัญญาอนุญาตของบุคคลที่สาม|Composants tiers et licences
+完整许可证及版权声明见应用目录中的 THIRD-PARTY-NOTICES.md 和 Licenses 文件夹。|ดู THIRD-PARTY-NOTICES.md และโฟลเดอร์ Licenses สำหรับใบอนุญาตเต็มรูปแบบ|Consultez THIRD-PARTY-NOTICES.md et le dossier Licenses pour les avis complets.
+项目与来源|โปรเจกต์และแหล่งที่มา|Projet et sources
+模拟模式未启用|ปิดการจำลอง|Émulation désactivée
+启用 Nintendo Switch 布局|ใช้รูปแบบ Nintendo Switch|Utiliser la disposition Nintendo Switch
+启用 Nintendo Switch 布局以交换在模拟 Xbox 360 手把下的 X 和 Y 与 A 和 B 按键位置。|สลับ X กับ Y และ A กับ B บนจอย Xbox 360 จำลอง|Intervertit X et Y ainsi que A et B sur la manette Xbox 360 émulée.
+触摸板速度|ความเร็วทัชแพด|Vitesse du pavé tactile
+体感音乐|การตอบสนองสัมผัสตามเพลง|Retour haptique musical
+启用体感音乐|เปิดการตอบสนองสัมผัสตามเพลง|Activer le retour haptique musical
+体感音乐强度|ความแรงของการตอบสนองสัมผัส|Intensité du retour haptique musical
+体感音乐状态|สถานะการตอบสนองสัมผัสตามเพลง|État du retour haptique musical
+体感音乐未能启动或已中断|เปิดการตอบสนองสัมผัสไม่ได้หรือถูกขัดจังหวะ|Impossible de démarrer le retour haptique, ou celui-ci a été interrompu
+DualSense 手柄固件|เฟิร์มแวร์จอย DualSense|Firmware de la manette DualSense
+检查手柄固件|ตรวจสอบเฟิร์มแวร์จอย|Vérifier le firmware de la manette
+请通过 USB 或 Windows 蓝牙直连手柄，再检查索尼固件。|เชื่อมต่อจอยโดยตรงผ่าน USB หรือ Bluetooth ของ Windows เพื่อตรวจสอบเฟิร์มแวร์ Sony|Connectez la manette directement par USB ou Bluetooth Windows pour vérifier le firmware Sony.
+读取手柄版本并与索尼公开版本比较。更新请使用 PlayStation Accessories。|เปรียบเทียบรุ่นจอยกับรุ่นที่ Sony เผยแพร่ ใช้ PlayStation Accessories เพื่ออัปเดต|Compare la version de la manette à celle publiée par Sony. Utilisez PlayStation Accessories pour la mise à jour.
+正在检查手柄固件|กำลังตรวจสอบเฟิร์มแวร์จอย|Vérification du firmware de la manette
+无法识别此手柄的固件系列|ไม่รู้จักรุ่นเฟิร์มแวร์ของจอย|Série de firmware inconnue
+无法读取手柄固件|ไม่สามารถอ่านเฟิร์มแวร์จอย|Impossible de lire le firmware de la manette
+当前固件 {0}|เฟิร์มแวร์ปัจจุบัน {0}|Firmware actuel {0}
+当前 {0} · 可更新至 {1}|ปัจจุบัน {0} · อัปเดตเป็น {1} ได้|Installé {0} · Mise à jour vers {1} disponible
+当前 {0} · 已是最新版本|ปัจจุบัน {0} · เป็นรุ่นล่าสุด|Installé {0} · À jour
+当前 {0} · 无法与公开版本确认|ปัจจุบัน {0} · ยืนยันรุ่นสาธารณะไม่ได้|Installé {0} · Version publique non confirmée
+{0} · 无法查询索尼版本|{0} · ไม่สามารถตรวจสอบรุ่นของ Sony|{0} · Impossible de consulter les versions Sony
+
+关闭窗口后继续运行 DualSense Assistant|ให้ DualSense Assistant ทำงานต่อหลังปิดหน้าต่าง|Continuer à exécuter DualSense Assistant après fermeture de la fenêtre
+关闭窗口时隐藏到系统托盘。你可以从托盘打开窗口或退出程序。|เมื่อปิดหน้าต่าง แอปจะย่อไปยังถาดระบบ เปิดหน้าต่างอีกครั้งหรือออกจากแอปได้จากถาดระบบ|La fenêtre se masque dans la zone de notification. Vous pouvez la rouvrir ou quitter l’application depuis cette zone.
+打开窗口|เปิดหน้าต่าง|Ouvrir la fenêtre
+退出 DualSense Assistant|ออกจาก DualSense Assistant|Quitter DualSense Assistant
+DualSense Assistant 仍在运行|DualSense Assistant ยังทำงานอยู่|DualSense Assistant continue de fonctionner
+点击系统托盘图标可重新打开窗口。|คลิกไอคอนในถาดระบบเพื่อเปิดหน้าต่างอีกครั้ง|Cliquez sur son icône dans la zone de notification pour rouvrir la fenêtre.
+切换侧栏|สลับแถบด้านข้าง|Basculer la barre latérale
+
+USB 直连|เชื่อมต่อ USB โดยตรง|Connexion directe par USB
+Windows 蓝牙|Bluetooth ของ Windows|Bluetooth Windows
+开源许可证|สัญญาอนุญาตโอเพนซอร์ส|Licences open source
+适用于 Windows 的 DualSense 控制器配置工具。|เครื่องมือตั้งค่าคอนโทรลเลอร์ DualSense สำหรับ Windows|Un outil de configuration des manettes DualSense pour Windows.
+您的DualSense控制器|คอนโทรลเลอร์ DualSense ของคุณ|Votre manette DualSense
+搜索功能|ค้นหาฟีเจอร์|Rechercher une fonction
+请在 DS5 Dongle 附加功能页应用或写入闪存。|นำไปใช้หรือบันทึกลงแฟลชจากหน้าฟีเจอร์เสริมของ DS5 Dongle|Appliquez ou enregistrez en mémoire flash depuis une page des fonctions DS5 Dongle.

@@ -1,0 +1,76 @@
+# Simplified Chinese | English | Korean | Japanese | Vietnamese | Spanish
+语言/Language|Language|언어 / Language|言語 / Language|Ngôn ngữ / Language|Idioma / Language
+光条|Light bar|라이트 바|ライトバー|Dải đèn|Barra luminosa
+电池|Battery|배터리|バッテリー|Pin|Batería
+兼容性|Compatibility|호환성|互換性|Tương thích|Compatibilidad
+灵敏度|Sensitivity|감도|感度|Độ nhạy|Sensibilidad
+信号不可用|Signal unavailable|신호 정보 없음|信号情報なし|Không có tín hiệu|Señal no disponible
+蓝牙信号 {0}|Bluetooth signal {0}|Bluetooth 신호 {0}|Bluetooth 信号 {0}|Tín hiệu Bluetooth {0}|Señal Bluetooth {0}
+低电量闪烁红色|Red low-battery alert|배터리 부족 시 빨간색 점멸|低残量時の赤色点滅|Đèn đỏ nhấp nháy khi pin yếu|Parpadeo rojo por batería baja
+用玩家指示灯显示电量|Show battery level with player LEDs|플레이어 LED에 배터리 잔량 표시|プレーヤーランプで残量を表示|Hiện mức pin bằng đèn người chơi|Mostrar la batería con los LED de jugador
+75% 至 100% 亮四个灯，50% 至 74% 亮三个灯，25% 至 49% 亮两个灯，其余亮一个灯。|Four lights at 75–100%, three at 50–74%, two at 25–49%, and one below 25%.|75–100%는 4개, 50–74%는 3개, 25–49%는 2개, 25% 미만은 1개가 켜집니다.|75～100%で4灯、50～74%で3灯、25～49%で2灯、25%未満で1灯点灯します。|Bốn đèn ở 75–100%, ba ở 50–74%, hai ở 25–49% và một khi dưới 25%.|Cuatro luces al 75–100 %, tres al 50–74 %, dos al 25–49 % y una por debajo del 25 %.
+霓虹灯|Neon cycle|네온 색상 순환|ネオンカラー循環|Chu kỳ màu neon|Ciclo neón
+关闭灯光|Lights off|조명 끄기|消灯|Tắt đèn|Apagar luces
+数值越小，灯光循环越快。|A shorter period makes the cycle faster.|주기가 짧을수록 더 빨리 바뀝니다.|周期を短くすると切り替えが速くなります。|Chu kỳ càng ngắn, đèn đổi càng nhanh.|Un periodo más corto acelera el ciclo.
+无论焦点是否在窗口上，始终保持播放|Keep playing when the window loses focus|창에 포커스가 없어도 계속 재생|ウィンドウが非アクティブでも再生を続ける|Tiếp tục phát khi cửa sổ mất tiêu điểm|Seguir reproduciendo cuando la ventana pierde el foco
+自适应扳机|Adaptive triggers|적응형 트리거|アダプティブトリガー|Cò thích ứng|Gatillos adaptativos
+扳机阻力 · 扳机震动 · 扳机段落感|Resistance · Vibration · Detent|저항 · 진동 · 걸림|抵抗・振動・クリック感|Lực cản · Rung · Nấc cò|Resistencia · Vibración · Punto de presión
+透过USB连接|Connected via USB|USB로 연결됨|USB 接続中|Đã kết nối qua USB|Conectado por USB
+透过Bluetooth连接|Connected via Bluetooth|Bluetooth로 연결됨|Bluetooth 接続中|Đã kết nối qua Bluetooth|Conectado por Bluetooth
+透过USB电缆直接与您的PC建立连接|Connect directly to your PC with a USB cable|USB 케이블로 PC에 직접 연결|USB ケーブルで PC に直接接続|Kết nối trực tiếp với PC bằng cáp USB|Conectar al PC directamente con un cable USB
+透过DS5 Dongle 使用Bluetooth与您的PC建立连接|Connect to your PC over Bluetooth using DS5 Dongle|DS5 Dongle을 통해 Bluetooth로 PC에 연결|DS5 Dongle を使って Bluetooth で PC に接続|Kết nối Bluetooth với PC qua DS5 Dongle|Conectar al PC por Bluetooth mediante DS5 Dongle
+使用Bluetooth直接与您的PC建立连接|Connect directly to your PC over Bluetooth|Bluetooth로 PC에 직접 연결|Bluetooth で PC に直接接続|Kết nối trực tiếp với PC qua Bluetooth|Conectar al PC directamente por Bluetooth
+请先在 Windows 蓝牙设置中配对并连接手柄。|Pair and connect the controller in Windows Bluetooth settings first.|먼저 Windows Bluetooth 설정에서 컨트롤러를 페어링하고 연결하세요.|先に Windows の Bluetooth 設定でコントローラーをペアリングして接続してください。|Trước tiên hãy ghép đôi và kết nối tay cầm trong cài đặt Bluetooth của Windows.|Empareja y conecta primero el mando en los ajustes de Bluetooth de Windows.
+正在查找设备…|Finding devices…|장치 검색 중…|デバイスを検索中…|Đang tìm thiết bị…|Buscando dispositivos…
+选择设备|Choose device|장치 선택|デバイスを選択|Chọn thiết bị|Elegir dispositivo
+设备没有返回可识别的 DualSense 输入。|The device did not return recognizable DualSense input.|장치가 인식 가능한 DualSense 입력을 반환하지 않았습니다.|デバイスから認識できる DualSense 入力が返りませんでした。|Thiết bị không gửi dữ liệu đầu vào DualSense có thể nhận dạng.|El dispositivo no devolvió una entrada DualSense reconocible.
+只有使用透过 DS5 Dongle 建立的 Bluetooth 连接才可以使用这些功能。|These features require a Bluetooth connection through DS5 Dongle.|이 기능은 DS5 Dongle을 통한 Bluetooth 연결이 필요합니다.|この機能には DS5 Dongle 経由の Bluetooth 接続が必要です。|Các tính năng này cần kết nối Bluetooth qua DS5 Dongle.|Estas funciones requieren una conexión Bluetooth mediante DS5 Dongle.
+只有使用 USB 电缆或者透过 DS5 Dongle 建立的 Bluetooth 连接才可以使用这些功能。|These features require a USB cable or a Bluetooth connection through DS5 Dongle.|이 기능은 USB 케이블 또는 DS5 Dongle을 통한 Bluetooth 연결이 필요합니다.|この機能には USB ケーブルまたは DS5 Dongle 経由の Bluetooth 接続が必要です。|Các tính năng này cần cáp USB hoặc kết nối Bluetooth qua DS5 Dongle.|Estas funciones requieren un cable USB o una conexión Bluetooth mediante DS5 Dongle.
+断开连接|Disconnect|연결 끊기|切断|Ngắt kết nối|Desconectar
+断开连接？|Disconnect the controller session?|컨트롤러 연결을 끊을까요?|コントローラーの接続を切断しますか？|Ngắt phiên kết nối tay cầm?|¿Desconectar la sesión del mando?
+DualSense控制器可能仍与Windows连接并由Windows管理。|The DualSense controller may remain connected to and managed by Windows.|DualSense 컨트롤러가 Windows에 계속 연결되어 관리될 수 있습니다.|DualSense コントローラーは引き続き Windows に接続され、管理される場合があります。|Tay cầm DualSense có thể vẫn kết nối và do Windows quản lý.|El mando DualSense puede seguir conectado a Windows y gestionado por el sistema.
+关闭 DualSense 控制器|Turn off DualSense controller|DualSense 컨트롤러 끄기|DualSense コントローラーの電源を切る|Tắt tay cầm DualSense|Apagar el mando DualSense
+关闭 DualSense 控制器？|Turn off the DualSense controller?|DualSense 컨트롤러를 끌까요?|DualSense コントローラーの電源を切りますか？|Tắt tay cầm DualSense?|¿Apagar el mando DualSense?
+关闭控制器|Turn off controller|컨트롤러 끄기|電源を切る|Tắt tay cầm|Apagar mando
+正在关闭 DualSense 控制器…|Turning off the DualSense controller…|DualSense 컨트롤러 끄는 중…|DualSense コントローラーの電源を切断中…|Đang tắt tay cầm DualSense…|Apagando el mando DualSense…
+Windows 将断开手柄的蓝牙连接。|Windows will disconnect the controller's Bluetooth link.|Windows가 컨트롤러의 Bluetooth 연결을 끊습니다.|Windows がコントローラーの Bluetooth 接続を切断します。|Windows sẽ ngắt kết nối Bluetooth của tay cầm.|Windows desconectará el enlace Bluetooth del mando.
+当前连接方式无法通过软件关闭手柄|Software power-off is unavailable for this connection|이 연결에서는 소프트웨어로 컨트롤러를 끌 수 없음|この接続ではソフトウェアから電源を切れません|Kiểu kết nối này không cho phép tắt tay cầm bằng phần mềm|El apagado por software no está disponible con esta conexión
+请拔下 USB 电缆，再长按 PS 键关闭手柄。|Unplug USB, then hold the PS button to turn off the controller.|USB를 분리한 뒤 PS 버튼을 길게 눌러 컨트롤러를 끄세요.|USB ケーブルを抜いてから PS ボタンを長押ししてください。|Rút cáp USB rồi giữ nút PS để tắt tay cầm.|Desenchufa el USB y mantén pulsado el botón PS para apagar el mando.
+该 DS5Dongle 固件没有关机指令。请长按 PS 键关闭手柄。|This DS5Dongle firmware has no power-off command. Hold the PS button to turn off the controller.|이 DS5Dongle 펌웨어는 전원 끄기 명령을 지원하지 않습니다. PS 버튼을 길게 누르세요.|この DS5Dongle ファームウェアは電源オフコマンドに対応していません。PS ボタンを長押ししてください。|Firmware DS5Dongle này không có lệnh tắt nguồn. Hãy giữ nút PS để tắt tay cầm.|Este firmware de DS5Dongle no admite el apagado. Mantén pulsado PS para apagar el mando.
+Windows 未提供手柄的蓝牙地址。请长按 PS 键关闭手柄。|Windows did not provide the controller's Bluetooth address. Hold PS to turn off the controller.|Windows에서 컨트롤러의 Bluetooth 주소를 얻지 못했습니다. PS 버튼을 길게 누르세요.|Windows からコントローラーの Bluetooth アドレスを取得できませんでした。PS ボタンを長押ししてください。|Windows không cung cấp địa chỉ Bluetooth của tay cầm. Hãy giữ nút PS để tắt.|Windows no facilitó la dirección Bluetooth del mando. Mantén pulsado PS para apagarlo.
+已断开手柄蓝牙连接|Controller Bluetooth disconnected|컨트롤러 Bluetooth 연결이 해제됨|コントローラーの Bluetooth を切断しました|Đã ngắt Bluetooth của tay cầm|Bluetooth del mando desconectado
+DualSense控制器已连接交流电|DualSense connected to power|DualSense 외부 전원 연결됨|DualSense に電源が接続されました|Đã kết nối nguồn cho DualSense|DualSense conectado a la corriente
+DualSense控制器已断开交流电|DualSense disconnected from power|DualSense 외부 전원 연결 해제됨|DualSense の電源接続が外れました|Đã ngắt nguồn của DualSense|DualSense desconectado de la corriente
+DualSense控制器已断开连接|DualSense controller disconnected|DualSense 컨트롤러 연결 해제됨|DualSense コントローラーが切断されました|Tay cầm DualSense đã ngắt kết nối|Mando DualSense desconectado
+连接或断开交流电时，在屏幕右上方显示 5 秒。|Show a popup for 5 seconds when external power is connected or disconnected.|외부 전원을 연결하거나 분리하면 오른쪽 위에 5초 동안 표시됩니다.|外部電源の接続や切断時に画面右上に5秒間表示します。|Hiện thông báo 5 giây ở góc trên bên phải khi kết nối hoặc ngắt nguồn.|Muestra un aviso durante 5 segundos al conectar o desconectar la corriente.
+断开连接弹窗|Disconnection popup|연결 해제 알림|切断通知|Thông báo ngắt kết nối|Aviso de desconexión
+手柄断开连接时，在屏幕右上方显示 5 秒。|Show a popup for 5 seconds at the top right when the controller disconnects.|컨트롤러가 연결 해제되면 오른쪽 위에 5초 동안 표시됩니다.|コントローラーの切断時に画面右上に5秒間表示します。|Hiện thông báo 5 giây ở góc trên bên phải khi tay cầm ngắt kết nối.|Muestra un aviso durante 5 segundos en la parte superior derecha al desconectar el mando.
+模拟 Xbox 控制器|Emulate an Xbox controller|Xbox 컨트롤러 에뮬레이션|Xbox コントローラーをエミュレート|Giả lập tay cầm Xbox|Emular un mando Xbox
+创建一个 Xbox 360 虚拟控制器，供支持 XInput 的游戏使用。|Create a virtual Xbox 360 controller for XInput games.|XInput 게임용 가상 Xbox 360 컨트롤러를 만듭니다.|XInput 対応ゲーム用に仮想 Xbox 360 コントローラーを作成します。|Tạo tay cầm Xbox 360 ảo cho các trò chơi hỗ trợ XInput.|Crea un mando Xbox 360 virtual para juegos compatibles con XInput.
+虚拟控制器状态|Virtual controller status|가상 컨트롤러 상태|仮想コントローラーの状態|Trạng thái tay cầm ảo|Estado del mando virtual
+下载 ViGEmBus|Download ViGEmBus|ViGEmBus 다운로드|ViGEmBus をダウンロード|Tải ViGEmBus|Descargar ViGEmBus
+需要单独安装 ViGEmBus。游戏可能同时识别实体手柄和虚拟手柄。|Install ViGEmBus separately. Games may detect both physical and virtual controllers.|ViGEmBus를 별도로 설치하세요. 게임에서 실제 및 가상 컨트롤러를 모두 감지할 수 있습니다.|ViGEmBus の別途インストールが必要です。ゲームが実機と仮想の両方を認識する場合があります。|Cần cài ViGEmBus riêng. Trò chơi có thể nhận cả tay cầm thật lẫn tay cầm ảo.|Instala ViGEmBus por separado. Los juegos pueden detectar el mando físico y el virtual.
+转发 Xbox 游戏震动|Forward Xbox game vibration|Xbox 게임 진동 전달|Xbox ゲームの振動を転送|Chuyển tiếp rung từ trò chơi Xbox|Reenviar la vibración de juegos Xbox
+将游戏的双马达震动转发到当前的 DualSense 控制器。|Send the game's two-motor vibration to the current DualSense controller.|게임의 듀얼 모터 진동을 연결된 DualSense에 전달합니다.|ゲームのデュアルモーター振動を接続中の DualSense に転送します。|Chuyển rung hai mô-tơ của trò chơi đến tay cầm DualSense hiện tại.|Envía la vibración de dos motores del juego al DualSense conectado.
+PS 键打开 Xbox Game Bar|Open Xbox Game Bar with PS|PS 버튼으로 Xbox Game Bar 열기|PS ボタンで Xbox Game Bar を開く|Mở Xbox Game Bar bằng nút PS|Abrir Xbox Game Bar con PS
+把 PS 键用作 Xbox 键来打开 Xbox Game Bar，可独立于 Xbox 控制器模拟使用。|Use PS as the Xbox button for Game Bar. Works independently of Xbox controller emulation.|PS 버튼을 Xbox 버튼처럼 사용해 Game Bar를 엽니다. 에뮬레이션 없이도 사용할 수 있습니다.|PS ボタンを Xbox ボタンとして使い Game Bar を開きます。エミュレーションとは別に利用できます。|Dùng PS như nút Xbox để mở Game Bar. Hoạt động độc lập với giả lập tay cầm Xbox.|Usa PS como botón Xbox para abrir Game Bar. Funciona sin emular un mando Xbox.
+无法启动虚拟控制器。确认已安装 ViGEmBus 后，重新打开模拟开关。|Could not start the virtual controller. Install ViGEmBus, then turn emulation off and back on.|가상 컨트롤러를 시작할 수 없습니다. ViGEmBus 설치 후 에뮬레이션을 다시 켜세요.|仮想コントローラーを起動できませんでした。ViGEmBus のインストール後、エミュレーションをオンにし直してください。|Không thể khởi động tay cầm ảo. Cài ViGEmBus rồi tắt và bật lại giả lập.|No se pudo iniciar el mando virtual. Instala ViGEmBus y vuelve a activar la emulación.
+Xbox 360 控制器已连接|Xbox 360 controller connected|Xbox 360 컨트롤러 연결됨|Xbox 360 コントローラー接続済み|Đã kết nối tay cầm Xbox 360|Mando Xbox 360 conectado
+虚拟控制器已断开。|Virtual controller disconnected.|가상 컨트롤러 연결이 해제되었습니다.|仮想コントローラーが切断されました。|Tay cầm ảo đã ngắt kết nối.|El mando virtual se ha desconectado.
+Xbox 震动转发失败|Could not forward Xbox vibration|Xbox 진동을 전달할 수 없음|Xbox の振動を転送できませんでした|Không thể chuyển tiếp rung Xbox|No se pudo reenviar la vibración Xbox
+如何使用DS5 Dongle建立连接|DS5Dongle connection guide|DS5Dongle 연결 가이드|DS5Dongle 接続ガイド|Hướng dẫn kết nối DS5Dongle|Guía de conexión de DS5Dongle
+返回连接|Back to connections|연결 화면으로 돌아가기|接続画面に戻る|Quay lại kết nối|Volver a las conexiones
+准备好 Raspberry Pi Pico 2W。|Get a Raspberry Pi Pico 2W.|Raspberry Pi Pico 2W를 준비하세요.|Raspberry Pi Pico 2W を用意します。|Chuẩn bị Raspberry Pi Pico 2W.|Prepara un Raspberry Pi Pico 2W.
+下载适用于 Raspberry Pi Pico 2W 的 .uf2 固件。|Download the .uf2 firmware for Raspberry Pi Pico 2W.|Raspberry Pi Pico 2W용 .uf2 펌웨어를 내려받으세요.|Raspberry Pi Pico 2W 用の .uf2 ファームウェアをダウンロードします。|Tải firmware .uf2 dành cho Raspberry Pi Pico 2W.|Descarga el firmware .uf2 para Raspberry Pi Pico 2W.
+下载 DS5Dongle v0.8.0 固件|Download DS5Dongle v0.8.0 firmware|DS5Dongle v0.8.0 펌웨어 다운로드|DS5Dongle v0.8.0 ファームウェアをダウンロード|Tải firmware DS5Dongle v0.8.0|Descargar firmware DS5Dongle v0.8.0
+按住 Raspberry Pi Pico 2W 上的 BOOTSEL 键，再将它连接到电脑。它会显示为一个驱动器。|Hold BOOTSEL while connecting the Raspberry Pi Pico 2W to your PC. It will appear as a drive.|BOOTSEL을 누른 채 Raspberry Pi Pico 2W를 PC에 연결하세요. 드라이브로 표시됩니다.|BOOTSEL を押しながら Raspberry Pi Pico 2W を PC に接続します。ドライブとして表示されます。|Giữ BOOTSEL khi kết nối Raspberry Pi Pico 2W với PC. Thiết bị sẽ hiện thành một ổ đĩa.|Mantén BOOTSEL pulsado al conectar el Raspberry Pi Pico 2W al PC. Aparecerá como una unidad.
+将 .uf2 文件复制到驱动器的根目录。|Copy the .uf2 file to the drive's root directory.|.uf2 파일을 드라이브의 루트 폴더에 복사하세요.|.uf2 ファイルをドライブのルートにコピーします。|Chép tệp .uf2 vào thư mục gốc của ổ đĩa.|Copia el archivo .uf2 en la raíz de la unidad.
+确保 DualSense 的玩家指示灯已熄灭。若指示灯亮起，长按 PS 键直至熄灭。拔下手柄的 USB 电缆。|Make sure the DualSense player lights are off. If they are lit, hold PS until they go out. Unplug the controller's USB cable.|DualSense 플레이어 표시등이 꺼져 있는지 확인하세요. 켜져 있다면 PS 버튼을 길게 누르세요. 컨트롤러의 USB 케이블을 분리하세요.|DualSense のプレーヤーランプが消灯していることを確認します。点灯中は PS ボタンを長押しし、消灯させます。USB ケーブルを外します。|Đảm bảo đèn người chơi DualSense đã tắt. Nếu còn sáng, giữ PS đến khi tắt. Rút cáp USB của tay cầm.|Asegúrate de que los indicadores de jugador estén apagados. Si están encendidos, mantén PS pulsado hasta que se apaguen. Retira el cable USB.
+同时长按创建键和 PS 键，直到光条开始闪烁。|Hold Create and PS together until the light bar flashes.|라이트 바가 깜박일 때까지 만들기 버튼과 PS 버튼을 함께 누르세요.|ライトバーが点滅するまでクリエイトと PS ボタンを同時に長押しします。|Giữ đồng thời Create và PS đến khi dải đèn nhấp nháy.|Mantén pulsados Crear y PS hasta que parpadee la barra luminosa.
+将 DualSense 控制器靠近 Raspberry Pi Pico 2W。|Bring the DualSense controller close to the Raspberry Pi Pico 2W.|DualSense 컨트롤러를 Raspberry Pi Pico 2W에 가까이 두세요.|DualSense コントローラーを Raspberry Pi Pico 2W に近づけます。|Đưa tay cầm DualSense lại gần Raspberry Pi Pico 2W.|Acerca el mando DualSense al Raspberry Pi Pico 2W.
+等到 Raspberry Pi Pico 2W 的指示灯常亮，DualSense 的光条停止闪烁。|Wait for the Raspberry Pi Pico 2W LED to turn solid and the DualSense light bar to stop flashing.|Raspberry Pi Pico 2W LED가 계속 켜져 있고 DualSense 라이트 바가 더 이상 깜박이지 않을 때까지 기다리세요.|Raspberry Pi Pico 2W の LED が点灯し、DualSense のライトバーが点滅をやめるまで待ちます。|Đợi đèn Raspberry Pi Pico 2W sáng liên tục và dải đèn DualSense ngừng nhấp nháy.|Espera hasta que el LED del Raspberry Pi Pico 2W quede fijo y la barra del DualSense deje de parpadear.
+触摸板：不可用|Touchpad: unavailable|터치패드: 사용 불가|タッチパッド：利用不可|Bàn di chuột: không khả dụng|Panel táctil: no disponible
+USB 音频和 HD 触觉反馈|USB audio and HD haptics|USB 오디오 및 HD 햅틱|USB オーディオと HD ハプティクス|Âm thanh USB và phản hồi xúc giác HD|Audio USB y respuesta háptica HD
+播放选项|Playback options|재생 옵션|再生オプション|Tùy chọn phát|Opciones de reproducción
+创建键、PS 键和光条|Create button, PS button, and light bar|만들기 버튼, PS 버튼, 라이트 바|クリエイトボタン、PS ボタン、ライトバー|Nút Create, nút PS và dải đèn|Botón Crear, botón PS y barra luminosa
+此设备是 DS5Dongle。请使用 DS5Dongle 入口重新查找。|This device is DS5Dongle. Scan again using the DS5Dongle option.|DS5Dongle 장치입니다. DS5Dongle 옵션으로 다시 검색하세요.|このデバイスは DS5Dongle です。DS5Dongle の接続方法で検索し直してください。|Đây là DS5Dongle. Hãy tìm lại bằng tùy chọn DS5Dongle.|Este dispositivo es DS5Dongle. Repite la búsqueda con la opción DS5Dongle.

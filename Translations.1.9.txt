@@ -1,0 +1,45 @@
+DS5 Dongle 状态|DS5 Dongle status|DS5 Dongle 상태|DS5 Dongle の状態|Trạng thái DS5 Dongle|Estado de DS5 Dongle
+DS5 Dongle 更新|DS5 Dongle updates|DS5 Dongle 업데이트|DS5 Dongle の更新|Cập nhật DS5 Dongle|Actualizaciones de DS5 Dongle
+适配器固件基准 v{0}|Adapter firmware baseline v{0}|어댑터 펌웨어 기준 v{0}|アダプターの基準ファームウェア v{0}|Phiên bản bộ chuyển đổi tham chiếu v{0}|Firmware de referencia del adaptador v{0}
+关于|About|정보|このアプリについて|Giới thiệu|Acerca de
+Windows 版 {0}|Windows version {0}|Windows 버전 {0}|Windows 版 {0}|Phiên bản Windows {0}|Versión de Windows {0}
+第三方组件与许可证|Third-party components and licenses|타사 구성 요소 및 라이선스|サードパーティ コンポーネントとライセンス|Thành phần và giấy phép bên thứ ba|Componentes y licencias de terceros
+完整许可证及版权声明见应用目录中的 THIRD-PARTY-NOTICES.md 和 Licenses 文件夹。|See THIRD-PARTY-NOTICES.md and the Licenses folder for full license and copyright notices.|전체 라이선스 및 저작권 고지는 앱 폴더의 THIRD-PARTY-NOTICES.md 및 Licenses를 참조하세요.|ライセンスと著作権表示の全文は、アプリ フォルダーの THIRD-PARTY-NOTICES.md と Licenses をご覧ください。|Xem THIRD-PARTY-NOTICES.md và thư mục Licenses để đọc thông báo đầy đủ.|Consulta THIRD-PARTY-NOTICES.md y la carpeta Licenses para ver los avisos completos.
+项目与来源|Project and sources|프로젝트 및 출처|プロジェクトと出典|Dự án và nguồn|Proyecto y fuentes
+模拟模式未启用|Emulation is off|에뮬레이션 꺼짐|エミュレーション無効|Đã tắt giả lập|Emulación desactivada
+启用 Nintendo Switch 布局|Use Nintendo Switch layout|Nintendo Switch 배열 사용|Nintendo Switch 配列を使用|Dùng bố cục Nintendo Switch|Usar la distribución de Nintendo Switch
+启用 Nintendo Switch 布局以交换在模拟 Xbox 360 手把下的 X 和 Y 与 A 和 B 按键位置。|Swap X with Y and A with B on the emulated Xbox 360 controller.|가상 Xbox 360 컨트롤러에서 X와 Y, A와 B의 위치를 바꿉니다.|仮想 Xbox 360 コントローラーの X と Y、A と B を入れ替えます。|Đổi vị trí X với Y và A với B trên tay cầm Xbox 360 giả lập.|Intercambia X con Y y A con B en el mando Xbox 360 emulado.
+触摸板速度|Touchpad speed|터치패드 속도|タッチパッド速度|Tốc độ bàn di chuột|Velocidad del panel táctil
+体感音乐|Music haptics|음악 햅틱|音楽ハプティクス|Phản hồi xúc giác theo nhạc|Respuesta háptica musical
+启用体感音乐|Enable music haptics|음악 햅틱 사용|音楽ハプティクスを有効にする|Bật phản hồi xúc giác theo nhạc|Activar respuesta háptica musical
+体感音乐强度|Music haptics intensity|음악 햅틱 강도|音楽ハプティクスの強さ|Cường độ phản hồi theo nhạc|Intensidad háptica musical
+体感音乐状态|Music haptics status|음악 햅틱 상태|音楽ハプティクスの状態|Trạng thái phản hồi theo nhạc|Estado de la respuesta háptica musical
+体感音乐未能启动或已中断|Music haptics could not start or were interrupted|음악 햅틱이 시작되지 않았거나 중단되었습니다|音楽ハプティクスを開始できないか、中断されました|Không thể bật hoặc đã ngắt phản hồi theo nhạc|La respuesta háptica musical no pudo iniciarse o se interrumpió
+DualSense 手柄固件|DualSense controller firmware|DualSense 컨트롤러 펌웨어|DualSense コントローラーのファームウェア|Vi chương trình tay cầm DualSense|Firmware del mando DualSense
+检查手柄固件|Check controller firmware|컨트롤러 펌웨어 확인|コントローラーの更新を確認|Kiểm tra vi chương trình|Comprobar firmware del mando
+请通过 USB 或 Windows 蓝牙直连手柄，再检查索尼固件。|Connect the controller directly via USB or Windows Bluetooth to check Sony firmware.|Sony 펌웨어 확인은 USB 또는 Windows Bluetooth로 직접 연결하세요.|ソニーのファームウェアを確認するには USB または Windows Bluetooth で直接接続してください。|Kết nối trực tiếp qua USB hoặc Bluetooth của Windows để kiểm tra vi chương trình Sony.|Conecta el mando directamente por USB o Bluetooth de Windows para comprobar el firmware de Sony.
+读取手柄版本并与索尼公开版本比较。更新请使用 PlayStation Accessories。|Compare the controller version with Sony’s public release. Update with PlayStation Accessories.|컨트롤러 버전을 Sony 공개 버전과 비교합니다. 업데이트에는 PlayStation Accessories를 사용하세요.|コントローラーのバージョンをソニーの公開バージョンと比較します。更新は PlayStation Accessories を使用してください。|So sánh phiên bản tay cầm với bản công khai của Sony. Dùng PlayStation Accessories để cập nhật.|Compara la versión con la publicada por Sony. Actualiza con PlayStation Accessories.
+正在检查手柄固件|Checking controller firmware|컨트롤러 펌웨어 확인 중|コントローラーのファームウェアを確認中|Đang kiểm tra vi chương trình|Comprobando firmware del mando
+无法识别此手柄的固件系列|Unknown controller firmware series|컨트롤러 펌웨어 계열을 확인할 수 없음|コントローラーのファームウェア系列を識別できません|Không nhận diện được dòng vi chương trình|Familia de firmware del mando desconocida
+无法读取手柄固件|Could not read controller firmware|컨트롤러 펌웨어를 읽을 수 없음|ファームウェアを読み取れません|Không đọc được vi chương trình|No se pudo leer el firmware del mando
+当前固件 {0}|Current firmware {0}|현재 펌웨어 {0}|現在のファームウェア {0}|Vi chương trình hiện tại {0}|Firmware actual {0}
+当前 {0} · 可更新至 {1}|Installed {0} · Update to {1}|설치됨 {0} · {1}(으)로 업데이트 가능|現在 {0} · {1} に更新可能|Đã cài {0} · Có thể cập nhật lên {1}|Instalado {0} · Actualización a {1}
+当前 {0} · 已是最新版本|Installed {0} · Up to date|설치됨 {0} · 최신 상태|現在 {0} · 最新バージョンです|Đã cài {0} · Đã cập nhật|Instalado {0} · Al día
+当前 {0} · 无法与公开版本确认|Installed {0} · Could not match a public version|설치됨 {0} · 공개 버전과 확인할 수 없음|現在 {0} · 公開バージョンと照合できません|Đã cài {0} · Không xác nhận được bản công khai|Instalado {0} · No se pudo confirmar una versión pública
+{0} · 无法查询索尼版本|{0} · Could not reach Sony’s version service|{0} · Sony 버전 조회 실패|{0} · ソニーのバージョン情報を取得できません|{0} · Không truy vấn được phiên bản Sony|{0} · No se pudo consultar la versión de Sony
+
+关闭窗口后继续运行 DualSense Assistant|Keep DualSense Assistant running after closing the window|창을 닫은 후에도 DualSense Assistant 실행 유지|ウィンドウを閉じた後も DualSense Assistant を実行する|Tiếp tục chạy DualSense Assistant sau khi đóng cửa sổ|Mantener DualSense Assistant en ejecución al cerrar la ventana
+关闭窗口时隐藏到系统托盘。你可以从托盘打开窗口或退出程序。|Hide to the system tray when closing the window. Use the tray to open the window or quit.|창을 닫으면 시스템 트레이로 숨깁니다. 트레이에서 창을 열거나 종료할 수 있습니다.|ウィンドウを閉じると通知領域に格納します。通知領域から開き直すか終了できます。|Ẩn vào khay hệ thống khi đóng cửa sổ. Dùng biểu tượng khay để mở lại hoặc thoát.|Al cerrar la ventana, la aplicación se oculta en el área de notificación. Puedes abrirla o salir desde allí.
+打开窗口|Open window|창 열기|ウィンドウを開く|Mở cửa sổ|Abrir ventana
+退出 DualSense Assistant|Quit DualSense Assistant|DualSense Assistant 종료|DualSense Assistant を終了|Thoát DualSense Assistant|Salir de DualSense Assistant
+DualSense Assistant 仍在运行|DualSense Assistant is still running|DualSense Assistant가 계속 실행 중입니다|DualSense Assistant は引き続き実行中です|DualSense Assistant vẫn đang chạy|DualSense Assistant sigue en ejecución
+点击系统托盘图标可重新打开窗口。|Click its system tray icon to reopen the window.|시스템 트레이 아이콘을 클릭하면 창이 다시 열립니다.|通知領域のアイコンをクリックするとウィンドウが開きます。|Nhấp vào biểu tượng trên khay hệ thống để mở lại cửa sổ.|Haz clic en su icono del área de notificación para volver a abrir la ventana.
+切换侧栏|Toggle sidebar|사이드바 전환|サイドバーを切り替える|Chuyển đổi thanh bên|Alternar barra lateral
+
+USB 直连|USB direct connection|USB 직접 연결|USB 直接接続|Kết nối trực tiếp USB|Conexión directa por USB
+Windows 蓝牙|Windows Bluetooth|Windows Bluetooth|Windows Bluetooth|Bluetooth của Windows|Bluetooth de Windows
+开源许可证|Open-source licenses|오픈 소스 라이선스|オープンソースライセンス|Giấy phép mã nguồn mở|Licencias de código abierto
+适用于 Windows 的 DualSense 控制器配置工具。|A Windows configuration tool for DualSense controllers.|Windows용 DualSense 컨트롤러 설정 도구입니다.|Windows 向けの DualSense コントローラー設定ツールです。|Công cụ cấu hình tay cầm DualSense dành cho Windows.|Herramienta de configuración de mandos DualSense para Windows.
+您的DualSense控制器|Your DualSense controller|내 DualSense 컨트롤러|お使いの DualSense コントローラー|Tay cầm DualSense của bạn|Tu mando DualSense
+搜索功能|Search features|기능 검색|機能を検索|Tìm tính năng|Buscar funciones
+请在 DS5 Dongle 附加功能页应用或写入闪存。|Apply or save to flash from a DS5 Dongle feature page.|DS5 Dongle 추가 기능 페이지에서 적용하거나 플래시에 저장하세요.|DS5 Dongle の追加機能ページで適用するか、フラッシュに書き込んでください。|Áp dụng hoặc lưu vào flash từ trang tính năng DS5 Dongle.|Aplica o guarda en flash desde una página de funciones de DS5 Dongle.
