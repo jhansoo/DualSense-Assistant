@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,13 +17,19 @@ namespace DS5Dongle.RuntimeSetup
         private const string AppName = "DualSense Assistant";
 
         [STAThread]
-        private static void Main()
+        private static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             string executable = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app", AppName + ".exe");
             try
             {
+                if (args.Length > 0 && args[0] == "--apply-update")
+                {
+                    ApplyUpdate(args);
+                    return;
+                }
+
                 if (!File.Exists(executable))
                     throw new FileNotFoundException(Local("找不到主程序。请保留精简版目录中的全部文件。", "The application is missing. Keep all the files in the slim release folder together."));
 
@@ -50,6 +57,52 @@ namespace DS5Dongle.RuntimeSetup
             }
         }
 
+        private static void ApplyUpdate(string[] args)
+        {
+            int processId;
+            if (args.Length != 5 || !int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out processId) ||
+                processId <= 0 || args[2] != Path.GetFileName(args[2]) ||
+                !args[2].StartsWith("DualSense.Assistant_", StringComparison.Ordinal) ||
+                !args[2].EndsWith("-Setup.exe", StringComparison.Ordinal) || args[3].Length != 64 ||
+                (args[4] != "/S" && args[4] != "interactive"))
+                throw new ArgumentException(Local("更新参数无效。", "Invalid update parameters."));
+
+            string folder = AppDomain.CurrentDomain.BaseDirectory;
+            string installer = Path.Combine(folder, args[2]);
+            Process parent = null;
+            try { parent = Process.GetProcessById(processId); }
+            catch (ArgumentException) { }
+            using (parent)
+            {
+                if (parent != null && !parent.WaitForExit(45000))
+                    throw new IOException(Local("软件尚未退出。请关闭后手动打开这个安装包：\n",
+                        "The app is still open. Close it and open this installer manually:\n") + installer);
+            }
+
+            Process setup;
+            using (var stream = new FileStream(installer, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var sha256 = SHA256.Create())
+            {
+                string digest = BitConverter.ToString(sha256.ComputeHash(stream)).Replace("-", "");
+                if (!string.Equals(digest, args[3], StringComparison.OrdinalIgnoreCase))
+                    throw new IOException(Local("安装包校验失败。请重新检查应用更新。", "Installer verification failed. Check for updates again."));
+                setup = Process.Start(new ProcessStartInfo(installer, args[4] == "/S" ? "/S" : "")
+                {
+                    UseShellExecute = true,
+                    WorkingDirectory = folder
+                });
+            }
+            if (setup == null)
+                throw new IOException(Local("无法打开安装包。", "Could not open the installer."));
+            using (setup)
+            {
+                setup.WaitForExit();
+                if (setup.ExitCode != 0 && args[4] == "/S")
+                    throw new IOException(Local("静默安装未完成。可手动打开这个安装包：\n",
+                        "Silent installation did not finish. You can open this installer manually:\n") + installer);
+            }
+        }
+
         private static bool InstallRuntimes()
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.SystemDefault;
@@ -63,12 +116,12 @@ namespace DS5Dongle.RuntimeSetup
                 http.MaxResponseContentBufferSize = 12L * 1024 * 1024;
                 window.Text = AppName;
                 window.AutoScaleMode = AutoScaleMode.Dpi;
-                window.ClientSize = new Size(408, 110);
+                window.ClientSize = new Size(408, 84);
                 window.StartPosition = FormStartPosition.CenterScreen;
                 window.FormBorderStyle = FormBorderStyle.FixedDialog;
                 window.MaximizeBox = window.MinimizeBox = false;
-                var label = new Label { Location = new Point(20, 20), Size = new Size(368, 42) };
-                var progress = new ProgressBar { Location = new Point(20, 73), Size = new Size(368, 12), Style = ProgressBarStyle.Marquee };
+                var label = new Label { Location = new Point(61, 18), Size = new Size(327, 48), TextAlign = ContentAlignment.MiddleLeft };
+                var progress = new RuntimeLoadingIndicator { Location = new Point(19, 27), Size = new Size(29, 29) };
                 window.Controls.Add(label);
                 window.Controls.Add(progress);
                 window.FormClosing += delegate(object sender, FormClosingEventArgs args)
@@ -80,6 +133,7 @@ namespace DS5Dongle.RuntimeSetup
                 };
                 window.Shown += async delegate
                 {
+                    progress.Start();
                     try
                     {
                         foreach (RuntimeRequirement item in RuntimeRequirements.Items)
