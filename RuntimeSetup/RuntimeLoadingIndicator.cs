@@ -16,7 +16,6 @@ namespace DS5Dongle.RuntimeSetup
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
             TabStop = false;
-            ForeColor = SystemColors.Highlight;
             timer.Tick += delegate { Invalidate(); };
         }
 
@@ -35,19 +34,20 @@ namespace DS5Dongle.RuntimeSetup
         {
             base.OnPaint(args);
             args.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            double angle = clock.Elapsed.TotalSeconds / LoadingDotPattern.CycleSeconds * 2 * Math.PI;
+            double radius, rotation;
+            OneUiProgressMotion.At(clock.Elapsed.TotalMilliseconds % OneUiProgressMotion.DurationMilliseconds, out radius, out rotation);
+            double angle = rotation * Math.PI / 180;
             double cosine = Math.Cos(angle);
             double sine = Math.Sin(angle);
-            double pulse = 1 - (1 - LoadingDotPattern.MinimumScale) * (1 - cosine) / 2;
-            double size = Math.Min(ClientSize.Width, ClientSize.Height) * pulse;
-            foreach (LoadingDotPattern.Dot dot in LoadingDotPattern.Dots)
+            double scale = Math.Min(ClientSize.Width, ClientSize.Height) / OneUiProgressMotion.Viewport;
+            float diameter = (float)(OneUiProgressMotion.Diameter * scale);
+            for (int dot = 0; dot < 4; dot++)
             {
-                double x = dot.X - .5;
-                double y = dot.Y - .5;
-                float diameter = (float)(dot.Diameter * size);
-                float left = ClientSize.Width / 2f + (float)((x * cosine - y * sine) * size) - diameter / 2;
-                float top = ClientSize.Height / 2f + (float)((x * sine + y * cosine) * size) - diameter / 2;
-                using (var brush = new SolidBrush(Color.FromArgb((int)Math.Round(255 * dot.Opacity), ForeColor)))
+                double x = dot == 1 ? radius : dot == 3 ? -radius : 0;
+                double y = dot == 0 ? -radius : dot == 2 ? radius : 0;
+                float left = ClientSize.Width / 2f + (float)((x * cosine - y * sine) * scale) - diameter / 2;
+                float top = ClientSize.Height / 2f + (float)((x * sine + y * cosine) * scale) - diameter / 2;
+                using (var brush = new SolidBrush(Color.FromArgb(dot == 1 ? OneUiProgressMotion.Green : OneUiProgressMotion.Blue)))
                     args.Graphics.FillEllipse(brush, left, top, diameter, diameter);
             }
         }
