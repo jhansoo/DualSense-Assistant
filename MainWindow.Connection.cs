@@ -21,7 +21,7 @@ public sealed partial class MainWindow
         {
             if (busy && message.Severity == InfoBarSeverity.Informational && message.Message.Length == 0)
             {
-                var loading = CreateLoadingIndicator(22);
+                var loading = CreateLoadingIndicator(24);
                 loading.IsActive = true;
                 var status = LoadingStatusRow(loading, Secondary(message.Title));
                 status.Padding = new Thickness(8);

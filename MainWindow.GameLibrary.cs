@@ -46,7 +46,7 @@ public sealed partial class MainWindow
         filters.Children.Add(gameRefresh);
         GameActions.Content = filters;
         gameStatus = Secondary("");
-        gameLoading = CreateLoadingIndicator(18);
+        gameLoading = CreateLoadingIndicator(24);
         PageContent.Children.Add(LoadingStatusRow(gameLoading, gameStatus));
         gameNotice = new InfoBar { IsClosable = true, IsOpen = false };
         PageContent.Children.Add(gameNotice);

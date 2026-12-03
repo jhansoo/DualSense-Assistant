@@ -57,7 +57,7 @@ internal sealed class ControllerInputMonitor : IDisposable
     public HidInterface Device { get; }
     public Task Completion { get; }
     public string? Failure => failure;
-    public event Action<ControllerFrame>? FrameReceived;
+    public event Action<ControllerInputMonitor, ControllerFrame>? FrameReceived;
 
     public ControllerInputMonitor(HidInterface device)
     {
@@ -94,7 +94,7 @@ internal sealed class ControllerInputMonitor : IDisposable
                 lastTimestamp = frame.HasMotion ? frame.SensorTimestamp : null;
                 Interlocked.Or(ref latchedButtons, frame.Buttons);
                 latest = frame;
-                FrameReceived?.Invoke(frame);
+                FrameReceived?.Invoke(this, frame);
             }
         }
         catch (Exception error) when (error is IOException or InvalidDataException or TimeoutException)

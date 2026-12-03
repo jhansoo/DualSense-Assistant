@@ -1,90 +1,146 @@
+using System.Diagnostics;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Animation;
-using Microsoft.UI.Xaml.Shapes;
+using Windows.Foundation;
+using Windows.UI;
+using Windows.UI.ViewManagement;
+using VectorPath = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace DS5Dongle.Settings;
 
-internal sealed class DotLoadingIndicator : Grid
+public sealed class DotLoadingIndicator : Grid
 {
-    private readonly Storyboard animation = new() { RepeatBehavior = RepeatBehavior.Forever };
-    private readonly Func<bool> animationsEnabled;
-    private bool active;
-    private bool loaded;
-    private bool running;
+    public static readonly DependencyProperty IsActiveProperty = DependencyProperty.Register(
+        nameof(IsActive), typeof(bool), typeof(DotLoadingIndicator),
+        new PropertyMetadata(false, (sender, args) =>
+        {
+            var indicator = (DotLoadingIndicator)sender;
+            indicator.Visibility = args.NewValue is true ? Visibility.Visible : Visibility.Collapsed;
+            indicator.UpdateAnimation();
+        }));
 
-    public DotLoadingIndicator(Brush color, double size, Func<bool> animationsEnabled)
+    private const double Center = OneUiProgressMotion.Viewport / 2;
+    private const double DotRadius = OneUiProgressMotion.Diameter / 2;
+    private static readonly Color Blue = FromArgb(OneUiProgressMotion.Blue);
+    private static readonly Color Green = FromArgb(OneUiProgressMotion.Green);
+
+    private readonly RotateTransform rotation = new() { CenterX = Center, CenterY = Center };
+    private readonly (VectorPath Shape, int X, int Y)[] dots;
+    private readonly DispatcherQueueTimer timer;
+    private readonly UISettings systemUi = new();
+    private bool loaded;
+    private long animationStartedAt;
+
+    public DotLoadingIndicator() : this(24) { }
+
+    public DotLoadingIndicator(double size)
     {
-        this.animationsEnabled = animationsEnabled;
         Width = Height = size;
         VerticalAlignment = VerticalAlignment.Center;
         Visibility = Visibility.Collapsed;
         IsHitTestVisible = false;
 
-        var transform = new CompositeTransform();
         var orbit = new Canvas
         {
-            Width = size, Height = size,
-            RenderTransform = transform, RenderTransformOrigin = new Windows.Foundation.Point(.5, .5)
+            Width = OneUiProgressMotion.Viewport,
+            Height = OneUiProgressMotion.Viewport,
+            RenderTransform = rotation,
         };
-        Children.Add(orbit);
-        foreach (var dot in LoadingDotPattern.Dots)
-            AddDot(dot.X, dot.Y, dot.Diameter, dot.Opacity);
+        dots =
+        [
+            (CreateDot(Blue), 0, -1),
+            (CreateDot(Green), 1, 0),
+            (CreateDot(Blue), 0, 1),
+            (CreateDot(Blue), -1, 0),
+        ];
+        foreach (var dot in dots)
+            orbit.Children.Add(dot.Shape);
+        Children.Add(new Viewbox { Stretch = Stretch.Uniform, Child = orbit });
 
-        AddAnimation(nameof(CompositeTransform.Rotation), 0, 360, LoadingDotPattern.CycleSeconds);
-        double halfCycle = LoadingDotPattern.CycleSeconds / 2;
-        AddAnimation(nameof(CompositeTransform.ScaleX), 1, LoadingDotPattern.MinimumScale, halfCycle, pulse: true);
-        AddAnimation(nameof(CompositeTransform.ScaleY), 1, LoadingDotPattern.MinimumScale, halfCycle, pulse: true);
-
-        Loaded += (_, _) => { loaded = true; UpdateAnimation(); };
-        Unloaded += (_, _) => { loaded = false; UpdateAnimation(); };
-
-        void AddDot(double x, double y, double diameter, double opacity)
+        DrawFrame(0);
+        timer = DispatcherQueue.CreateTimer();
+        timer.Interval = TimeSpan.FromMilliseconds(16);
+        timer.Tick += (_, _) => DrawFrame(
+            Stopwatch.GetElapsedTime(animationStartedAt).TotalMilliseconds % OneUiProgressMotion.DurationMilliseconds);
+        Loaded += (_, _) =>
         {
-            var dot = new Ellipse { Width = size * diameter, Height = size * diameter, Fill = color, Opacity = opacity };
-            Canvas.SetLeft(dot, size * x - dot.Width / 2);
-            Canvas.SetTop(dot, size * y - dot.Height / 2);
-            orbit.Children.Add(dot);
-        }
-
-        void AddAnimation(string property, double from, double to, double seconds, bool pulse = false)
+            loaded = true;
+            systemUi.AnimationsEnabledChanged += AnimationsEnabledChanged;
+            UpdateAnimation();
+        };
+        Unloaded += (_, _) =>
         {
-            var track = new DoubleAnimation
-            {
-                From = from, To = to, Duration = new Duration(TimeSpan.FromSeconds(seconds)), AutoReverse = pulse,
-                EnableDependentAnimation = true
-            };
-            if (pulse)
-                track.EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut };
-            Storyboard.SetTarget(track, transform);
-            Storyboard.SetTargetProperty(track, property);
-            animation.Children.Add(track);
-        }
+            systemUi.AnimationsEnabledChanged -= AnimationsEnabledChanged;
+            loaded = false;
+            UpdateAnimation();
+        };
     }
 
     public bool IsActive
     {
-        get => active;
-        set
-        {
-            if (active == value)
-                return;
-            active = value;
-            Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-            UpdateAnimation();
-        }
+        get => (bool)GetValue(IsActiveProperty);
+        set => SetValue(IsActiveProperty, value);
     }
+
+    private void AnimationsEnabledChanged(UISettings sender, UISettingsAnimationsEnabledChangedEventArgs args) =>
+        DispatcherQueue.TryEnqueue(UpdateAnimation);
 
     private void UpdateAnimation()
     {
-        bool shouldRun = active && loaded && animationsEnabled();
-        if (shouldRun == running)
-            return;
-        running = shouldRun;
-        if (running)
-            animation.Begin();
-        else
-            animation.Stop();
+        bool shouldAnimate = loaded && IsActive && systemUi.AnimationsEnabled;
+        if (shouldAnimate && !timer.IsRunning)
+        {
+            animationStartedAt = Stopwatch.GetTimestamp();
+            DrawFrame(0);
+            timer.Start();
+        }
+        else if (!shouldAnimate && timer.IsRunning)
+        {
+            timer.Stop();
+            DrawFrame(0);
+        }
     }
+
+    private void DrawFrame(double milliseconds)
+    {
+        OneUiProgressMotion.At(milliseconds, out double radius, out double degrees);
+        rotation.Angle = degrees;
+        foreach (var (shape, x, y) in dots)
+        {
+            Canvas.SetLeft(shape, Center - DotRadius + x * radius);
+            Canvas.SetTop(shape, Center - DotRadius + y * radius);
+        }
+    }
+
+    private static Color FromArgb(int color) =>
+        Color.FromArgb((byte)(color >> 24), (byte)(color >> 16), (byte)(color >> 8), (byte)color);
+
+    private static VectorPath CreateDot(Color color)
+    {
+        // The source draws a four-segment cubic oval at 4x scale.
+        var figure = new PathFigure
+        {
+            StartPoint = new Point(9, 0),
+            IsClosed = true,
+            Segments = new PathSegmentCollection
+            {
+                Curve(13.972, 0, 18, 4.028, 18, 9),
+                Curve(18, 13.972, 13.972, 18, 9, 18),
+                Curve(4.028, 18, 0, 13.972, 0, 9),
+                Curve(0, 4.028, 4.028, 0, 9, 0),
+            },
+        };
+        return new VectorPath
+        {
+            Width = OneUiProgressMotion.Diameter,
+            Height = OneUiProgressMotion.Diameter,
+            Data = new PathGeometry { Figures = new PathFigureCollection { figure } },
+            Fill = new SolidColorBrush(color),
+        };
+    }
+
+    private static BezierSegment Curve(double x1, double y1, double x2, double y2, double x3, double y3) =>
+        new() { Point1 = new Point(x1, y1), Point2 = new Point(x2, y2), Point3 = new Point(x3, y3) };
 }

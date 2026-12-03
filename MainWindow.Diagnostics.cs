@@ -45,7 +45,7 @@ public sealed partial class MainWindow
     {
         if (session is not ControllerSession current || windowClosed ||
             (!IsControllerInputReading &&
-                !(preferences.MouseEnabled && current.HasExtendedInput) && !WantsVirtualInput))
+                !(preferences.MouseEnabled && current.HasExtendedInput) && !WantsVirtualInput && !preferences.PsCaptureEnabled))
         {
             StopInputMonitor();
             return;
@@ -53,8 +53,10 @@ public sealed partial class MainWindow
         if (inputMonitor?.Device != current.Device)
         {
             StopInputMonitor();
-            inputMonitor = new ControllerInputMonitor(current.Device);
-            inputMonitor.FrameReceived += ForwardVirtualFrame;
+            var monitor = new ControllerInputMonitor(current.Device);
+            Volatile.Write(ref inputMonitor, monitor);
+            RefreshPsCapture();
+            monitor.FrameReceived += OnControllerFrame;
         }
         debugTimer.Start();
     }
@@ -62,12 +64,12 @@ public sealed partial class MainWindow
     private void StopInputMonitor()
     {
         debugTimer.Stop();
-        if (inputMonitor is not null)
+        Volatile.Write(ref psCapture, null);
+        if (Interlocked.Exchange(ref inputMonitor, null) is ControllerInputMonitor monitor)
         {
-            inputMonitor.FrameReceived -= ForwardVirtualFrame;
-            inputMonitor.Dispose();
+            monitor.FrameReceived -= OnControllerFrame;
+            monitor.Dispose();
         }
-        inputMonitor = null;
     }
 
     private void StopDiagnostics()

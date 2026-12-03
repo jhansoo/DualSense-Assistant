@@ -22,7 +22,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <DefaultLanguage>zh-CN</DefaultLanguage>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <Product>DualSense Assistant</Product>
     <Description>DualSense Assistant</Description>
     <Copyright>Upstream firmware copyright (c) 2026 awalol</Copyright>
@@ -52,7 +52,7 @@
     </GetAssemblyIdentity>
     <ItemGroup>
       <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\RuntimeSetup\*.cs" />
-      <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\LoadingDotPattern.cs" />
+      <RuntimeSetupSource Include="$(MSBuildProjectDirectory)\OneUiProgressMotion.cs" />
       <RuntimeSetupAttribute Include="System.Reflection.AssemblyTitleAttribute">
         <_Parameter1>$(AssemblyName)</_Parameter1>
       </RuntimeSetupAttribute>

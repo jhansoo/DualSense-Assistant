@@ -29,6 +29,8 @@ internal sealed class AppPreferences
     public bool DualShockEnabled { get; set; }
     public bool XboxVibration { get; set; } = true;
     public bool GameBarEnabled { get; set; }
+    public bool PsCaptureEnabled { get; set; }
+    public CaptureProvider PsCaptureProvider { get; set; } = CaptureProvider.XboxGameBar;
     public bool KeepTriggerPlaying { get; set; }
     public bool AudioVibrationEnabled { get; set; }
     public int AudioVibrationStrength { get; set; } = 50;
@@ -52,6 +54,8 @@ internal sealed class AppPreferences
             };
             settings.Theme = Math.Clamp(settings.Theme, 0, 2);
             settings.MouseSensitivity = Math.Clamp(settings.MouseSensitivity, 10, 100);
+            if (!Enum.IsDefined(settings.PsCaptureProvider))
+                settings.PsCaptureProvider = CaptureProvider.XboxGameBar;
             settings.AudioVibrationStrength = Math.Clamp(settings.AudioVibrationStrength, 1, 100);
             return settings;
         }

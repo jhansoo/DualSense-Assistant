@@ -1,5 +1,7 @@
 # 来源与第三方组件
 
+- **OneUI SESL 四点加载动画**移植自 OneUIProject 的 SESL 进度指示器资源，用于主界面和运行库安装窗口。版权、Apache-2.0 许可和上游说明见 `Licenses/OneUI-PROGRESS-NOTICE.txt`。[上游资源](https://github.com/OneUIProject/oneui-core/tree/8c7734aeb9c89cdd74f814e96952709515370142/appcompat/src/main/res)
+
 
 - 蓝色 DualSense Assistant 图标由用户提供。`Assets/App.ico` 和 `Assets/AppIcon.png` 为同一图标的 Windows 适配资源。
 - **DS5Dongle 固件**，版权所有 © 2026 awalol。MIT 许可及版权声明的原文保留在 `Licenses/DS5Dongle-LICENSE.txt`。Windows 应用实现了该固件公开的 USB HID 配置协议，电量字段和光条报文参照上游定义。[固件参考源代码](https://github.com/awalol/DS5Dongle/tree/f00b2f738548f6a48a894282eca1c9588cd43907)

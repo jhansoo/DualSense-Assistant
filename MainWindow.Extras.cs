@@ -61,8 +61,8 @@ public sealed partial class MainWindow
         ApplyBackdrop();
         SetAccentResources();
         ApplyAccent();
-        OperationLoading.Content = CreateLoadingIndicator(17);
-        pageOperationLoading = CreateLoadingIndicator(20);
+        OperationLoading.Content = CreateLoadingIndicator(16);
+        pageOperationLoading = CreateLoadingIndicator(24);
         pageOperationText = Secondary("");
         PageOperationStatus.Content = LoadingStatusRow(pageOperationLoading, pageOperationText);
         windowsColors.ColorValuesChanged += OnSystemColorsChanged;
@@ -105,8 +105,7 @@ public sealed partial class MainWindow
         await OfferUpstreamUpdateAsync();
     }
 
-    private DotLoadingIndicator CreateLoadingIndicator(double size) =>
-        new(accent, size, () => windowsColors.AnimationsEnabled);
+    private static DotLoadingIndicator CreateLoadingIndicator(double size) => new(size);
 
     private static Grid LoadingStatusRow(DotLoadingIndicator loading, TextBlock label)
     {
@@ -135,7 +134,7 @@ public sealed partial class MainWindow
             args.Cancel = true;
             return;
         }
-        if (lightWasChanged || lightWork is not null || previewWork is not null || audioVibrationWork is not null)
+        if (lightWasChanged || lightWork is not null || previewWork is not null || audioVibrationWork is not null || psCaptureWork is not null)
         {
             args.Cancel = true;
             _ = ExitApplicationAsync();
@@ -150,6 +149,8 @@ public sealed partial class MainWindow
         await Task.Yield();
         try
         {
+            if (psCaptureWork is Task capture)
+                await capture;
             batteryTimer.Stop();
             lightTimer.Stop();
             StopDiagnostics();

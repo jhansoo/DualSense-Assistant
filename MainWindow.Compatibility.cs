@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
@@ -56,6 +55,7 @@ public sealed partial class MainWindow
                 SyncInputMonitor();
             }, icon: new Image { Width = 24, Height = 18, VerticalAlignment = VerticalAlignment.Center,
                 Source = new SvgImageSource(new Uri("ms-appx:///Assets/PlayStation.svg")) });
+        RenderPsCaptureSettings();
     }
 
     private void StartVirtualController()
@@ -90,8 +90,29 @@ public sealed partial class MainWindow
         virtualState.Text = T(virtualError ?? (virtualController?.IsDualShock == true ? "DualShock 4 控制器已连接" : virtualController is not null ? "Xbox 360 控制器已连接" : "模拟模式未启用"));
     }
 
-    private void ForwardVirtualFrame(ControllerFrame frame) => Volatile.Read(ref virtualController)?.Submit(
-        Volatile.Read(ref windowActive) && (IsControllerInputReading) ? null : frame);
+    private void OnControllerFrame(ControllerInputMonitor monitor, ControllerFrame frame)
+    {
+        var capture = Volatile.Read(ref psCapture);
+        if (Volatile.Read(ref inputMonitor) != monitor)
+            return;
+
+        bool reading = Volatile.Read(ref windowActive) && IsControllerInputReading;
+        if (capture is not null)
+        {
+            if (reading)
+                capture.Reset();
+            else if (capture.Read(frame) is CaptureAction action)
+            {
+                long capturedAt = frame.ReceivedAt;
+                DispatcherQueue.TryEnqueue(() => RunPsCapture(monitor, capture, action, capturedAt));
+            }
+
+            // Keep the physical PS press out of both virtual controller modes.
+            if ((frame.Buttons & Shortcut.PsMask) != 0)
+                frame = frame with { Buttons = frame.Buttons & ~Shortcut.PsMask };
+        }
+        Volatile.Read(ref virtualController)?.Submit(reading ? null : frame);
+    }
 
     private async void PollVirtualRumble(bool hasInput)
     {
@@ -129,15 +150,14 @@ public sealed partial class MainWindow
 
     private void ReadGameBarInput(ControllerFrame? frame, int presses)
     {
-        if (!preferences.GameBarEnabled || frame is null)
+        if (!preferences.GameBarEnabled || preferences.PsCaptureEnabled || frame is null)
         {
             lastGameBarButtons = null;
             return;
         }
-        const int psButton = 1 << 20;
         int previous = lastGameBarButtons ?? frame.Buttons;
         lastGameBarButtons = frame.Buttons;
-        if ((virtualController is null || virtualController.IsDualShock || !windowsOpensGameBarFromGuide) && ((frame.Buttons | presses) & ~previous & psButton) != 0)
+        if ((virtualController is null || virtualController.IsDualShock || !windowsOpensGameBarFromGuide) && ((frame.Buttons | presses) & ~previous & Shortcut.PsMask) != 0)
             OpenGameBar();
     }
 
@@ -145,7 +165,7 @@ public sealed partial class MainWindow
     {
         if (virtualController is not VirtualControllerBridge target)
             return;
-        target.MapGuide = preferences.GameBarEnabled;
+        target.MapGuide = preferences.GameBarEnabled && !preferences.PsCaptureEnabled;
         windowsOpensGameBarFromGuide = false;
         try
         {
@@ -155,50 +175,5 @@ public sealed partial class MainWindow
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
     }
 
-    private static void OpenGameBar()
-    {
-        const ushort leftWindows = 0x5B;
-        const ushort g = 0x47;
-        var keys = new[]
-        {
-            new KeySimInput(leftWindows, false), new KeySimInput(g, false),
-            new KeySimInput(g, true), new KeySimInput(leftWindows, true)
-        };
-        uint sent = SendInput((uint)keys.Length, keys, Marshal.SizeOf<KeySimInput>());
-        if (sent is > 0 and < 4)
-            SendInput(2, [keys[2], keys[3]], Marshal.SizeOf<KeySimInput>());
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct KeySimInput(ushort key, bool released)
-    {
-        private uint type = 1;
-        private KeyUnion data = new() { Key = new KeyInput { Code = key, Flags = released ? 2u : 0u } };
-    }
-
-    [StructLayout(LayoutKind.Explicit)]
-    private struct KeyUnion
-    {
-        [FieldOffset(0)] public KeyInput Key;
-        [FieldOffset(0)] private MouseInput mouseLayout;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct KeyInput
-    {
-        public ushort Code, Scan;
-        public uint Flags, Time;
-        public nuint ExtraInfo;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct MouseInput
-    {
-        public int X, Y;
-        public uint Data, Flags, Time;
-        public nuint ExtraInfo;
-    }
-
-    [DllImport("user32.dll")]
-    private static extern uint SendInput(uint count, [In] KeySimInput[] inputs, int size);
+    private static void OpenGameBar() => KeyboardShortcut.Send(KeyboardShortcut.Key.LeftWindows, KeyboardShortcut.Key.G);
 }

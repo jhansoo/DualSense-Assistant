@@ -13,7 +13,9 @@ public sealed partial class MainWindow
     private void RenderMouseSettings()
     {
         bool supported = session?.HasExtendedInput == true;
-        AppToggle("启用鼠标模拟", "开启总开关后，按一下 PS 键打开或关闭鼠标模拟。", "\uE962", preferences.MouseEnabled, enabled =>
+        string description = preferences.PsCaptureEnabled ? "PS 键当前用于捕获。关闭 PS 键捕获后可用它切换鼠标模拟。" :
+            "开启总开关后，按一下 PS 键打开或关闭鼠标模拟。";
+        AppToggle("启用鼠标模拟", description, "\uE962", preferences.MouseEnabled, enabled =>
         {
             preferences.MouseEnabled = enabled;
             StopMouseSimulation();
@@ -42,7 +44,7 @@ public sealed partial class MainWindow
     private void ReadMouseInput(ControllerFrame? frame, int presses)
     {
         bool wasActive = touchpadMouse.Active;
-        touchpadMouse.Read(frame, presses, preferences.MouseSensitivity / 100.0);
+        touchpadMouse.Read(frame, presses, preferences.MouseSensitivity / 100.0, !preferences.PsCaptureEnabled);
         if (wasActive != touchpadMouse.Active)
             UpdateMouseState();
     }
@@ -58,7 +60,8 @@ public sealed partial class MainWindow
         if (page == "mouse" && mouseState is not null && mouseStateCard is not null)
         {
             bool enabled = preferences.MouseEnabled && session?.HasExtendedInput == true;
-            mouseState.Text = T(!enabled ? "N/A" : touchpadMouse.Active ? "鼠标模拟已开启" : "按 PS 键开启");
+            mouseState.Text = T(!enabled ? "N/A" : touchpadMouse.Active ? "鼠标模拟已开启" :
+                preferences.PsCaptureEnabled ? "PS 键捕获已开启" : "按 PS 键开启");
             mouseState.IsTextSelectionEnabled = enabled;
             mouseStateCard.SetState(enabled);
         }

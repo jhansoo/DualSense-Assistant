@@ -18,7 +18,7 @@ public sealed partial class MainWindow
         ("debug", "调试", "test diagnostics 陀螺仪 gyro 触摸 touch 按键 input", ["实时输入", "震动与自适应扳机"]),
         ("mouse", "触摸板", "mouse cursor 鼠标 游标", ["启用鼠标模拟", "触摸板速度"]),
         ("audio-vibration", "体感音乐", "music audio haptics 音频转震动", ["启用体感音乐", "体感音乐强度"]),
-        ("compatibility", "兼容性", "ViGEm Xbox 360 DualShock 4 DS4 emulation", ["模拟模式", "转发虚拟手柄震动", "启用 Nintendo Switch 布局", "PS 键打开 Xbox Game Bar"]),
+        ("compatibility", "兼容性", "ViGEm Xbox 360 DualShock 4 DS4 emulation NVIDIA 截图 截屏 录屏 screenshot record", ["模拟模式", "转发虚拟手柄震动", "启用 Nintendo Switch 布局", "PS 键打开 Xbox Game Bar", "启用 PS 键捕获", "捕获工具"]),
         ("audio", "反馈与音频", "haptics audio 扬声器 麦克风 蓝牙音频", ["手柄反馈", "触觉反馈增益", "音频路由与增益"]),
         ("performance", "性能与电源", "polling power 轮询 休眠 唤醒", ["USB 兼容性", "电源与指示灯"]),
         ("remap", "按键映射", "remap mapping 交换按键 ○ ×", []),

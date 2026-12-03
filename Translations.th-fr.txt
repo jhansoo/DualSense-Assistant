@@ -590,3 +590,14 @@ Windows 蓝牙|Bluetooth ของ Windows|Bluetooth Windows
 手柄断开连接时提醒。|แจ้งเตือนเมื่อคอนโทรลเลอร์หลุดการเชื่อมต่อ|Affiche une alerte quand la manette se déconnecte.
 在显示提醒时播放 Windows 通知声。|เล่นเสียงแจ้งเตือนของ Windows เมื่อแสดงการแจ้งเตือน|Joue le son de notification de Windows lors de l’affichage des alertes.
 无法发送 Windows 通知。请检查系统通知设置，并以普通权限运行。|ส่งการแจ้งเตือน Windows ไม่ได้ ตรวจสอบการตั้งค่าการแจ้งเตือนระบบและเรียกใช้แอปโดยไม่ใช้สิทธิ์ผู้ดูแลระบบ|Impossible d’envoyer une notification Windows. Vérifiez les paramètres de notification du système et exécutez l’application sans droits administrateur.
+
+截屏与录屏|จับภาพและบันทึกหน้าจอ|Captures d’écran et enregistrement
+启用 PS 键捕获|จับภาพด้วยปุ่ม PS|Capturer avec le bouton PS
+短按后松开截屏，长按约 0.6 秒开始或停止录屏。开启时，捕获优先于其他应用内 PS 键功能。|กดแล้วปล่อยเพื่อจับภาพหน้าจอ กดค้างประมาณ 0.6 วินาทีเพื่อเริ่มหรือหยุดบันทึก การจับภาพจะมีลำดับความสำคัญเหนือการทำงานอื่นของปุ่ม PS ในแอปนี้|Appuyez puis relâchez pour prendre une capture. Maintenez le bouton environ 0,6 seconde pour lancer ou arrêter l’enregistrement. La capture est prioritaire sur les autres actions du bouton PS dans cette application.
+捕获工具|เครื่องมือจับภาพ|Outil de capture
+请先启用所选工具，并保留默认捕获快捷键。|เปิดเครื่องมือที่เลือกและใช้ปุ่มลัดจับภาพตามค่าเริ่มต้น|Activez l’outil sélectionné et conservez ses raccourcis de capture par défaut.
+PS 键当前用于捕获。关闭 PS 键捕获后可用它切换鼠标模拟。|ปุ่ม PS ใช้สำหรับจับภาพอยู่ ปิดการจับภาพด้วยปุ่ม PS เพื่อใช้ปุ่มนี้สลับการจำลองเมาส์|Le bouton PS est affecté à la capture. Désactivez la capture avec le bouton PS pour l’utiliser pour basculer l’émulation de la souris.
+PS 键捕获已开启|เปิดการจับภาพด้วยปุ่ม PS แล้ว|Capture avec le bouton PS activée
+
+无法发送捕获快捷键|ส่งปุ่มลัดจับภาพไม่ได้|Impossible d’envoyer le raccourci de capture
+如果游戏以管理员身份运行，Windows 可能会阻止来自本应用的快捷键。|หากเกมทำงานในฐานะผู้ดูแลระบบ Windows อาจบล็อกปุ่มลัดจากแอปนี้|Si le jeu s’exécute en tant qu’administrateur, Windows peut bloquer les raccourcis envoyés par cette application.

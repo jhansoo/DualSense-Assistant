@@ -13,6 +13,7 @@ internal readonly record struct Shortcut(byte First, byte Second, ShortcutAction
     public const int ButtonCount = 27;
     public const int CrossButton = 9;
     public const int CircleButton = 10;
+    public const int PsMask = 1 << 20;
     public const byte Disabled = 0xFF;
     private const byte Tap = 0xFD;
     private const byte DoubleTap = 0xFE;

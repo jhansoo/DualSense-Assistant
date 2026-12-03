@@ -4,7 +4,6 @@ namespace DS5Dongle.Settings;
 
 internal sealed class TouchpadMouse
 {
-    private const int Ps = 1 << 20;
     private const int Pad = 1 << 21;
     private const uint Move = 0x0001;
     private const uint LeftDown = 0x0002;
@@ -17,7 +16,7 @@ internal sealed class TouchpadMouse
 
     public bool Active { get; private set; }
 
-    public void Read(ControllerFrame? frame, int presses, double sensitivity)
+    public void Read(ControllerFrame? frame, int presses, double sensitivity, bool allowPsToggle)
     {
         if (frame is null)
         {
@@ -33,7 +32,7 @@ internal sealed class TouchpadMouse
 
         int rising = (frame.Buttons | presses) & ~previousButtons;
         previousButtons = frame.Buttons;
-        if ((rising & Ps) != 0)
+        if (allowPsToggle && (rising & Shortcut.PsMask) != 0)
         {
             Active = !Active;
             ReleasePointer();
