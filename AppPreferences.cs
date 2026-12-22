@@ -20,6 +20,7 @@ internal sealed class AppPreferences
     public int Theme { get; set; }
     public string? Accent { get; set; }
     public bool Acrylic { get; set; }
+    public bool ControllerNavigation { get; set; } = true;
     public bool KeepRunningAfterClose { get; set; }
     public bool AutoUpdate { get; set; } = true;
     public bool AutoDownloadAppUpdates { get; set; } = true;

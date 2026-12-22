@@ -5,8 +5,8 @@ internal enum CaptureAction { Screenshot, ToggleRecording }
 
 internal sealed class PsCaptureGesture(CaptureProvider provider)
 {
-    private const int HoldMilliseconds = 600;
-    private const int InputTimeoutMilliseconds = 1500;
+    private const int RecordingMinMs = 600;
+    private const int RecordingMaxMs = 3000;
     private bool armed;
     private long? pressedAt;
     private long? lastReportAt;
@@ -17,30 +17,29 @@ internal sealed class PsCaptureGesture(CaptureProvider provider)
     public CaptureAction? Read(ControllerFrame frame)
     {
         long now = frame.ReceivedAt;
-        if (lastReportAt is long previous && now - previous > InputTimeoutMilliseconds)
+        if (lastReportAt is long previous && now - previous > RecordingMaxMs)
             Reset();
         lastReportAt = now;
 
-        if ((frame.Buttons & Shortcut.PsMask) == 0)
+        if ((frame.Buttons & Shortcut.PsMask) != 0)
         {
-            long? start = pressedAt;
-            pressedAt = null;
-            armed = true;
-            if (start is long down)
-                return now - down < HoldMilliseconds ? CaptureAction.Screenshot : CaptureAction.ToggleRecording;
+            if (armed)
+                pressedAt ??= now;
             return null;
         }
 
-        if (!armed)
-            return null;
-        pressedAt ??= now;
-        if (now - pressedAt.Value < HoldMilliseconds)
+        // Decide only on release. Longer holds are reserved for controller power-off.
+        armed = true;
+        if (pressedAt is not long down)
             return null;
 
-        // Fire once per hold. Releasing after a recording gesture must not take a screenshot.
         pressedAt = null;
-        armed = false;
-        return CaptureAction.ToggleRecording;
+        return (now - down) switch
+        {
+            < RecordingMinMs => CaptureAction.Screenshot,
+            <= RecordingMaxMs => CaptureAction.ToggleRecording,
+            _ => null
+        };
     }
 
     public void Reset()

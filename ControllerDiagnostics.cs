@@ -81,6 +81,7 @@ internal sealed class ControllerInputMonitor : IDisposable
             using var hid = new WindowsHid(Device, readOnly: true);
             var bytes = new byte[Device.InputLength];
             uint? lastTimestamp = null;
+            int lastButtons = -1;
             while (!stopping)
             {
                 int size;
@@ -89,8 +90,9 @@ internal sealed class ControllerInputMonitor : IDisposable
                 if (ControllerFrame.Parse(bytes.AsSpan(0, size), Device.IsBluetooth) is not ControllerFrame frame)
                     continue;
                 // The dongle may repeat its last Bluetooth packet at the USB polling interval.
-                if (frame.HasMotion && frame.SensorTimestamp == lastTimestamp)
+                if (frame.HasMotion && frame.SensorTimestamp == lastTimestamp && frame.Buttons == lastButtons)
                     continue;
+                lastButtons = frame.Buttons;
                 lastTimestamp = frame.HasMotion ? frame.SensorTimestamp : null;
                 Interlocked.Or(ref latchedButtons, frame.Buttons);
                 latest = frame;
@@ -105,7 +107,7 @@ internal sealed class ControllerInputMonitor : IDisposable
     }
 }
 
-internal enum PreviewKind { Rumble, Resistance, TriggerVibration, Detent }
+internal enum PreviewKind { Rumble, Resistance, TriggerVibration, Detent, DualSenseAudio }
 internal enum TriggerSide { Both, Left, Right }
 
 internal readonly record struct HapticPreview(PreviewKind Kind, TriggerSide Side, int LeftMotor, int RightMotor,
@@ -113,6 +115,12 @@ internal readonly record struct HapticPreview(PreviewKind Kind, TriggerSide Side
 {
     public void FillOutput(Span<byte> report, bool playing)
     {
+        if (Kind == PreviewKind.DualSenseAudio)
+        {
+            // Select audio haptics for the sample, then reset compatible vibration to zero.
+            report[1] = playing ? (byte)0x02 : (byte)0x03;
+            return;
+        }
         if (Kind == PreviewKind.Rumble)
         {
             report[1] = 0x03; // Select compatible vibration and enable the two motors.

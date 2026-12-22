@@ -80,7 +80,12 @@ internal static partial class GameCatalog
                         !Path.GetFileName(file).Equals("Battle.net Launcher.exe", StringComparison.OrdinalIgnoreCase)).ToArray();
                     if (launchers.Length != 1)
                         return;
-                    games.TryAdd($"bnet:{id}", new(name, "Battle.net", launchers[0]));
+                    bool overwatch = Path.GetFileName(launchers[0]).StartsWith("Overwatch", StringComparison.OrdinalIgnoreCase)
+                        || name.Contains("守望先锋") || name.Contains("鬥陣特攻") || name.Contains("Overwatch", StringComparison.OrdinalIgnoreCase);
+                    // The Battle.net launcher supplies no portrait. Only reuse the Steam artwork, never its launch target.
+                    games.TryAdd($"bnet:{id}", new(name, "Battle.net", launchers[0],
+                        overwatch ? "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2357570/library_600x900.jpg" : null,
+                        CoverAppId: overwatch ? 2357570u : null));
                 });
             }
         }

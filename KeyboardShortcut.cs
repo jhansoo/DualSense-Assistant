@@ -28,27 +28,50 @@ internal static class KeyboardShortcut
 
     internal static async Task<bool> SendCaptureAsync(params Key[] chord)
     {
+        nint target = GetForegroundWindow();
+        // Shift/Ctrl held for sprint or crouch can turn Alt+F9 into an unrelated shortcut.
+        // Wait briefly, but never release keys held by the player or follow focus into another app.
+        long deadline = Environment.TickCount64 + 450;
+        while (KeyDown(0x10) || KeyDown(0x11) || KeyDown(0x12) || KeyDown(0x5B) || KeyDown(0x5C))
+        {
+            if (Environment.TickCount64 >= deadline) return false;
+            await Task.Delay(15).ConfigureAwait(false);
+        }
+        if (target == 0 || GetForegroundWindow() != target) return false;
         var inputs = CreateInputs(chord);
-        int pressed = SendInputs(inputs[..chord.Length]);
-        if (pressed == 0)
-            return false;
-
-        var releases = inputs[^pressed..];
+        int modifiers = chord.Length - 1;
+        int pressed = SendInputs(inputs[..modifiers]);
+        if (pressed == 0) return false;
         int released;
         try
         {
-            // Keep a real key-down interval for overlays that sample keyboard state once per frame.
-            if (pressed == chord.Length)
-                await Task.Delay(75).ConfigureAwait(false);
+            if (pressed == modifiers)
+            {
+                // Some overlays poll modifier state on the frame before the action key.
+                await Task.Delay(40).ConfigureAwait(false);
+                if (GetForegroundWindow() == target)
+                    pressed += SendInputs([inputs[modifiers]]);
+                if (pressed == chord.Length)
+                    await Task.Delay(105).ConfigureAwait(false);
+            }
         }
         finally
         {
+            var releases = inputs[^pressed..];
             released = SendInputs(releases);
             if (released < releases.Length)
                 released += SendInputs(releases[released..]);
         }
         return pressed == chord.Length && released == pressed;
     }
+
+    private static bool KeyDown(int key) => GetAsyncKeyState(key) < 0;
+
+    [DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int key);
+
+    [DllImport("user32.dll")]
+    private static extern nint GetForegroundWindow();
 
     private static Input[] CreateInputs(Key[] chord)
     {

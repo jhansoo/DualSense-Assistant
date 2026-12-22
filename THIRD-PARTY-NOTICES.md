@@ -21,5 +21,6 @@
 - **Microsoft Windows SDK .NET 绑定 / C#/WinRT**。Windows SDK .NET 绑定用于从 C# 调用 Windows Runtime API。C#/WinRT 项目使用 MIT 许可。[C#/WinRT 源代码](https://github.com/microsoft/CsWinRT) · [Windows SDK 绑定包](https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.22621.57)
 - **ViGEmBus** 是可选的第三方驱动，由用户单独安装，使用 BSD 3-Clause 许可。[项目与许可证](https://github.com/nefarius/ViGEmBus)
 - **FH-DualSense-Enhanced** 是游戏库推荐的独立项目。[项目主页](https://github.com/piereacy/FH-DualSense-Enhanced)
+- **Gamepadly SDK**。调试页的 DualSense 震动试播使用 [Gamepadly 触觉预设](https://github.com/gamepadly/gamepadly-sdk/blob/63313208ed42780124124aa80c3a34909735f1df/src/haptics/presets.ts) 的频率和时长参数，由本应用生成双声道波形。© 2026 Gamepadly，MIT 许可见 `Licenses/Gamepadly-MIT.txt`。
 - **游戏封面**来自 Steam 下载缓存、Valve 的图片服务器或本机 Xbox / Microsoft Store 游戏资源，名称、图像与商标归各自权利人所有。[Steamworks 封面文档](https://partner.steamgames.com/doc/store/assets)
 - **独立安装程序生成器**使用 Windows Forms、.NET 和 NSIS 3.11。生成器目录附带 .NET 与 Windows Forms 许可和 NSIS 原始 `COPYING` 文件。[Windows Forms 源代码](https://github.com/dotnet/winforms) · [NSIS 源代码与文档](https://nsis.sourceforge.io/)

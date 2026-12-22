@@ -36,11 +36,8 @@ public sealed partial class MainWindow : Window
     {
         L10n.Select(preferences.Language);
         InitializeComponent();
-        Root.PreviewKeyDown += (_, args) =>
-        {
-            if (args.Key is >= Windows.System.VirtualKey.GamepadA and <= Windows.System.VirtualKey.GamepadRightThumbstickRight)
-                args.Handled = true;
-        };
+        TrackPadInputSource(Root, true);
+        PadFooter.SizeChanged += (_, _) => RefreshPadHints();
         string icon = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "App.ico");
         if (File.Exists(icon))
             AppWindow.SetIcon(icon);
@@ -96,6 +93,7 @@ public sealed partial class MainWindow : Window
         bool standalone = !connected && (showDongleTutorial || showGameLibraryStandalone || showSettingsStandalone);
         NavigationShell.Visibility = VisibilityFor(connected || standalone);
         SideRail.Visibility = VisibilityFor(connected);
+        PreparePadPage();
         DeviceOverview.Visibility = VisibilityFor(connected && page == "device");
         ConnectionGate.Visibility = VisibilityFor(!connected && !standalone);
         TitleLanguageButton.Visibility = ConnectionGate.Visibility;
@@ -202,7 +200,7 @@ public sealed partial class MainWindow : Window
             return;
         RenderDeviceOverview(currentSession);
         PageContent.Children.Add(Card("网页配置工具", "使用 Chrome、Edge 或其他 Chromium 浏览器打开上游网页驱动。", "\uE774",
-            Button("打开网页", (_, _) => OpenWebConfiguration()), "网页版通过 WebHID 访问设备，需要支持 WebHID 的 Chromium 浏览器和安全的 HTTPS 页面。"));
+            Button("打开网页", (_, _) => OpenWebConfiguration())));
         if (currentSession.Kind == ConnectionKind.Bluetooth)
         {
             var audioUnavailable = Card("USB 音频和 HD 触觉反馈", null, "\uE767", Readout("N/A"));
@@ -503,7 +501,7 @@ public sealed partial class MainWindow : Window
         var labels = new StackPanel { Spacing = 3, VerticalAlignment = VerticalAlignment.Center };
         var heading = new TextBlock { Text = T(title), VerticalAlignment = VerticalAlignment.Center,
             TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
-        if (help is null)
+        if (string.IsNullOrWhiteSpace(help) || (description is not null && T(help).Trim() == T(description).Trim()))
             labels.Children.Add(heading);
         else
         {
@@ -640,6 +638,7 @@ public sealed partial class MainWindow : Window
         if (accent)
             button.Style = ResourceStyle("GalaxyPrimary");
         button.Click += onClick;
+        padActions.Add(button, onClick);
         return button;
     }
 

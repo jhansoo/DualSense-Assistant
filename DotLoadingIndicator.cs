@@ -26,7 +26,6 @@ public sealed class DotLoadingIndicator : Grid
     private static readonly Color Blue = FromArgb(OneUiProgressMotion.Blue);
     private static readonly Color Green = FromArgb(OneUiProgressMotion.Green);
 
-    private readonly RotateTransform rotation = new() { CenterX = Center, CenterY = Center };
     private readonly (VectorPath Shape, int X, int Y)[] dots;
     private readonly DispatcherQueueTimer timer;
     private readonly UISettings systemUi = new();
@@ -46,7 +45,6 @@ public sealed class DotLoadingIndicator : Grid
         {
             Width = OneUiProgressMotion.Viewport,
             Height = OneUiProgressMotion.Viewport,
-            RenderTransform = rotation,
         };
         dots =
         [
@@ -61,6 +59,7 @@ public sealed class DotLoadingIndicator : Grid
 
         DrawFrame(0);
         timer = DispatcherQueue.CreateTimer();
+        timer.IsRepeating = true;
         timer.Interval = TimeSpan.FromMilliseconds(16);
         timer.Tick += (_, _) => DrawFrame(
             Stopwatch.GetElapsedTime(animationStartedAt).TotalMilliseconds % OneUiProgressMotion.DurationMilliseconds);
@@ -74,7 +73,8 @@ public sealed class DotLoadingIndicator : Grid
         {
             systemUi.AnimationsEnabledChanged -= AnimationsEnabledChanged;
             loaded = false;
-            UpdateAnimation();
+            timer.Stop();
+            DrawFrame(0);
         };
     }
 
@@ -89,7 +89,7 @@ public sealed class DotLoadingIndicator : Grid
 
     private void UpdateAnimation()
     {
-        bool shouldAnimate = loaded && IsActive && systemUi.AnimationsEnabled;
+        bool shouldAnimate = (loaded || IsLoaded) && IsActive && systemUi.AnimationsEnabled;
         if (shouldAnimate && !timer.IsRunning)
         {
             animationStartedAt = Stopwatch.GetTimestamp();
@@ -106,11 +106,12 @@ public sealed class DotLoadingIndicator : Grid
     private void DrawFrame(double milliseconds)
     {
         OneUiProgressMotion.At(milliseconds, out double radius, out double degrees);
-        rotation.Angle = degrees;
+        // Compute the orbit directly, including when a compact Viewbox is remeasured.
+        var (sin, cos) = Math.SinCos(degrees * Math.PI / 180);
         foreach (var (shape, x, y) in dots)
         {
-            Canvas.SetLeft(shape, Center - DotRadius + x * radius);
-            Canvas.SetTop(shape, Center - DotRadius + y * radius);
+            Canvas.SetLeft(shape, Center - DotRadius + (x * cos - y * sin) * radius);
+            Canvas.SetTop(shape, Center - DotRadius + (x * sin + y * cos) * radius);
         }
     }
 

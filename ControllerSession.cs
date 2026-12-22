@@ -125,8 +125,9 @@ internal sealed class ControllerSession(HidInterface device, DongleSession? dong
         preview.FillOutput(startReport, playing: true);
         preview.FillOutput(stopReport, playing: false);
         using var hid = OpenOutput(verify: true);
-        bool sustained = preview.Kind != PreviewKind.Rumble;
-        if (stop.IsCancellationRequested || sustained && !keepPlaying && GetForegroundWindow() != ownerWindow)
+        bool audioDemo = preview.Kind == PreviewKind.DualSenseAudio;
+        bool sustained = !audioDemo && preview.Kind != PreviewKind.Rumble;
+        if (stop.IsCancellationRequested || (audioDemo || sustained && !keepPlaying) && GetForegroundWindow() != ownerWindow)
             return;
         try
         {
@@ -137,7 +138,9 @@ internal sealed class ControllerSession(HidInterface device, DongleSession? dong
                 SendCompatibleVibration(default);
                 WriteOutput(hid, startReport);
             }
-            if (sustained && keepPlaying)
+            if (audioDemo)
+                await HapticAudio.PlayDemoAsync(this, stop).ConfigureAwait(false);
+            else if (sustained && keepPlaying)
                 await Task.Delay(Timeout.InfiniteTimeSpan, stop).ConfigureAwait(false);
             else if (sustained)
             {

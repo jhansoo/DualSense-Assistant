@@ -5,8 +5,8 @@
     xmlns:local="using:DS5Dongle.Settings"
     Title="DualSense Assistant">
 
-    <Grid x:Name="Root" RowDefinitions="36,*">
-        <Border x:Name="ShellBackdrop" Grid.RowSpan="2" Background="{ThemeResource GalaxyCanvas}" />
+    <Grid x:Name="Root" RowDefinitions="36,*,Auto">
+        <Border x:Name="ShellBackdrop" Grid.RowSpan="3" Background="{ThemeResource GalaxyCanvas}" />
         <Grid x:Name="Chrome" Padding="14,0,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                 <Image Source="ms-appx:///Assets/AppIcon.png" Width="20" Height="20" />
@@ -92,7 +92,7 @@
                 </Grid>
             </Border>
 
-            <Grid Grid.Column="1" RowDefinitions="Auto,*">
+            <Grid x:Name="WorkspacePanel" Grid.Column="1" RowDefinitions="Auto,*">
                 <Border Padding="{StaticResource GalaxyHeaderPadding}" SizeChanged="OnWorkspaceHeaderSizeChanged">
                     <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                         <Grid.RowDefinitions>
@@ -180,6 +180,39 @@
                 </ScrollViewer>
             </Grid>
         </Grid>
-        <Border x:Name="DialogDimmer" Grid.RowSpan="2" Background="{ThemeResource GalaxyDialogScrim}" Visibility="Collapsed" />
+        <Border x:Name="PadFooter" Grid.Row="2" Visibility="Collapsed" BorderThickness="0,1,0,0"
+                BorderBrush="{ThemeResource GalaxyLine}" Padding="14,9,24,10" Background="{ThemeResource GalaxyCanvas}">
+            <Border.Resources>
+                <!-- Monochrome DualSense prompts, using the face-button proportions in Assets/dualsense.svg. -->
+                <DataTemplate x:Key="PadSquare">
+                    <Grid Width="22" Height="22">
+                        <Ellipse Fill="{ThemeResource GalaxyInk}" />
+                        <Rectangle Width="10" Height="10" StrokeThickness="1.8" Stroke="{ThemeResource GalaxyCanvas}" />
+                    </Grid>
+                </DataTemplate>
+                <DataTemplate x:Key="PadCircle">
+                    <Grid Width="22" Height="22">
+                        <Ellipse Fill="{ThemeResource GalaxyInk}" />
+                        <Ellipse Width="12.5" Height="12.5" StrokeThickness="1.8" Stroke="{ThemeResource GalaxyCanvas}" />
+                    </Grid>
+                </DataTemplate>
+                <DataTemplate x:Key="PadCross">
+                    <Grid Width="22" Height="22">
+                        <Ellipse Fill="{ThemeResource GalaxyInk}" />
+                        <Line X1="6" Y1="6" X2="16" Y2="16" StrokeThickness="2" Stroke="{ThemeResource GalaxyCanvas}" />
+                        <Line X1="16" Y1="6" X2="6" Y2="16" StrokeThickness="2" Stroke="{ThemeResource GalaxyCanvas}" />
+                    </Grid>
+                </DataTemplate>
+                <DataTemplate x:Key="PadTouch">
+                    <Canvas Width="32" Height="22">
+                        <Path Fill="{ThemeResource GalaxyInk}" Data="M 3,3 Q 16,1 29,3 Q 32,3.4 31,7 L 29,17 Q 28.5,20 25,20 L 7,20 Q 3.5,20 3,17 L 1,7 Q 0,3.4 3,3 Z" />
+                        <Path Stroke="{ThemeResource GalaxyCanvas}" StrokeThickness="1.5" StrokeDashArray="1,1.7"
+                              Data="M 5,7 H 27 M 7,11 H 26 M 5,15 H 27" />
+                    </Canvas>
+                </DataTemplate>
+            </Border.Resources>
+            <StackPanel x:Name="PadHints" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="21" />
+        </Border>
+        <Border x:Name="DialogDimmer" Grid.RowSpan="3" Background="{ThemeResource GalaxyDialogScrim}" Visibility="Collapsed" />
     </Grid>
 </Window>

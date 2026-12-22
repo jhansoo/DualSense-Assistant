@@ -10,18 +10,18 @@ internal sealed class HapticAudio : IDisposable
     private static readonly PropertyKey ContainerKey = new(new Guid("8C7ED206-3F8A-4827-B3AB-AE9E1FAEFC6C"), 2);
     private readonly MMDevice endpoint;
     private readonly WasapiOut output;
-    public HapticAudioBuffer Buffer { get; }
+    public HapticAudioBuffer? Buffer { get; }
     public volatile bool Failed;
 
-    private HapticAudio(MMDevice endpoint, WaveFormat format, AudioSamples input, ControllerSession controller)
+    private HapticAudio(MMDevice endpoint, IWaveProvider source)
     {
         this.endpoint = endpoint;
-        Buffer = new HapticAudioBuffer(input, format, () => controller.AudioHapticsReady);
+        Buffer = source as HapticAudioBuffer;
         output = new WasapiOut(endpoint, AudioClientShareMode.Shared, true, 12);
         try
         {
             output.PlaybackStopped += (_, args) => Failed = args.Exception is not null;
-            output.Init(Buffer);
+            output.Init(source);
             output.Play();
         }
         catch
@@ -31,7 +31,36 @@ internal sealed class HapticAudio : IDisposable
         }
     }
 
-    public static HapticAudio? TryOpen(MMDeviceEnumerator devices, string captureId, AudioSamples input, ControllerSession controller)
+    public static HapticAudio? TryOpen(MMDeviceEnumerator devices, string captureId, AudioSamples input, ControllerSession controller) =>
+        OpenMatchingDevice(devices, captureId, controller,
+            mix => new HapticAudioBuffer(input, mix, () => controller.AudioHapticsReady));
+
+    public static async Task PlayDemoAsync(ControllerSession controller, CancellationToken stop)
+    {
+        const string unavailable = "找不到此手柄的四声道输出。请通过 USB 连接，并在 Windows 声音设置中启用手柄扬声器。";
+        try
+        {
+            using var devices = new MMDeviceEnumerator();
+            HapticDemo? demo = null;
+            using var output = OpenMatchingDevice(devices, null, controller, mix => demo = new HapticDemo(mix))
+                ?? throw new IOException(L10n.Text(unavailable));
+            long deadline = Environment.TickCount64 + 4200;
+            while (!demo!.Finished)
+            {
+                if (output.Failed || Environment.TickCount64 > deadline)
+                    throw new IOException(L10n.Text("系统音频输出已中断。"));
+                await Task.Delay(20, stop).ConfigureAwait(false);
+            }
+            await Task.Delay(45, stop).ConfigureAwait(false);
+        }
+        catch (Exception error) when (error is COMException or ArgumentException or InvalidOperationException or NotSupportedException)
+        {
+            throw new IOException(L10n.Text(unavailable), error);
+        }
+    }
+
+    private static HapticAudio? OpenMatchingDevice(MMDeviceEnumerator devices, string? captureId,
+        ControllerSession controller, Func<WaveFormat, IWaveProvider> createSource)
     {
         if (controller.Kind == ConnectionKind.Bluetooth)
             return null;
@@ -51,7 +80,7 @@ internal sealed class HapticAudio : IDisposable
                 WaveFormat mix = client.MixFormat;
                 if (mix.Channels != 4)
                     continue;
-                var result = new HapticAudio(candidate, mix, input, controller);
+                var result = new HapticAudio(candidate, createSource(mix));
                 owned = true;
                 return result;
             }

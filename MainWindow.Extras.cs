@@ -33,7 +33,7 @@ public sealed partial class MainWindow
     private long lastFreshReading;
     private bool? wasPowered;
     private bool lowAlertShown;
-    private bool waitingToClose;
+    private volatile bool waitingToClose;
     private bool readyToClose;
     private bool windowActive;
     private bool checkedOnLaunch;
@@ -75,9 +75,12 @@ public sealed partial class MainWindow
         Activated += async (_, args) =>
         {
             windowActive = args.WindowActivationState != WindowActivationState.Deactivated;
+            ResetPadInput();
+            if (session is not null && !windowClosed && !waitingToClose)
+                SyncInputMonitor();
             if (!windowActive)
             {
-                if (previewUsesTrigger && !preferences.KeepTriggerPlaying)
+                if (previewIsAudio || previewUsesTrigger && !preferences.KeepTriggerPlaying)
                     previewCancellation?.Cancel();
                 return;
             }
@@ -94,6 +97,8 @@ public sealed partial class MainWindow
             catch (OperationCanceledException) { }
         };
         AppWindow.Closing += OnWindowClosing;
+        if (preferences.KeepRunningAfterClose)
+            SetTrayResidence(true);
         if (preferences.Battery.WindowsNotifications)
             GetBatteryNotification().EnableWindowsNotifications();
     }
@@ -134,6 +139,8 @@ public sealed partial class MainWindow
             args.Cancel = true;
             return;
         }
+        lock (captureGate)
+            Volatile.Write(ref psCapture, null);
         if (lightWasChanged || lightWork is not null || previewWork is not null || audioVibrationWork is not null || psCaptureWork is not null)
         {
             args.Cancel = true;
@@ -149,8 +156,9 @@ public sealed partial class MainWindow
         await Task.Yield();
         try
         {
-            if (psCaptureWork is Task capture)
-                await capture;
+            Task? capture;
+            lock (captureGate) capture = psCaptureWork;
+            if (capture is not null) await capture;
             batteryTimer.Stop();
             lightTimer.Stop();
             StopDiagnostics();
@@ -230,6 +238,11 @@ public sealed partial class MainWindow
             return;
         preferences.Language = L10n.Codes[index];
         L10n.Select(preferences.Language);
+        if (preferences.KeepRunningAfterClose && AppWindow.IsVisible)
+        {
+            ClearTrayIcon();
+            SetTrayResidence(true);
+        }
         Notice.IsOpen = false;
         batteryNotification?.HidePopup();
         LocalizeShell();
@@ -267,8 +280,15 @@ public sealed partial class MainWindow
             ApplyBackdrop();
         });
 
-        AppToggle("关闭窗口后继续运行 DualSense Assistant", "关闭窗口时隐藏到系统托盘。你可以从托盘打开窗口或退出程序。", "\uE7F4",
-            preferences.KeepRunningAfterClose, value => preferences.KeepRunningAfterClose = value);
+        AppToggle("托盘驻留", "关闭窗口时隐藏到系统托盘。你可以从托盘打开窗口或退出程序。", "\uE7F4",
+            preferences.KeepRunningAfterClose, SetTrayResidence);
+        AppToggle("手柄导航", "窗口在前台时，用方向键或左摇杆移动焦点，按 □ 切换侧栏和内容。", "\uE7FC",
+            preferences.ControllerNavigation, enabled =>
+            {
+                preferences.ControllerNavigation = enabled;
+                RefreshPadHints();
+                SyncInputMonitor();
+            });
 
         Section("DS5 Dongle");
         bool available = session?.Dongle is not null;
@@ -472,22 +492,29 @@ public sealed partial class MainWindow
 
     private async Task CheckUpdatesAsync(bool manual)
     {
+        if (manual) manualDongleResult = true;
         if (checking || windowClosed || !(manual || preferences.AutoUpdate))
             return;
         checking = true;
         updateError = null;
+        latestRelease = null;
+        var visibleTime = UpdateIndicatorInterval(manual);
         UpdateReleaseText();
         try { latestRelease = await Upstream.LatestAsync(closing.Token); }
         catch (OperationCanceledException) when (windowClosed) { }
-        catch (Exception error) when (error is HttpRequestException or IOException or InvalidDataException or JsonException or OperationCanceledException)
+        catch (Exception error) when (error is HttpRequestException or IOException or InvalidDataException or JsonException or InvalidOperationException or OperationCanceledException)
         {
             updateError = "暂时无法连接 GitHub 或读取发行版本。";
         }
-        finally { checking = false; }
+        finally
+        {
+            await visibleTime;
+            checking = false;
+        }
         if (!windowClosed)
         {
             UpdateReleaseText();
-            await OfferUpstreamUpdateAsync(manual);
+            await OfferUpstreamUpdateAsync();
         }
     }
 
@@ -507,24 +534,34 @@ public sealed partial class MainWindow
             releaseLoading.IsActive = checking;
     }
 
-    private async Task OfferUpstreamUpdateAsync(bool manual = false)
+    private async Task OfferUpstreamUpdateAsync()
     {
         UpdateReleaseText();
-        if (windowClosed || busy || dialogOpen || Root.XamlRoot is null || latestRelease is not UpstreamRelease release ||
-            release.Version <= InstalledBaseline || updateError is not null ||
-            (!manual && (!preferences.AutoUpdate || !windowActive || release.Tag == preferences.NotifiedRelease)))
+        if (checking || (!manualDongleResult && latestRelease is null))
             return;
+        if (!await WaitForUpdateDialogAsync() || checking)
+            return;
+        bool manual = manualDongleResult;
+        var release = latestRelease;
+        bool newer = release is not null && release.Version > InstalledBaseline && updateError is null;
+        if (!manual && (!preferences.AutoUpdate || !windowActive || !newer || release!.Tag == preferences.NotifiedRelease))
+            return;
+        manualDongleResult = false;
+        var message = new StackPanel { Spacing = 8 };
+        message.Children.Add(Secondary(ReleaseStatus()));
+        if (newer)
+            message.Children.Add(Secondary("DS5Dongle 有更新的版本，可以使用最新的原生 DS5Dongle"));
         var popup = new ContentDialog
         {
             XamlRoot = Root.XamlRoot, RequestedTheme = Root.RequestedTheme,
-            Title = T("DS5Dongle 更新"), Content = Secondary("DS5Dongle 有更新的版本，可以使用最新的原生 DS5Dongle"),
-            PrimaryButtonText = T("查看 GitHub 发布"), CloseButtonText = T("关闭"), DefaultButton = ContentDialogButton.Close
+            Title = T("DS5 Dongle 更新"), Content = message,
+            PrimaryButtonText = newer ? T("查看 GitHub 发布") : "", CloseButtonText = T("关闭"), DefaultButton = ContentDialogButton.Close
         };
         dialogOpen = true;
         try
         {
             var result = await ShowGalaxyDialogAsync(popup);
-            if (windowClosed)
+            if (windowClosed || !newer || release is null)
                 return;
             preferences.NotifiedRelease = release.Tag;
             SavePreferences();
@@ -533,7 +570,7 @@ public sealed partial class MainWindow
         }
         catch (Win32Exception)
         {
-            Notify("无法打开 GitHub", release.Url, InfoBarSeverity.Warning);
+            Notify("无法打开 GitHub", release?.Url ?? Upstream.Repository, InfoBarSeverity.Warning);
         }
         finally { dialogOpen = false; }
     }

@@ -103,8 +103,7 @@ public sealed partial class MainWindow
                 capture.Reset();
             else if (capture.Read(frame) is CaptureAction action)
             {
-                long capturedAt = frame.ReceivedAt;
-                DispatcherQueue.TryEnqueue(() => RunPsCapture(monitor, capture, action, capturedAt));
+                RunPsCapture(monitor, capture, action, frame.ReceivedAt);
             }
 
             // Keep the physical PS press out of both virtual controller modes.

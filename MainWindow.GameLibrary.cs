@@ -116,6 +116,12 @@ public sealed partial class MainWindow
         gameCards.Items.Clear();
         foreach (InstalledGame game in matches)
             gameCards.Items.Add(GameCard(game));
+        if (usingPad && !padInMenu && page == "games")
+        {
+            if (padOption is not GridViewItem) padOptionIndex = -1;
+            padOption = null;
+            QueuePadOptions();
+        }
     }
 
     private GridViewItem GameCard(InstalledGame game)
@@ -133,7 +139,7 @@ public sealed partial class MainWindow
             var image = new Image { Stretch = Stretch.UniformToFill };
             image.ImageOpened += (_, _) => coverLoading.IsActive = false;
             bool triedFallback = false;
-            bool lookedUpStore = false;
+            bool lookedUpStore = false, triedLauncher = false;
             image.ImageFailed += async (_, _) =>
             {
                 if (!triedFallback && Uri.TryCreate(game.FallbackArtwork, UriKind.Absolute, out Uri? fallback))
@@ -142,9 +148,7 @@ public sealed partial class MainWindow
                     image.Source = new BitmapImage(fallback) { DecodePixelHeight = 480 };
                     return;
                 }
-                const string steamTarget = "steam://rungameid/";
-                if (!lookedUpStore && game.Target.StartsWith(steamTarget, StringComparison.Ordinal) &&
-                    uint.TryParse(game.Target.AsSpan(steamTarget.Length), out uint appId))
+                if (!lookedUpStore && game.CoverAppId is uint appId)
                 {
                     lookedUpStore = true;
                     if (!gameCoverLookups.TryGetValue(appId, out Task<Uri?>? requested))
@@ -152,6 +156,15 @@ public sealed partial class MainWindow
                     if (await requested is Uri matched && !windowClosed && GameLibraryVisible && image.IsLoaded)
                     {
                         image.Source = new BitmapImage(matched) { DecodePixelHeight = 480 };
+                        return;
+                    }
+                }
+                if (game.Platform == "Battle.net" && !triedLauncher)
+                {
+                    triedLauncher = true;
+                    if (await TryLauncherIconAsync(game.Target, image))
+                    {
+                        coverLoading.IsActive = false;
                         return;
                     }
                 }
@@ -188,6 +201,32 @@ public sealed partial class MainWindow
         ToolTipService.SetToolTip(item, game.Name);
         AutomationProperties.SetName(item, F("启动 {0}", game.Name));
         return item;
+    }
+
+    private static async Task<bool> TryLauncherIconAsync(string path, Image image)
+    {
+        try
+        {
+            var bytes = await Task.Run(() =>
+            {
+                using var icon = System.Drawing.Icon.ExtractAssociatedIcon(path);
+                if (icon is null) return null;
+                using var bitmap = icon.ToBitmap();
+                using var stream = new MemoryStream();
+                bitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                return stream.ToArray();
+            });
+            if (bytes is null || !image.IsLoaded) return false;
+            using var input = new MemoryStream(bytes).AsRandomAccessStream();
+            var source = new BitmapImage();
+            await source.SetSourceAsync(input);
+            image.Stretch = Stretch.Uniform;
+            image.Margin = new Thickness(26);
+            image.Source = source;
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException or
+            System.Runtime.InteropServices.ExternalException or InvalidOperationException) { return false; }
     }
 
     private void LaunchGame(InstalledGame game)

@@ -237,8 +237,19 @@ public sealed partial class MainWindow
             message.FontSize = 14;
         }
         DialogDimmer.Visibility = Visibility.Visible;
+        ResetPadInput();
+        padDialog = dialog;
+        TrackPadInputSource(dialog, true);
+        RefreshPadHints();
         try { return await dialog.ShowAsync(); }
-        finally { DialogDimmer.Visibility = Visibility.Collapsed; }
+        finally
+        {
+            TrackPadInputSource(dialog, false);
+            padDialog = null;
+            ResetPadInput();
+            RefreshPadHints();
+            DialogDimmer.Visibility = Visibility.Collapsed;
+        }
     }
 
     private static void GroupSettingRows(Panel host)

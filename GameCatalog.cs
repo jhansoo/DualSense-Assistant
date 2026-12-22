@@ -12,7 +12,7 @@ using Windows.Management.Deployment;
 namespace DS5Dongle.Settings;
 
 internal sealed record InstalledGame(string Name, string Platform, string Target, string? Artwork = null, string[]? Arguments = null,
-    string? FallbackArtwork = null)
+    string? FallbackArtwork = null, uint? CoverAppId = null)
 {
     public bool SupportsForzaHorizonEnhanced
     {
@@ -114,7 +114,7 @@ internal static partial class GameCatalog
                     return;
                 string cdn = $"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{appId}";
                 games.TryAdd($"steam:{appId}", new(name, "Steam", $"steam://rungameid/{appId}",
-                    SteamCover(artDirectory, appId) ?? $"{cdn}/library_600x900.jpg", FallbackArtwork: $"{cdn}/header.jpg"));
+                    SteamCover(artDirectory, appId) ?? $"{cdn}/library_600x900.jpg", FallbackArtwork: $"{cdn}/header.jpg", CoverAppId: appId));
             });
         }
     }

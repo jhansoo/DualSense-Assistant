@@ -14,6 +14,8 @@ public sealed partial class MainWindow
     private CancellationTokenSource? previewCancellation;
     private Task? previewWork;
     private bool previewUsesTrigger;
+    private bool previewIsAudio, previewNeedsUsb;
+    private int failedReadAttempts;
     private Button? playPreviewButton;
     private Button? stopPreviewButton;
     private ContentControl? previewParameters;
@@ -30,7 +32,9 @@ public sealed partial class MainWindow
         debugView = new ControllerDebugView(current?.Device.Model == "DualSense Edge", accent, current is not null);
         debugView.RetryRequested += () =>
         {
+            failedReadAttempts = 0;
             StopInputMonitor();
+            StartVirtualController();
             SyncInputMonitor();
         };
         PageContent.Children.Add(debugView);
@@ -43,8 +47,9 @@ public sealed partial class MainWindow
 
     private void SyncInputMonitor()
     {
-        if (session is not ControllerSession current || windowClosed ||
-            (!IsControllerInputReading &&
+        bool navigation = windowActive && preferences.ControllerNavigation;
+        if (session is not ControllerSession current || windowClosed || waitingToClose ||
+            (!navigation && !IsControllerInputReading &&
                 !(preferences.MouseEnabled && current.HasExtendedInput) && !WantsVirtualInput && !preferences.PsCaptureEnabled))
         {
             StopInputMonitor();
@@ -64,6 +69,7 @@ public sealed partial class MainWindow
     private void StopInputMonitor()
     {
         debugTimer.Stop();
+        ResetPadInput();
         Volatile.Write(ref psCapture, null);
         if (Interlocked.Exchange(ref inputMonitor, null) is ControllerInputMonitor monitor)
         {
@@ -86,12 +92,21 @@ public sealed partial class MainWindow
         {
             debugTimer.Stop();
             StopMouseSimulation();
-            StopVirtualController();
+            if (monitor.Failure is not null && !(windowActive && IsControllerInputReading) && !waitingToClose)
+            {
+                // Keep the same virtual device connected while the physical HID handle recovers.
+                virtualController?.Submit(null);
+                PollVirtualRumble(false);
+                _ = RecoverInputAsync(monitor);
+            }
+            else StopVirtualController();
             debugView?.ShowReadError(monitor.Failure);
             return;
         }
         var (frame, presses) = monitor.ReadLatest();
+        if (frame is not null) failedReadAttempts = 0;
         debugView?.Update(frame, presses);
+        ReadPadNavigation(frame, presses);
         bool reading = windowActive && IsControllerInputReading;
         if (!reading)
         {
@@ -104,10 +119,21 @@ public sealed partial class MainWindow
         PollVirtualRumble(frame is not null);
     }
 
+    private async Task RecoverInputAsync(ControllerInputMonitor failed)
+    {
+        // Back off while a game temporarily holds an exclusive handle to the controller.
+        int delay = Math.Min(15000, 600 << Math.Min(failedReadAttempts++, 5));
+        try { await Task.Delay(delay, closing.Token); }
+        catch (OperationCanceledException) { return; }
+        if (inputMonitor != failed || session is null || windowClosed || waitingToClose) return;
+        StopInputMonitor();
+        SyncInputMonitor();
+    }
+
     private void RenderPreviewControls()
     {
         bool supported = session?.HasOutput == true;
-        var effectChoices = Indexed(["手柄震动", "扳机阻力", "扳机震动", "扳机段落感"]);
+        var effectChoices = Indexed(["手柄震动", "扳机阻力", "扳机震动", "扳机段落感", "DualSense 震动"]);
         var kind = Choice("效果模式", effectChoices, 0);
         kind.IsEnabled = supported;
         var side = Choice("扳机选择", Indexed(["双侧 L2 + R2", "左侧 L2", "右侧 R2"]), (int)TriggerSide.Both);
@@ -120,7 +146,12 @@ public sealed partial class MainWindow
         var duration = PreviewSlider("试播时长（秒）", 0.2, 8, 1.0, .2);
 
         var parameters = new StackPanel { Spacing = 8 };
-        parameters.Children.Add(Card("效果模式", null, "\uE7FC", kind));
+        var modeRow = Card("效果模式", null, "\uE7FC", kind);
+        featureAnchors.TryAdd("DualSense 震动", modeRow);
+        parameters.Children.Add(modeRow);
+        var demoHint = Secondary("");
+        demoHint.TextWrapping = TextWrapping.Wrap;
+        parameters.Children.Add(demoHint);
         var motors = new StackPanel { Spacing = 8 };
         motors.Children.Add(Card("左侧马达（%）", "低频震动强度。", "\uE7FC", SliderReadout(left, "{0:0}%")));
         motors.Children.Add(Card("右侧马达（%）", "高频震动强度。", "\uE7FC", SliderReadout(right, "{0:0}%")));
@@ -143,9 +174,14 @@ public sealed partial class MainWindow
         PreviewKind mode = PreviewKind.Rumble;
         void UpdateMode()
         {
+            bool needsUsb = mode == PreviewKind.DualSenseAudio && session?.Kind == ConnectionKind.Bluetooth;
+            demoHint.Text = T(needsUsb ? UsbOrDongleOnly : "通过 USB 或支持四声道输出的 DS5 Dongle 体验左右交替的轻触、回弹与重击。");
+            previewNeedsUsb = needsUsb;
+            UpdatePreviewControls();
             motors.Visibility = VisibilityFor(mode == PreviewKind.Rumble);
             durationRow.Visibility = motors.Visibility;
-            triggers.Visibility = VisibilityFor(mode != PreviewKind.Rumble);
+            demoHint.Visibility = VisibilityFor(mode == PreviewKind.DualSenseAudio);
+            triggers.Visibility = VisibilityFor(mode is not (PreviewKind.Rumble or PreviewKind.DualSenseAudio));
             bool detent = mode == PreviewKind.Detent;
             start.Maximum = detent ? 7 : 9;
             start.Minimum = detent ? 2 : 0;
@@ -155,7 +191,7 @@ public sealed partial class MainWindow
             endRow.Visibility = VisibilityFor(detent);
             frequencyRow.Visibility = VisibilityFor(mode == PreviewKind.TriggerVibration);
             if (stopPreviewButton is not null)
-                stopPreviewButton.Content = T(mode == PreviewKind.Rumble ? "停止效果" : "暂停");
+                stopPreviewButton.Content = T(mode is PreviewKind.Rumble or PreviewKind.DualSenseAudio ? "停止效果" : "暂停");
         }
         start.ValueChanged += (_, _) =>
         {
@@ -219,7 +255,8 @@ public sealed partial class MainWindow
             return;
         using var cancellation = new CancellationTokenSource();
         previewCancellation = cancellation;
-        previewUsesTrigger = effect.Kind != PreviewKind.Rumble;
+        previewIsAudio = effect.Kind == PreviewKind.DualSenseAudio;
+        previewUsesTrigger = !previewIsAudio && effect.Kind != PreviewKind.Rumble;
         bool keepPlaying = preferences.KeepTriggerPlaying;
         if (previewUsesTrigger && !keepPlaying && !windowActive)
             cancellation.Cancel();
@@ -260,6 +297,7 @@ public sealed partial class MainWindow
             previewWork = null;
             previewCancellation = null;
             previewUsesTrigger = false;
+            previewIsAudio = false;
             if (!windowClosed && page == "debug")
                 UpdatePreviewControls();
         }
@@ -278,7 +316,7 @@ public sealed partial class MainWindow
     {
         bool playing = previewWork is not null;
         if (playPreviewButton is not null)
-            playPreviewButton.IsEnabled = !playing && session?.HasOutput == true;
+            playPreviewButton.IsEnabled = !playing && !previewNeedsUsb && session?.HasOutput == true;
         if (stopPreviewButton is not null)
             stopPreviewButton.IsEnabled = playing;
         if (previewParameters is not null)

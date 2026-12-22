@@ -22,7 +22,7 @@ public sealed partial class MainWindow
             BinaryPrimitives.WriteSingleLittleEndian(config.AsSpan(1), (float)args.NewValue);
             UpdateActions();
         };
-        PageContent.Children.Add(Card("触觉反馈增益", "调节 HD 震动强度。", "\uE7FC", slider, "触觉增益默认为 1.0 倍。"));
+        PageContent.Children.Add(Card("触觉反馈增益", "调节 HD 震动强度，默认值为 1.0 倍。", "\uE7FC", slider));
         NumberSetting(config, 18, "自适应扳机力度减弱", "0 为自动。数值越大，扳机阻力越低。", "\uE945", 0, 10);
 
         Section("音频路由与增益", "设置手柄的音频输入、输出、扬声器增益和蓝牙音频缓冲。扬声器与耳机的音量可在 Windows 声音设置中调节。");
@@ -102,7 +102,7 @@ public sealed partial class MainWindow
             afterChange?.Invoke();
             UpdateActions();
         };
-        PageContent.Children.Add(Card(title, help, glyph, SliderReadout(box), FieldHelp(offset, config, help)));
+        PageContent.Children.Add(Card(title, help, glyph, SliderReadout(box), FieldHelp(offset, config)));
     }
 
     private void ToggleSetting(byte[] config, int offset, string title, string help, string glyph)
@@ -115,7 +115,7 @@ public sealed partial class MainWindow
             config[offset] = toggle.IsOn ? (byte)1 : (byte)0;
             UpdateActions();
         };
-        PageContent.Children.Add(Card(title, help, glyph, toggle, FieldHelp(offset, config, help)));
+        PageContent.Children.Add(Card(title, help, glyph, toggle, FieldHelp(offset, config)));
     }
 
     private void ChoiceSetting(byte[] config, int offset, string title, string help, string glyph, IEnumerable<SettingChoice> options,
@@ -132,26 +132,20 @@ public sealed partial class MainWindow
                 UpdateActions();
             }
         };
-        PageContent.Children.Add(Card(title, help, glyph, box, FieldHelp(offset, config, help)));
+        PageContent.Children.Add(Card(title, help, glyph, box, FieldHelp(offset, config)));
     }
 
-    private static string FieldHelp(int offset, byte[] config, string fallback) => offset switch
+    private static string? FieldHelp(int offset, byte[] config) => offset switch
     {
         7 => "增益用于提高内置扬声器的输出音量。设为自动（0）时，由支持的游戏设置。耳机和扬声器的系统音量请在 Windows 声音设置中调节。",
-        8 => "手柄长时间没有操作时自动断开。单位是分钟，0 表示关闭。",
-        9 => "关闭 Pico 的常亮指示灯。手柄电量过低时，固件仍可能让 Pico 指示灯闪烁。",
         10 when config.Length >= 24 => "1000 Hz 固定为 1 毫秒上报一次。实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。",
         10 => "实时模式收到手柄数据便立即转发，可能导致陀螺仪读数抖动。网页推荐使用 500 Hz。修改后重连 USB。",
-        11 => "这个缓冲区用于 HD 震动、扬声器和耳机。越小延迟越低，也越容易卡顿。调大可以提高稳定性。",
+        11 => "HD 震动、扬声器和耳机共用缓冲区。低于 32 时可先试单包模式，仍有断续再逐步调大。",
         12 => "选择适配器在 USB 侧报告为 DualSense 或 DualSense Edge。自动模式随连接的手柄型号选择。修改后重连 USB。",
-        14 or 13 => fallback,
-        15 or 16 when config.Length >= 24 => "0 自动，1 内置，2 耳机接口，3 禁用。",
         17 => "启用通过 USB 唤醒电脑。开启后，即使手柄休眠或断开，适配器也会为唤醒保留 USB 接口。",
-        18 => "0 由游戏自动决定。数值越高，削弱的自适应扳机反馈越多。实际变化取决于游戏和扳机效果。",
         19 when config.Length >= 24 => "HID 会忽略游戏或软件的音量和静音指令。支持 UAC 的固件可改为忽略系统音量指令。",
-        19 => "忽略游戏或软件的音量设置。",
         20 => "Pico 2 W 可用 GPIO 2–22 和 26–28。GPIO 0/1 留给 UART，23/24/25/29 为板载硬件保留。255 表示禁用。其他开发板请查看引脚定义。",
         22 => "默认每个蓝牙包发送两帧音频。单包模式每包发一帧，适合缓冲长度低于 32 的情况。",
-        _ => fallback
+        _ => null
     };
 }

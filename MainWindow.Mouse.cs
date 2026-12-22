@@ -46,12 +46,17 @@ public sealed partial class MainWindow
         bool wasActive = touchpadMouse.Active;
         touchpadMouse.Read(frame, presses, preferences.MouseSensitivity / 100.0, !preferences.PsCaptureEnabled);
         if (wasActive != touchpadMouse.Active)
+        {
+            RefreshPadHints();
             UpdateMouseState();
+        }
     }
 
     private void StopMouseSimulation()
     {
+        bool wasActive = touchpadMouse.Active;
         touchpadMouse.Stop();
+        if (wasActive && !windowClosed) RefreshPadHints();
         UpdateMouseState();
     }
 

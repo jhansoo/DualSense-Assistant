@@ -92,9 +92,9 @@ internal sealed class BatteryNotification
     private static string EventTitle(BatteryEvent kind) =>
         L10n.Text(kind switch
         {
-            BatteryEvent.ChargerConnected => "DualSense控制器已连接交流电",
-            BatteryEvent.ChargerDisconnected => "DualSense控制器已断开交流电",
-            BatteryEvent.Disconnected => "DualSense控制器已断开连接",
+            BatteryEvent.ChargerConnected => "充电器已连接",
+            BatteryEvent.ChargerDisconnected => "充电器已断开",
+            BatteryEvent.Disconnected => "手柄已断开连接",
             _ => "手柄电量低"
         });
 

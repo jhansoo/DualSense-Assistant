@@ -34,7 +34,12 @@ public sealed partial class MainWindow
         var licenses = new HyperlinkButton { Content = T("开源许可证"), Padding = new Thickness(0, 6, 8, 6),
             HorizontalAlignment = HorizontalAlignment.Left };
         licenses.Click += (_, _) => OpenLicenses();
-        aboutOverview.Children.Add(licenses);
+        var links = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
+        var github = SourceLink("GitHub", $"https://github.com/{AppUpdates.Repository}");
+        github.Padding = licenses.Padding;
+        links.Children.Add(licenses);
+        links.Children.Add(github);
+        aboutOverview.Children.Add(links);
         aboutOverview.Children.Add(CreateTrademarkNotice());
         PageContent.Children.Add(aboutOverview);
     }

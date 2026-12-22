@@ -5,7 +5,7 @@
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
 
-DualSense Assistant 1.4.1 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
+DualSense Assistant 1.4.2 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
 
 Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄窗口会自动收起侧栏文字，可用侧栏顶部的按钮手动切换。
 
@@ -77,7 +77,7 @@ USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声�
 
 「PS 键打开 Xbox Game Bar」可以独立开启。虚拟控制器开启时映射为 Xbox Guide 键。若 Windows 没有配置用 Guide 键打开 Game Bar，应用使用 Windows + G。
 
-「兼容性 → 截屏与录屏」的 PS 键捕获默认关闭。开启后，短按并松开 PS 键截屏，长按约 0.6 秒开始录屏，再长按一次停止。捕获优先于本应用的 PS 键鼠标切换、打开 Game Bar 以及虚拟控制器的 PS / Guide 键。使用 DS5Dongle 时，请保留 PS 键的原始映射。若固件的 PS 快捷键也有响应，可以在「性能与电源」关闭该选项。
+「兼容性 → 截屏与录屏」的 PS 键捕获默认关闭。开启后，松开 PS 键时根据按住时长判断操作。少于 0.6 秒截屏，0.6 至 3 秒（含两端）开始或停止录屏，超过 3 秒不触发捕获，以免长按关机时误操作。捕获优先于本应用的 PS 键鼠标切换、打开 Game Bar 以及虚拟控制器的 PS / Guide 键。使用 DS5Dongle 时，请保留 PS 键的原始映射。若固件的 PS 快捷键也有响应，可以在「性能与电源」关闭该选项。
 
 在「捕获工具」中选择已启用的工具，并使用默认快捷键。文件由该工具保存。
 
