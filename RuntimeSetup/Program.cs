@@ -9,6 +9,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 namespace DS5Dongle.RuntimeSetup
 {
@@ -60,47 +61,98 @@ namespace DS5Dongle.RuntimeSetup
         private static void ApplyUpdate(string[] args)
         {
             int processId;
-            if (args.Length != 5 || !int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out processId) ||
+            const string prefix = "DualSense.Assistant_";
+            const string suffix = "-Setup.exe";
+            Version version;
+            if (args.Length != 8 || !int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out processId) ||
                 processId <= 0 || args[2] != Path.GetFileName(args[2]) ||
-                !args[2].StartsWith("DualSense.Assistant_", StringComparison.Ordinal) ||
-                !args[2].EndsWith("-Setup.exe", StringComparison.Ordinal) || args[3].Length != 64 ||
-                (args[4] != "/S" && args[4] != "interactive"))
+                !args[2].StartsWith(prefix, StringComparison.Ordinal) || !args[2].EndsWith(suffix, StringComparison.Ordinal) ||
+                !Version.TryParse(args[2].Substring(prefix.Length, args[2].Length - prefix.Length - suffix.Length), out version) ||
+                args[3].Length != 64)
                 throw new ArgumentException(Local("更新参数无效。", "Invalid update parameters."));
 
-            string folder = AppDomain.CurrentDomain.BaseDirectory;
-            string installer = Path.Combine(folder, args[2]);
-            Process parent = null;
-            try { parent = Process.GetProcessById(processId); }
-            catch (ArgumentException) { }
-            using (parent)
+            string installer = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, args[2]);
+            Exception failure = null;
+            using (var window = new UpdateProgressWindow(AppName, version, args[4]))
             {
-                if (parent != null && !parent.WaitForExit(45000))
-                    throw new IOException(Local("软件尚未退出。请关闭后手动打开这个安装包：\n",
-                        "The app is still open. Close it and open this installer manually:\n") + installer);
-            }
-
-            Process setup;
-            using (var stream = new FileStream(installer, FileMode.Open, FileAccess.Read, FileShare.Read))
-            using (var sha256 = SHA256.Create())
-            {
-                string digest = BitConverter.ToString(sha256.ComputeHash(stream)).Replace("-", "");
-                if (!string.Equals(digest, args[3], StringComparison.OrdinalIgnoreCase))
-                    throw new IOException(Local("安装包校验失败。请重新检查应用更新。", "Installer verification failed. Check for updates again."));
-                setup = Process.Start(new ProcessStartInfo(installer, args[4] == "/S" ? "/S" : "")
+                window.Shown += async delegate
                 {
-                    UseShellExecute = true,
-                    WorkingDirectory = folder
-                });
+                    try
+                    {
+                        await Task.Run(delegate
+                        {
+                            Process parent;
+                            try { parent = Process.GetProcessById(processId); }
+                            catch (ArgumentException) { return; }
+                            using (parent)
+                            {
+                                if (!parent.WaitForExit(45000))
+                                    throw new IOException(Local("软件尚未退出。请关闭后手动打开这个安装包：\n",
+                                        "The app is still open. Close it and open this installer manually:\n") + installer);
+                            }
+                        });
+
+                        window.SetStatus(args[5]);
+                        Process setup;
+                        using (var stream = new FileStream(installer, FileMode.Open, FileAccess.Read, FileShare.Read))
+                        using (var sha256 = SHA256.Create())
+                        {
+                            byte[] hash = await Task.Run(() => sha256.ComputeHash(stream));
+                            string digest = BitConverter.ToString(hash).Replace("-", "");
+                            if (!string.Equals(digest, args[3], StringComparison.OrdinalIgnoreCase))
+                                throw new IOException(Local("安装包校验失败。请重新检查应用更新。", "Installer verification failed. Check for updates again."));
+
+                            window.SetStatus(args[6]);
+                            setup = Process.Start(new ProcessStartInfo(installer, "/S")
+                            {
+                                UseShellExecute = true,
+                                WorkingDirectory = Path.GetDirectoryName(installer)
+                            });
+                        }
+                        if (setup == null)
+                            throw new IOException(Local("无法打开安装包。", "Could not open the installer."));
+                        using (setup)
+                        {
+                            await Task.Run(() => setup.WaitForExit());
+                            if (setup.ExitCode != 0)
+                                throw new IOException(Local("更新未完成。可手动打开这个安装包：\n",
+                                    "The update did not finish. You can open this installer manually:\n") + installer);
+                        }
+                        window.SetStatus(args[7], true);
+                        RestartInstalledApp();
+                    }
+                    catch (Exception error) { failure = error; }
+                    finally { window.Finish(); }
+                };
+                window.ShowDialog();
             }
-            if (setup == null)
-                throw new IOException(Local("无法打开安装包。", "Could not open the installer."));
-            using (setup)
+            if (failure != null)
+                throw new IOException(failure.Message, failure);
+        }
+
+        private static void RestartInstalledApp()
+        {
+            string identity;
+            using (var sha256 = SHA256.Create())
+                identity = BitConverter.ToString(sha256.ComputeHash(System.Text.Encoding.UTF8.GetBytes(AppName.ToUpperInvariant())))
+                    .Replace("-", "").Substring(0, 20);
+            string root;
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\DSA-" + identity))
+                root = key == null ? null : key.GetValue("InstallLocation") as string;
+            if (string.IsNullOrWhiteSpace(root) || !Path.IsPathRooted(root))
+                throw new IOException(Local("更新已完成，但无法找到安装目录。请从开始菜单打开 DualSense Assistant。",
+                    "The update completed, but the installation directory was not found. Open DualSense Assistant from the Start menu."));
+            string launcher = Path.Combine(root, AppName + ".exe");
+            if (!File.Exists(Path.Combine(root, "_DSA_Install.ini")) || !File.Exists(launcher))
+                throw new IOException(Local("更新已完成，但无法找到启动程序。请从开始菜单打开 DualSense Assistant。",
+                    "The update completed, but the launcher was not found. Open DualSense Assistant from the Start menu."));
+            using (var process = Process.Start(new ProcessStartInfo(launcher)
             {
-                setup.WaitForExit();
-                if (setup.ExitCode != 0 && args[4] == "/S")
-                    throw new IOException(Local("静默安装未完成。可手动打开这个安装包：\n",
-                        "Silent installation did not finish. You can open this installer manually:\n") + installer);
-            }
+                UseShellExecute = false,
+                WorkingDirectory = root
+            }))
+                if (process == null)
+                    throw new IOException(Local("更新已完成，但无法重新打开软件。", "The update completed, but the app could not be restarted."));
         }
 
         private static bool InstallRuntimes()
