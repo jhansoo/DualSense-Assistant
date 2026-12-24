@@ -576,8 +576,11 @@ Windows 蓝牙|Bluetooth ของ Windows|Bluetooth Windows
 暂时无法检查应用更新|ไม่สามารถตรวจสอบอัปเดตแอปได้|Impossible de vérifier les mises à jour de l’application
 安装包下载或校验失败|ดาวน์โหลดหรือตรวจสอบตัวติดตั้งไม่สำเร็จ|Échec du téléchargement ou de la vérification du programme d’installation
 发现应用版本 {0}|มีแอปเวอร์ชัน {0} แล้ว|La version {0} est disponible
-安装时会退出 DualSense Assistant。请先保存手柄设置。|DualSense Assistant จะปิดก่อนติดตั้ง โปรดบันทึกการตั้งค่าคอนโทรลเลอร์ก่อน|DualSense Assistant se fermera avant l’installation. Enregistrez d’abord les paramètres de la manette.
-静默安装|ติดตั้งแบบเงียบ|Installation silencieuse
+请先保存手柄设置。更新期间会显示进度条，完成后会自动重启应用。|โปรดบันทึกการตั้งค่าคอนโทรลเลอร์ก่อน ระหว่างอัปเดตจะแสดงแถบความคืบหน้า เมื่อเสร็จแล้วแอปจะเปิดใหม่โดยอัตโนมัติ|Enregistrez d’abord les paramètres de la manette. Une barre de progression s’affichera pendant la mise à jour, puis l’application redémarrera automatiquement.
+正在退出应用…|กำลังปิดแอป…|Fermeture de l’application…
+正在校验安装包…|กำลังตรวจสอบตัวติดตั้ง…|Vérification du programme d’installation…
+正在安装更新…|กำลังติดตั้งการอัปเดต…|Installation de la mise à jour…
+正在重新启动应用…|กำลังเปิดแอปใหม่…|Redémarrage de l’application…
 退出并安装|ปิดแอปและติดตั้ง|Quitter et installer
 打开下载文件夹|เปิดโฟลเดอร์ดาวน์โหลด|Ouvrir le dossier de téléchargement
 请先应用手柄设置，再安装应用更新。|โปรดใช้การตั้งค่าคอนโทรลเลอร์ก่อนติดตั้งอัปเดต|Appliquez les paramètres de la manette avant d’installer la mise à jour.

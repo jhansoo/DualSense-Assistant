@@ -5,7 +5,7 @@
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
 
-DualSense Assistant 1.4.2 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
+DualSense Assistant 1.4.3 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
 
 Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄窗口会自动收起侧栏文字，可用侧栏顶部的按钮手动切换。
 
@@ -24,7 +24,7 @@ Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄
 
 ## 网页与更新
 
-「设置 → 应用更新」会在启动和运行期间检查 DualSense Assistant 的 GitHub 正式发布，并在后台下载通过 SHA-256 校验的安装包。未连接手柄时，也能从连接首页打开设置并手动检查。安装前会询问，使用配套安装器安装的精简版可以勾选「静默安装」。从源代码启动或使用免安装版本时，可打开下载文件夹手动处理。
+「设置 → 应用更新」会在启动和运行期间检查 DualSense Assistant 的 GitHub 正式发布，并在后台下载通过 SHA-256 校验的安装包。未连接手柄时，也能从连接首页打开设置并手动检查。使用配套安装器安装的精简版会在安装前询问。选择「退出并安装」后，小窗口会显示校验和安装进度，无需再操作安装向导。更新成功后会自动重新打开应用。从源代码启动或使用免安装版本时，可打开下载文件夹手动处理。
 
 发布应用更新时，请把项目文件的 `Version` 提高到新版本，使用对应的正式 Release 标签（例如 `v1.4.0`），并附上名为 `DualSense.Assistant_1.4.0-Setup.exe` 的 x64 安装程序。沿用安装包生成器中的显示名称 `DualSense Assistant`。直接打开新版安装程序时，检测到有已登记的旧版本会自动沿用其安装路径，并显示升级进度。无需附上免安装压缩包。
 

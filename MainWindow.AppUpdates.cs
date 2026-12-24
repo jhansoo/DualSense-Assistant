@@ -11,6 +11,22 @@ public sealed partial class MainWindow
     private TextBlock? appUpdateText;
     private DotLoadingIndicator? appUpdateLoading;
     private bool checkingAppUpdate;
+    private bool manualAppResult, manualDongleResult;
+
+    // Let quick manual checks paint several frames before the result dialog covers the page.
+    private static Task UpdateIndicatorInterval(bool manual) => manual ? Task.Delay(550) : Task.CompletedTask;
+
+    private async Task<bool> WaitForUpdateDialogAsync()
+    {
+        while (!windowClosed && !waitingToClose && (busy || dialogOpen || Root.XamlRoot is null))
+        {
+            if (!windowActive)
+                return false;
+            await Task.Delay(120);
+        }
+        return !windowClosed && !waitingToClose && windowActive;
+    }
+
     private AppRelease? appUpdate;
     private string? appInstallerPath;
     private string? offeredAppUpdate;
@@ -53,10 +69,12 @@ public sealed partial class MainWindow
 
     private async Task CheckAppUpdateAsync(bool manual = false)
     {
+        if (manual) manualAppResult = true;
         if (checkingAppUpdate || windowClosed || !(manual || preferences.AutoDownloadAppUpdates))
             return;
 
         checkingAppUpdate = true;
+        var visibleTime = UpdateIndicatorInterval(manual);
         appUpdate = null;
         appInstallerPath = null;
         SetAppUpdateStatus("正在检查…");
@@ -64,15 +82,15 @@ public sealed partial class MainWindow
         {
             appUpdate = await AppUpdates.LatestAsync(closing.Token);
             if (appUpdate is null)
-                SetAppUpdateStatus("应用已是最新正式版");
+                appUpdateStatus = "应用已是最新正式版";
             else if (appUpdate.Installer is AppInstallerAsset asset && (manual || preferences.AutoDownloadAppUpdates))
             {
                 SetAppUpdateStatus("正在下载安装包…");
                 appInstallerPath = await AppUpdates.DownloadAsync(asset, closing.Token);
-                SetAppUpdateStatus("安装包已下载");
+                appUpdateStatus = "安装包已下载";
             }
             else
-                SetAppUpdateStatus("此版本暂无可验证的兼容安装包");
+                appUpdateStatus = "此版本暂无可验证的兼容安装包";
         }
         catch (OperationCanceledException) when (closing.IsCancellationRequested) { }
         catch (Exception error) when (error is HttpRequestException or IOException or InvalidDataException or
@@ -80,25 +98,30 @@ public sealed partial class MainWindow
             OperationCanceledException)
         {
             if (!windowClosed)
-                SetAppUpdateStatus(appUpdate is null ? "暂时无法检查应用更新" : "安装包下载或校验失败");
+                appUpdateStatus = appUpdate is null ? "暂时无法检查应用更新" : "安装包下载或校验失败";
         }
         finally
         {
+            await visibleTime;
             checkingAppUpdate = false;
             RefreshAppUpdateStatus();
         }
 
-        await OfferAppUpdateAsync(manual);
+        await OfferAppUpdateAsync();
     }
 
-    private async Task OfferAppUpdateAsync(bool manual = false)
+    private async Task OfferAppUpdateAsync()
     {
-        if (windowClosed || waitingToClose || busy || checkingAppUpdate || dialogOpen || Root.XamlRoot is null)
+        if (checkingAppUpdate || (!manualAppResult && appUpdate is null))
             return;
+        if (!await WaitForUpdateDialogAsync() || checkingAppUpdate)
+            return;
+        bool manual = manualAppResult;
         var release = appUpdate;
         if (!manual && (!windowActive || !preferences.AutoDownloadAppUpdates || release is null || offeredAppUpdate == release.Tag))
             return;
 
+        manualAppResult = false;
         string? installer = appInstallerPath;
         string? launcher = null;
         if (installer is not null)
@@ -114,14 +137,11 @@ public sealed partial class MainWindow
         status.TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap;
         content.Children.Add(status);
 
-        CheckBox? quiet = null;
         if (launcher is not null)
         {
-            var hint = Secondary("安装时会退出 DualSense Assistant。请先保存手柄设置。");
+            var hint = Secondary("请先保存手柄设置。更新期间会显示进度条，完成后会自动重启应用。");
             hint.TextWrapping = Microsoft.UI.Xaml.TextWrapping.Wrap;
             content.Children.Add(hint);
-            quiet = new CheckBox { Content = T("静默安装"), IsChecked = false };
-            content.Children.Add(quiet);
         }
 
         var dialog = new ContentDialog
@@ -155,7 +175,7 @@ public sealed partial class MainWindow
                 Notify("还有未应用的更改", T("请先应用手柄设置，再安装应用更新。"), InfoBarSeverity.Warning);
                 return;
             }
-            AppUpdates.LaunchAfterExit(launcher, installer, release!.Installer!, quiet?.IsChecked == true);
+            AppUpdates.LaunchAfterExit(launcher, installer, release!.Installer!);
             await ExitApplicationAsync();
         }
         catch (Exception error) when (error is Win32Exception or IOException or UnauthorizedAccessException)

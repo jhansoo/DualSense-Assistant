@@ -162,7 +162,7 @@ internal static class AppUpdates
         return File.Exists(launcher) ? launcher : null;
     }
 
-    public static void LaunchAfterExit(string launcher, string installer, AppInstallerAsset asset, bool silent)
+    public static void LaunchAfterExit(string launcher, string installer, AppInstallerAsset asset)
     {
         string directory = Path.GetDirectoryName(installer)!;
         string helper = Path.Combine(directory, "ApplyUpdate.exe");
@@ -172,7 +172,11 @@ internal static class AppUpdates
         command.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
         command.ArgumentList.Add(asset.Name);
         command.ArgumentList.Add(asset.Sha256);
-        command.ArgumentList.Add(silent ? "/S" : "interactive");
+        // The standalone helper has no access to the app's translation resources after exit.
+        command.ArgumentList.Add(L10n.Text("正在退出应用…"));
+        command.ArgumentList.Add(L10n.Text("正在校验安装包…"));
+        command.ArgumentList.Add(L10n.Text("正在安装更新…"));
+        command.ArgumentList.Add(L10n.Text("正在重新启动应用…"));
         using var process = Process.Start(command) ?? throw new IOException("Could not start the update helper.");
     }
 }
