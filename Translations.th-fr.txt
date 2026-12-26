@@ -621,3 +621,13 @@ HD 震动、扬声器和耳机共用缓冲区。低于 32 时可先试单包模�
 请松开键盘修饰键，并检查游戏与助手的运行权限是否一致。|ปล่อยปุ่มปรับค่าแล้วตรวจสอบสิทธิ์ของเกมและแอป|Relâchez les touches de modification et vérifiez les privilèges du jeu et de l’application.
 确认|ยืนยัน|Confirmer
 菜单 / 选项|เมนู / ตัวเลือก|Menu / Options
+手柄四声道|เสียงจอย 4 ช่อง|Audio quatre canaux de la manette
+启用四声道|เปิดเสียง 4 ช่อง|Activer quatre canaux
+将手柄设为四声道，并为前置和环绕扬声器启用全音域。已运行的游戏可能需要重启。|ตั้งค่าจอยเป็น 4 ช่องและเปิดช่วงความถี่เต็มสำหรับลำโพงหน้าและลำโพงรอบทิศทาง อาจต้องเปิดเกมใหม่|Configurez la manette sur quatre canaux et activez la pleine gamme pour les haut-parleurs avant et surround. Il faudra peut-être relancer le jeu.
+正在配置四声道…|กำลังตั้งค่าเสียง 4 ช่อง…|Configuration des quatre canaux…
+已启用四声道|เปิดเสียง 4 ช่องแล้ว|Audio quatre canaux activé
+已确认前置和环绕扬声器均已启用全音域。请重新打开声音设置查看，或重启正在运行的游戏。|ตรวจสอบแล้วว่าลำโพงหน้าและลำโพงรอบทิศทางใช้ช่วงความถี่เต็ม เปิดการตั้งค่าเสียงอีกครั้งเพื่อตรวจดูหรือเปิดเกมใหม่|La pleine gamme a été vérifiée pour les haut-parleurs avant et surround. Rouvrez les paramètres audio ou relancez le jeu.
+找不到当前手柄的播放设备。请通过 USB 或支持音频的 DS5 Dongle 连接。|ไม่พบอุปกรณ์เล่นเสียงของจอย เชื่อมต่อผ่าน USB หรือ DS5 Dongle ที่รองรับเสียง|Sortie de la manette introuvable. Connectez-la par USB ou via un DS5 Dongle compatible avec l’audio.
+当前播放设备未提供可用的四声道格式。请确认手柄 USB 音频已启用。|อุปกรณ์เล่นเสียงไม่มีรูปแบบ 4 ช่องที่ใช้ได้ ตรวจสอบว่าเปิดเสียง USB ของจอยแล้ว|La sortie ne propose aucun format quatre canaux utilisable. Vérifiez que l’audio USB de la manette est activé.
+检测到多个支持四声道的手柄播放设备。请在 Windows 声音设置中选择要配置的设备。|พบอุปกรณ์เล่นเสียงจอยที่รองรับ 4 ช่องหลายตัว เลือกอุปกรณ์ในการตั้งค่าเสียง Windows|Plusieurs sorties de la manette prennent en charge quatre canaux. Sélectionnez la sortie dans les paramètres audio de Windows.
+无法设置四声道。请关闭使用手柄音频的游戏后重试，或打开 Windows 声音设置手动配置。|ตั้งค่าเสียง 4 ช่องไม่ได้ ปิดเกมที่ใช้เสียงของจอยแล้วลองใหม่ หรือตั้งค่าด้วยตนเองใน Windows|Impossible de configurer quatre canaux. Fermez les jeux utilisant l’audio de la manette et réessayez, ou configurez la sortie dans Windows.

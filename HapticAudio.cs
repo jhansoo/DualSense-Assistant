@@ -62,10 +62,8 @@ internal sealed class HapticAudio : IDisposable
     private static HapticAudio? OpenMatchingDevice(MMDeviceEnumerator devices, string? captureId,
         ControllerSession controller, Func<WaveFormat, IWaveProvider> createSource)
     {
-        if (controller.Kind == ConnectionKind.Bluetooth)
-            return null;
-        Guid container = WindowsHid.GetControllerContainer(controller.Device.Path);
-        if (container == Guid.Empty || container == new Guid("00000000-0000-0000-FFFF-FFFFFFFFFFFF"))
+        Guid container = ControllerAudioContainer(controller);
+        if (container == Guid.Empty)
             return null;
 
         foreach (MMDevice candidate in devices.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
@@ -94,7 +92,15 @@ internal sealed class HapticAudio : IDisposable
         return null;
     }
 
-    private static Guid EndpointContainer(MMDevice device)
+    internal static Guid ControllerAudioContainer(ControllerSession controller)
+    {
+        if (controller.Kind == ConnectionKind.Bluetooth)
+            return Guid.Empty;
+        Guid container = WindowsHid.GetControllerContainer(controller.Device.Path);
+        return container == new Guid("00000000-0000-0000-FFFF-FFFFFFFFFFFF") ? Guid.Empty : container;
+    }
+
+    internal static Guid EndpointContainer(MMDevice device)
     {
         try
         {

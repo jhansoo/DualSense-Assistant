@@ -74,14 +74,16 @@ public sealed partial class MainWindow
                 LaunchGame(game);
         };
         PageContent.Children.Add(gameCards);
-        UpdateGames();
         _ = RefreshGamesAsync(force: false);
     }
 
     private async Task RefreshGamesAsync(bool force)
     {
         if (scanningGames || !force && lastGameScan != 0 && Environment.TickCount64 - lastGameScan < 60_000)
+        {
+            UpdateGames();
             return;
+        }
         scanningGames = true;
         if (force)
             gameCoverLookups.Clear();
@@ -105,13 +107,19 @@ public sealed partial class MainWindow
         gameRefresh.IsEnabled = !scanningGames;
         if (gameLoading is not null)
             gameLoading.IsActive = scanningGames;
+        if (scanningGames)
+        {
+            gameStatus.Text = T("正在查找已安装的游戏…");
+            // Keep existing covers until the scan finishes instead of starting two sets of loaders.
+            return;
+        }
         if (horizonNotice is not null)
             horizonNotice.IsOpen = !horizonNoticeDismissed && installedGames.Any(game => game.SupportsForzaHorizonEnhanced);
         string query = gameFilter.Trim();
         InstalledGame[] matches = query.Length == 0 ? installedGames : installedGames.Where(game =>
             game.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
             T(game.Platform).Contains(query, StringComparison.CurrentCultureIgnoreCase)).ToArray();
-        gameStatus.Text = scanningGames ? T("正在查找已安装的游戏…") : matches.Length > 0 ? F("{0} 款游戏", matches.Length)
+        gameStatus.Text = matches.Length > 0 ? F("{0} 款游戏", matches.Length)
             : T(query.Length > 0 ? "没有符合搜索条件的游戏。" : "未找到支持的已安装游戏。");
         gameCards.Items.Clear();
         foreach (InstalledGame game in matches)
@@ -136,8 +144,22 @@ public sealed partial class MainWindow
             coverLoading.HorizontalAlignment = HorizontalAlignment.Center;
             coverLoading.IsActive = true;
             placeholder.Visibility = Visibility.Collapsed;
-            var image = new Image { Stretch = Stretch.UniformToFill };
-            image.ImageOpened += (_, _) => coverLoading.IsActive = false;
+            var image = new Image { Stretch = Stretch.UniformToFill, Opacity = 0 };
+            async Task RevealCoverAsync(bool available)
+            {
+                await coverLoading.WaitForMinimumAsync();
+                if (windowClosed || !coverLoading.IsActive)
+                    return;
+                coverLoading.IsActive = false;
+                if (available)
+                    image.Opacity = 1;
+                else
+                {
+                    placeholder.Visibility = Visibility.Visible;
+                    image.Visibility = Visibility.Collapsed;
+                }
+            }
+            image.ImageOpened += async (_, _) => await RevealCoverAsync(true);
             bool triedFallback = false;
             bool lookedUpStore = false, triedLauncher = false;
             image.ImageFailed += async (_, _) =>
@@ -164,13 +186,11 @@ public sealed partial class MainWindow
                     triedLauncher = true;
                     if (await TryLauncherIconAsync(game.Target, image))
                     {
-                        coverLoading.IsActive = false;
+                        await RevealCoverAsync(true);
                         return;
                     }
                 }
-                coverLoading.IsActive = false;
-                placeholder.Visibility = Visibility.Visible;
-                image.Visibility = Visibility.Collapsed;
+                await RevealCoverAsync(false);
             };
             image.Source = new BitmapImage(imageUri) { DecodePixelHeight = 480 };
             cover.Children.Add(image);

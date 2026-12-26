@@ -498,7 +498,6 @@ public sealed partial class MainWindow
         checking = true;
         updateError = null;
         latestRelease = null;
-        var visibleTime = UpdateIndicatorInterval(manual);
         UpdateReleaseText();
         try { latestRelease = await Upstream.LatestAsync(closing.Token); }
         catch (OperationCanceledException) when (windowClosed) { }
@@ -508,7 +507,8 @@ public sealed partial class MainWindow
         }
         finally
         {
-            await visibleTime;
+            if (!windowClosed && page == "app" && releaseLoading is { IsActive: true })
+                await releaseLoading.WaitForMinimumAsync();
             checking = false;
         }
         if (!windowClosed)

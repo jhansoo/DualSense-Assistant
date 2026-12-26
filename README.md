@@ -5,7 +5,7 @@
 客户端代码采用 MIT 许可证。第三方组件、素材和原项目的版权声明及许可证见 THIRD-PARTY-NOTICES.md、ARTWORK-LICENSE.txt 和 Licenses 目录。商标和第三方素材由各自的权利人持有。
 
 
-DualSense Assistant 1.4.3 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
+DualSense Assistant 1.4.4 使用 WinUI 3，支持通过 USB、Windows 蓝牙或 DS5Dongle 连接 DualSense 和 DualSense Edge。侧栏下方的「DS5 Dongle 附加功能」使用 awalol 维护的原版固件协议。[DS5Dongle 原项目](https://github.com/awalol/DS5Dongle)
 
 Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄窗口会自动收起侧栏文字，可用侧栏顶部的按钮手动切换。
 
@@ -57,7 +57,7 @@ Home 集中显示手柄的连接方式和电量，并可搜索软件功能。窄
 
 连接带有兼容 HID 输出的手柄后，可在侧栏「体感音乐」开启此功能，默认关闭。应用以事件驱动方式读取 Windows 默认播放设备的混合声音。音频在本机实时处理，强度可调。手柄调试试播和虚拟手柄的游戏震动优先。
 
-USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声道播放输出，应用会将不同的左右波形发送到手柄的触觉声道。Windows 默认播放设备需要使用另一台设备，例如电脑扬声器或耳机。需要的话，可在 Windows 的声音控制面板运行 `mmsys.cpl`，在「播放」里选择手柄的音频设备并将扬声器配置为四声道。蓝牙直连或四声道输出不可用时，应用使用低延迟普通震动。音频页显示当前采用的方式。
+USB 直连或通过 DS5 Dongle 时，如果 Windows 为同一手柄提供四声道播放输出，应用会将不同的左右波形发送到手柄的触觉声道。Windows 默认播放设备需要使用另一台设备，例如电脑扬声器或耳机。在「Home」或「体感音乐」点击「启用四声道」会为当前手柄设置四声道，并开启前置和环绕扬声器的全音域选项。应用会读回确认这些设置。请关闭并重新打开 Windows 扬声器配置向导查看结果，已启动的游戏可能需要重启。若设置失败，也可在 Windows 的声音控制面板运行 `mmsys.cpl`，在「播放」里选择手柄的音频设备并配置扬声器。蓝牙直连或四声道输出不可用时，应用使用低延迟普通震动。音频页显示当前采用的方式。
 
 ## 游戏库
 

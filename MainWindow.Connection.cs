@@ -12,18 +12,23 @@ public sealed partial class MainWindow
 {
     private bool showDongleTutorial;
     private bool showSettingsStandalone;
+    private DotLoadingIndicator? gateLoading;
+    private TextBlock? gateLoadingText;
 
     private void RenderConnectionGate()
     {
         GateContent.Children.Clear();
+        gateLoading = null;
+        gateLoadingText = null;
         GateHeading.Text = T("DualSense无线控制器尚未连接。").Replace("DualSense", "DualSense®", StringComparison.Ordinal);
         if (gateNotice is { } message)
         {
             if (busy && message.Severity == InfoBarSeverity.Informational && message.Message.Length == 0)
             {
-                var loading = CreateLoadingIndicator(24);
-                loading.IsActive = true;
-                var status = LoadingStatusRow(loading, Secondary(message.Title));
+                gateLoading = CreateLoadingIndicator(24);
+                gateLoading.IsActive = true;
+                gateLoadingText = Secondary(message.Title);
+                var status = LoadingStatusRow(gateLoading, gateLoadingText);
                 status.Padding = new Thickness(8);
                 GateContent.Children.Add(status);
             }
@@ -128,7 +133,8 @@ public sealed partial class MainWindow
     private async Task StartControllerSessionAsync(HidInterface device, ConnectionKind kind)
     {
         Notify("正在连接手柄…", "", InfoBarSeverity.Informational);
-        RenderConnectionGate();
+        if (gateLoadingText is not null)
+            gateLoadingText.Text = T("正在连接手柄…");
         var connected = await Task.Run(() => ControllerSession.Connect(device, kind));
         if (windowClosed)
             return;

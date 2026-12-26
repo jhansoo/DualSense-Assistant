@@ -201,6 +201,7 @@ public sealed partial class MainWindow : Window
         RenderDeviceOverview(currentSession);
         PageContent.Children.Add(Card("网页配置工具", "使用 Chrome、Edge 或其他 Chromium 浏览器打开上游网页驱动。", "\uE774",
             Button("打开网页", (_, _) => OpenWebConfiguration())));
+        PageContent.Children.Add(CreateQuadAudioCard(currentSession));
         if (currentSession.Kind == ConnectionKind.Bluetooth)
         {
             var audioUnavailable = Card("USB 音频和 HD 触觉反馈", null, "\uE767", Readout("N/A"));
@@ -330,6 +331,9 @@ public sealed partial class MainWindow : Window
         UpdateActions();
         if (session is null)
             RenderConnectionGate();
+        // The action may connect or disconnect the device and replace this whole view.
+        var indicator = session is null ? gateLoading : ActionBar.Visibility == Visibility.Visible
+            ? OperationLoading.Content as DotLoadingIndicator : pageOperationLoading;
         try
         {
             await StopPreviewAsync();
@@ -353,6 +357,12 @@ public sealed partial class MainWindow : Window
         }
         finally
         {
+            if (!windowClosed && indicator is not null)
+            {
+                await indicator.WaitForMinimumAsync();
+                if (!windowClosed)
+                    indicator.IsActive = false;
+            }
             busy = false;
             if (!windowClosed)
                 RenderPage();

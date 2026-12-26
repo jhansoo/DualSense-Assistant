@@ -14,12 +14,7 @@ public sealed class DotLoadingIndicator : Grid
 {
     public static readonly DependencyProperty IsActiveProperty = DependencyProperty.Register(
         nameof(IsActive), typeof(bool), typeof(DotLoadingIndicator),
-        new PropertyMetadata(false, (sender, args) =>
-        {
-            var indicator = (DotLoadingIndicator)sender;
-            indicator.Visibility = args.NewValue is true ? Visibility.Visible : Visibility.Collapsed;
-            indicator.UpdateAnimation();
-        }));
+        new PropertyMetadata(false, (sender, args) => ((DotLoadingIndicator)sender).UpdateVisibility()));
 
     private const double Center = OneUiProgressMotion.Viewport / 2;
     private const double DotRadius = OneUiProgressMotion.Diameter / 2;
@@ -31,6 +26,7 @@ public sealed class DotLoadingIndicator : Grid
     private readonly UISettings systemUi = new();
     private bool loaded;
     private long animationStartedAt;
+    private Task minimumDisplay = Task.CompletedTask;
 
     public DotLoadingIndicator() : this(24) { }
 
@@ -67,6 +63,9 @@ public sealed class DotLoadingIndicator : Grid
         {
             loaded = true;
             systemUi.AnimationsEnabledChanged += AnimationsEnabledChanged;
+            // A newly created card may have started loading before joining the visual tree.
+            if (Visibility == Visibility.Visible)
+                minimumDisplay = OneUiProgressMotion.MinimumDisplayAsync();
             UpdateAnimation();
         };
         Unloaded += (_, _) =>
@@ -74,6 +73,9 @@ public sealed class DotLoadingIndicator : Grid
             systemUi.AnimationsEnabledChanged -= AnimationsEnabledChanged;
             loaded = false;
             timer.Stop();
+            minimumDisplay = Task.CompletedTask;
+            if (!IsActive)
+                Visibility = Visibility.Collapsed;
             DrawFrame(0);
         };
     }
@@ -84,12 +86,36 @@ public sealed class DotLoadingIndicator : Grid
         set => SetValue(IsActiveProperty, value);
     }
 
+    // Owners that replace the page or open a dialog must wait before obscuring the indicator.
+    internal async Task WaitForMinimumAsync()
+    {
+        while (!minimumDisplay.IsCompleted)
+            await minimumDisplay;
+    }
+
+    private async void UpdateVisibility()
+    {
+        if (IsActive)
+        {
+            Visibility = Visibility.Visible;
+            minimumDisplay = OneUiProgressMotion.MinimumDisplayAsync();
+        }
+        else
+        {
+            await WaitForMinimumAsync();
+            if (IsActive)
+                return;
+            Visibility = Visibility.Collapsed;
+        }
+        UpdateAnimation();
+    }
+
     private void AnimationsEnabledChanged(UISettings sender, UISettingsAnimationsEnabledChangedEventArgs args) =>
         DispatcherQueue.TryEnqueue(UpdateAnimation);
 
     private void UpdateAnimation()
     {
-        bool shouldAnimate = (loaded || IsLoaded) && IsActive && systemUi.AnimationsEnabled;
+        bool shouldAnimate = (loaded || IsLoaded) && Visibility == Visibility.Visible && systemUi.AnimationsEnabled;
         if (shouldAnimate && !timer.IsRunning)
         {
             animationStartedAt = Stopwatch.GetTimestamp();

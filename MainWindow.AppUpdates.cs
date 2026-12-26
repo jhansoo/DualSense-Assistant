@@ -13,9 +13,6 @@ public sealed partial class MainWindow
     private bool checkingAppUpdate;
     private bool manualAppResult, manualDongleResult;
 
-    // Let quick manual checks paint several frames before the result dialog covers the page.
-    private static Task UpdateIndicatorInterval(bool manual) => manual ? Task.Delay(550) : Task.CompletedTask;
-
     private async Task<bool> WaitForUpdateDialogAsync()
     {
         while (!windowClosed && !waitingToClose && (busy || dialogOpen || Root.XamlRoot is null))
@@ -74,7 +71,6 @@ public sealed partial class MainWindow
             return;
 
         checkingAppUpdate = true;
-        var visibleTime = UpdateIndicatorInterval(manual);
         appUpdate = null;
         appInstallerPath = null;
         SetAppUpdateStatus("正在检查…");
@@ -102,7 +98,8 @@ public sealed partial class MainWindow
         }
         finally
         {
-            await visibleTime;
+            if (!windowClosed && page == "app" && appUpdateLoading is { IsActive: true })
+                await appUpdateLoading.WaitForMinimumAsync();
             checkingAppUpdate = false;
             RefreshAppUpdateStatus();
         }
