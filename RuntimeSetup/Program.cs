@@ -77,6 +77,7 @@ namespace DS5Dongle.RuntimeSetup
             {
                 window.Shown += async delegate
                 {
+                    var minimumDisplay = OneUiProgressMotion.MinimumDisplayAsync();
                     try
                     {
                         await Task.Run(delegate
@@ -118,11 +119,13 @@ namespace DS5Dongle.RuntimeSetup
                                 throw new IOException(Local("更新未完成。可手动打开这个安装包：\n",
                                     "The update did not finish. You can open this installer manually:\n") + installer);
                         }
+                        await minimumDisplay;
                         window.SetStatus(args[7], true);
                         RestartInstalledApp();
                     }
                     catch (Exception error) { failure = error; }
-                    finally { window.Finish(); }
+                    await minimumDisplay;
+                    window.Finish();
                 };
                 window.ShowDialog();
             }
@@ -186,6 +189,8 @@ namespace DS5Dongle.RuntimeSetup
                 window.Shown += async delegate
                 {
                     progress.Start();
+                    var minimumDisplay = OneUiProgressMotion.MinimumDisplayAsync();
+                    Exception failure = null;
                     try
                     {
                         foreach (RuntimeRequirement item in RuntimeRequirements.Items)
@@ -197,21 +202,16 @@ namespace DS5Dongle.RuntimeSetup
                             if (!item.IsPresent())
                                 throw new InvalidOperationException(item.Name + Local(" 尚未安装完成。", " was not detected after setup."));
                         }
-                        cancel.Token.ThrowIfCancellationRequested();
-                        completed = true;
                     }
-                    catch (Exception error)
-                    {
-                        if (!cancel.IsCancellationRequested)
-                            MessageBox.Show(window, Local("运行库准备未完成。请检查网络和安装结果，再重新打开软件。\n\n",
-                                "Runtime setup did not finish. Check the connection and the installer, then open the app again.\n\n") + error.Message,
-                                AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                    finally
-                    {
-                        running = false;
-                        window.Close();
-                    }
+                    catch (Exception error) { failure = error; }
+                    await minimumDisplay;
+                    completed = failure == null && !cancel.IsCancellationRequested;
+                    if (failure != null && !cancel.IsCancellationRequested)
+                        MessageBox.Show(window, Local("运行库准备未完成。请检查网络和安装结果，再重新打开软件。\n\n",
+                            "Runtime setup did not finish. Check the connection and the installer, then open the app again.\n\n") + failure.Message,
+                            AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    running = false;
+                    window.Close();
                 };
                 Application.Run(window);
             }
